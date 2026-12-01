@@ -601,3 +601,5 @@ dialog .button.secondary{min-height:30px;padding:0 12px;font-family:var(--mono);
 .home .status{background:color-mix(in srgb,var(--panel) 94%,transparent);-webkit-backdrop-filter:none;backdrop-filter:none}
 /* Reveals: short and early, so copy is never still arriving while you read it. */
 .home .reveal-visible>*{animation-duration:.5s;animation-delay:calc(var(--order,0) * 40ms)}
+
+.home .scene-art,.home .quiet-art,.home .more-row{cursor:pointer}

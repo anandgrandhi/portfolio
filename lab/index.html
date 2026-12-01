@@ -1,31 +1,73 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Motion lab</title>
-<link rel="stylesheet" href="../illustrations.css">
+<title>Concept studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:opsz,wght@17..18,400..700&family=Libre+Baskerville:ital,wght@0,400;1,400&display=swap">
 <style>
-:root{--ink:#202124;--mute:#80868b;--line:#e8eaed}
-*{box-sizing:border-box}body{margin:0;font:14px/1.4 system-ui,-apple-system,sans-serif;color:var(--ink);background:#fff}
-:root[data-theme="dark"]{--ink:#e8eaed;--line:#2a2f36}:root[data-theme="dark"] body{background:#0d0e11}
-header{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 20px;border-bottom:1px solid var(--line);background:inherit}
-header b{margin-right:12px}button,select{font:inherit;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:none;color:inherit;cursor:pointer}
-input[type=range]{flex:1;min-width:200px}#t{font-variant-numeric:tabular-nums;width:72px;color:var(--mute)}
-main{padding:40px 20px;display:grid;place-items:center}#stage{width:min(100%,1200px)}#stage.mobile{width:390px;outline:1px dashed var(--line)}
+:root{--ink:#202124;--ink2:#5f6368;--ink3:#9aa0a6;--line:#e3e5e8;--paper:#fff;--soft:#f6f7f9;--chip:#f1f3f4;color-scheme:light}
+:root[data-theme="dark"]{--ink:#e8eaed;--ink2:#bdc1c6;--ink3:#80868b;--line:#30343a;--paper:#121316;--soft:#1a1c20;--chip:#24272c;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.45 "Google Sans",system-ui,sans-serif}
+.bar{position:sticky;top:0;z-index:3;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:12px 20px;background:var(--paper);border-bottom:1px solid var(--line)}
+.bar b{font-weight:500;letter-spacing:-.01em;margin-right:6px}
+.pick{display:grid;grid-template-columns:auto repeat(2,auto);gap:4px 6px;align-items:center}
+.pick span{font-size:12px;color:var(--ink3);padding-right:6px}
+.pick button{font:inherit;font-size:13px;border:0;border-radius:999px;padding:5px 12px;background:var(--chip);color:var(--ink2);cursor:pointer;white-space:nowrap}
+.pick button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-left:auto}
+.ctl button,.ctl select{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:none;color:inherit;cursor:pointer}
+.ctl button[aria-pressed="true"]{background:var(--chip)}
+.time{display:flex;align-items:center;gap:12px;padding:10px 20px;border-bottom:1px solid var(--line)}
+.time input{flex:1;accent-color:var(--ink)}.time output{width:120px;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink3)}
+main{display:grid;place-items:center;padding:28px 20px 12px;min-height:calc(100vh - 170px)}
+#stage{width:min(100%,1480px,calc((100vh - 230px) * 1.62));transition:width .3s}
+#stage.mobile{width:390px;outline:1px dashed var(--line);outline-offset:6px}
+#stage svg{display:block;width:100%;height:auto;overflow:visible}
+.note{max-width:1100px;margin:0 auto;padding:8px 20px 40px;color:var(--ink2);text-align:center}
+.note b{color:var(--ink);font-weight:500}
+.keys{color:var(--ink3);font-size:12px}
+/* concept tokens */
+.cx{--c-ink:#202124;--c-ink2:#5f6368;--c-ink3:#9aa0a6;--c-line:#dadce0;--c-paper:#fff;--c-soft:#f6f7f9;--c-edge:#202124;font-family:"Google Sans",system-ui,sans-serif}
+:root[data-theme="dark"] .cx{--c-ink:#e8eaed;--c-ink2:#bdc1c6;--c-ink3:#80868b;--c-line:#3c4043;--c-paper:#121316;--c-soft:#1b1d21;--c-edge:#e8eaed}
+.cx text{font-family:"Google Sans",system-ui,sans-serif}.cx .serif{font-family:"Libre Baskerville",Georgia,serif}
 </style></head>
 <body>
-<header><b>Motion lab</b><select id="kind"></select><button id="play">Play</button><button id="slow">Play ¼×</button><button id="reset">Reset</button><button id="settle">Settle</button>
-<input id="scrub" type="range" min="0" max="1" step="0.01" value="0"><span id="t">0.00 s</span><button id="w">Mobile width</button><button id="theme">Dark</button></header>
+<div class="bar"><b>Concept studio</b>
+  <div class="pick" id="pick"></div>
+  <div class="ctl"><button id="play">Replay</button><button id="pause">Pause</button><button id="end">Final frame</button>
+    <select id="rate"><option value="1">1×</option><option value="0.5">½×</option><option value="0.25">¼×</option></select>
+    <button id="mob" aria-pressed="false">Mobile</button><button id="dark" aria-pressed="false">Dark</button></div>
+</div>
+<div class="time"><input id="scrub" type="range" min="0" max="1" step="0.001" value="0"><output id="t">0.00 s</output></div>
 <main><div id="stage"></div></main>
-<script src="../illustrations.js"></script>
+<p class="note" id="note"></p>
+<p class="note keys">Space pause · R replay · ← → step 1/30 s · F final frame · M mobile · D dark · <a href="mechanical.html" style="color:inherit">earlier mechanical scenes</a></p>
+<script src="c-core.js"></script>
+<script src="c-a.js"></script><script src="c-b.js"></script><script src="c-c.js"></script><script src="c-d.js"></script>
 <script>
-const $=q=>document.querySelector(q),stage=$('#stage'),scrub=$('#scrub');let cur;
-const art={dailyDigest:{src:'../assets/daily-digest/reminder.webp'},athena:{a:'../assets/athena/dashboard.webp',b:'../assets/athena/tasks.webp'}};
-function load(k){stage.innerHTML='';cur=Illo.create(k,stage,{art:art[k],tempo:+(new URLSearchParams(location.search).get('tempo')||1)});scrub.max=cur.duration;scrub.value=0;show()}
-function show(){$('#t').textContent=cur.time.toFixed(2)+' s';scrub.value=cur.time;if(cur.state==='playing')requestAnimationFrame(show)}
-Illo.kinds.forEach(k=>$('#kind').add(new Option(k,k)));$('#kind').onchange=e=>load(e.target.value);
-$('#play').onclick=()=>{cur.reset();cur.play(1);show()};$('#slow').onclick=()=>{cur.reset();cur.play(.25);show()};
-$('#reset').onclick=()=>{cur.reset();show()};$('#settle').onclick=()=>{cur.settle();show()};
-scrub.oninput=()=>{cur.seek(+scrub.value);show()};
-$('#w').onclick=()=>stage.classList.toggle('mobile');$('#theme').onclick=()=>{const d=document.documentElement;d.dataset.theme=d.dataset.theme==='dark'?'':'dark'};
-window.lab={load,seek:t=>cur.seek(t),get cur(){return cur}};
-load(new URLSearchParams(location.search).get('k')||Illo.kinds[0]);
+const $=q=>document.querySelector(q),stage=$('#stage'),scrub=$('#scrub');
+const DIRS=[['A','Miniature worlds'],['B','Conceptual editorial'],['C','Kinetic geometry'],['D','Product-led editorial']];
+const P=new URLSearchParams(location.search);let id=P.get('k')||'A-dd',cur=null,narrow=P.get('m')==='1';
+DIRS.forEach(([d,name])=>{const s=document.createElement('span');s.textContent=d+' · '+name;$('#pick').append(s);
+  ['dd','career'].forEach(kind=>{const b=document.createElement('button');b.dataset.k=d+'-'+kind;b.textContent=kind==='dd'?'Daily Digest':'Career journey';b.onclick=()=>load(b.dataset.k,true);$('#pick').append(b)})});
+function load(k,play){id=k;const c=CX.R[k];if(!c){stage.textContent='Missing concept '+k;return}
+  history.replaceState(null,'','?k='+k+(narrow?'&m=1':''));stage.innerHTML='';stage.classList.toggle('mobile',narrow);
+  cur=CX.create(k,stage,{narrow});cur.rate=+$('#rate').value;scrub.max=cur.duration;cur.onframe=show;
+  document.querySelectorAll('.pick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+  $('#note').innerHTML='<b>'+c.title+'</b> — '+c.idea;$('#mob').setAttribute('aria-pressed',narrow);
+  if(play)cur.play();else cur.seek(0);show(cur.time)}
+function show(t){scrub.value=t;$('#t').textContent=t.toFixed(2)+' / '+cur.duration.toFixed(1)+' s';$('#pause').textContent=cur.state==='paused'?'Resume':'Pause'}
+$('#play').onclick=()=>{cur.reset();cur.play()};
+$('#pause').onclick=()=>{if(cur.state==='playing')cur.pause();else cur.play();show(cur.time)};
+$('#end').onclick=()=>{cur.settle();show(cur.time)};
+$('#rate').onchange=e=>cur.rate=+e.target.value;
+scrub.oninput=()=>{cur.pause();cur.seek(+scrub.value);show(cur.time)};
+$('#mob').onclick=()=>{narrow=!narrow;const t=cur.time,st=cur.state;load(id,false);cur.seek(t);if(st==='playing')cur.play()};
+$('#dark').onclick=()=>{const d=document.documentElement,on=d.dataset.theme!=='dark';d.dataset.theme=on?'dark':'';$('#dark').setAttribute('aria-pressed',on)};
+addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;const k=e.key.toLowerCase();
+  if(k===' '){e.preventDefault();$('#pause').click()}else if(k==='r')$('#play').click();else if(k==='f')$('#end').click();
+  else if(k==='m')$('#mob').click();else if(k==='d')$('#dark').click();
+  else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){cur.pause();cur.seek(cur.time+(e.key==='ArrowRight'?1:-1)/30);show(cur.time)}});
+if(P.get('dark')==='1')$('#dark').click();
+document.fonts.ready.then(()=>load(id,P.get('still')!=='1'));
+window.studio={load,get cur(){return cur},seek:t=>{cur.pause();cur.seek(t)},setNarrow:v=>{narrow=v;load(id,false)}};
 </script></body></html>

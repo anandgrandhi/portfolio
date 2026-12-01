@@ -85,7 +85,7 @@ function caseV2(p){const c=p.case,S=c.sections;
 /* The contents rail follows the reader: the section crossing 35% of the case viewport is current. */
 function caseSpy(){const links=$$('.case-contents a',scroll);if(!links.length)return;const y=scroll.getBoundingClientRect().top+scroll.clientHeight*.35;let on=0;links.forEach((a,i)=>{const el=$(a.getAttribute('href'),scroll);if(el&&el.getBoundingClientRect().top<=y)on=i});links.forEach((a,i)=>a.classList.toggle('on',i===on))}
 function openCase(id,trigger){
-  const p=data?.projects[id];if(!p)return;opener=trigger;setFollow(false);
+  const p=data?.projects[id];if(!p)return;opener=trigger;
   const a=p.article||{}, chapters=p.chapters||[];
   dialog.dataset.era=eras[id]||'blue';
   $('#case-company').textContent=p.company;
@@ -191,7 +191,6 @@ function update(t){
   if(!snap&&!ambientOn&&milestones.some((m,i)=>m.p>=1&&eraRects[i].bottom>0&&eraRects[i].top<h)){ambientOn=true;animate(ambient)}
   milestones.forEach((m,i)=>{const r=eraRects[i],c=r.top+r.height/2,on=m.el.classList.contains('in');const show=snap||(on?(c<h*.86&&c>h*.06):(c<h*.74&&c>h*.14));if(show!==on)m.el.classList.toggle('in',show)});
   status(h);
-  if(px>=0)followTarget();
   if(tickers.size){tickers.forEach(f=>{if(f(t,dt)===false)tickers.delete(f)});if(tickers.size)again=true}
   if(again)queue();else lastTick=0;
 }
@@ -290,30 +289,5 @@ $$('.hero .actions .button,#contact .button,#close-case').forEach(el=>magnetic(e
 $$('.dock a,.theme-toggle').forEach(el=>magnetic(el,.22,4));
 $$('#contact .button,#close-case').forEach(roll);
 
-/* Cursor follower: a "View case study" pill that trails the pointer over the project stage and the
-   secondary project rows. Position comes from the controller's spring; CSS only fades and scales it. */
-const follow=document.createElement('div');follow.className='follow';follow.setAttribute('aria-hidden','true');
-follow.innerHTML='<div class="follow-inner"><span class="follow-label">View case study <span>↗</span></span></div>';
-document.body.append(follow);
-let px=-1,py=-1,fx=0,fy=0,fOn=false,fSnap=true,fRunning=false;
-function setFollow(on,key){
-  if(on&&!fOn)fSnap=true;if(on!==fOn){fOn=!!on;follow.classList.toggle('on',fOn)}
-  if(fOn&&!fRunning){fRunning=true;animate(followTick)}
-}
-function followTarget(){
-  if(!fine.matches||reduced.matches||dialog.open||px<0)return setFollow(false);
-  const el=document.elementFromPoint(px,py);if(!el)return setFollow(false);
-  if(el.closest('.more-row')&&!el.closest('.company-link'))return setFollow(true,'row');
-  if(el.closest('.scene-art,.quiet-art'))return setFollow(true,'stage');
-  setFollow(false);
-}
-function followTick(t,dt){
-  const tx=px+16,ty=py+18;if(fSnap){fx=tx;fy=ty;fSnap=false}
-  const k=1-Math.exp(-dt*22);fx+=(tx-fx)*k;fy+=(ty-fy)*k;
-  follow.style.transform='translate3d('+fx.toFixed(1)+'px,'+fy.toFixed(1)+'px,0)';
-  if(Math.abs(tx-fx)<.2&&Math.abs(ty-fy)<.2){fRunning=false;return false}
-  return true;
-}
-addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;px=e.clientX;py=e.clientY;followTarget();if(fOn&&!fRunning){fRunning=true;animate(followTick)}},{passive:true});
-document.documentElement.addEventListener('pointerleave',()=>{px=-1;setFollow(false)});
+/* No cursor follower: the artwork stays unobstructed. Stages and rows are links in their own right. */
 
