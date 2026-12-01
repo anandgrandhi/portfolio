@@ -546,7 +546,7 @@ dialog .button.secondary{min-height:30px;padding:0 12px;font-family:var(--mono);
 .courier.on{opacity:1}
 
 /* Act 2: an open editorial gallery — copy beside a large illustrated stage, sides alternating. */
-.home .chapters{display:grid;gap:clamp(72px,11vw,168px)}
+.home .chapters{display:grid;gap:clamp(64px,8vw,120px)}
 .home .chapter{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:center;min-height:0;padding:0}
 .home .chapter:nth-child(even){grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
 .home .chapter:nth-child(even) .chapter-copy{order:2}

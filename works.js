@@ -53,7 +53,7 @@ const SCENES=[
       const tx=58+(i%2)*46,ty=150+Math.floor(i/2)*56,sx=30+rand(i)*170,sy=70+rand(i+9)*340,r0=(rand(i+3)-.5)*70;return {g,tx,ty,sx,sy,r0}});
     return m=>{sheets.forEach((s,i)=>{const a=.04+i*.05,k=ease(span(m,a,a+.4));setT(s.g,mix(s.sx,s.tx,k),mix(s.sy,s.ty,k),1,mix(s.r0,0,k));setC(s.g,'on',k>.98)});link.draw(span(m,.5,.7));setO(pv,span(m,.45,.55))}}},
   /* 2 · WhiteTable — separate modules are drawn into one coordinated system. */
-  {disc:[372,240,176],art:[[300,222,226],[456,334,246]],build(svg,K){
+  {disc:[372,240,176],art:[[296,222,226],[438,334,246]],build(svg,K){
     const hub=[104,240],links=[],mods=[];
     const ang=[-90,-28,34,148,212];
     ang.forEach((a,i)=>{const r=a*Math.PI/180,tx=hub[0]+Math.cos(r)*74,ty=hub[1]+Math.sin(r)*74;const l=K.rail('M'+hub[0]+' '+hub[1]+' L'+f1(tx)+' '+f1(ty),svg,'thin');K.drawable(l);links.push(l);
