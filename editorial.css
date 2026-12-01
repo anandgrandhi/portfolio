@@ -142,3 +142,13 @@
   .wl{border-radius:9px}
 }
 @media (prefers-reduced-motion:reduce){.work-step .chapter-copy,.work-step .outcomes>div{transition:none}}
+
+/* Stage geometry guard: intrinsic frame before JS measures the available space. */
+.works-stage{min-width:0;min-height:0;grid-template-columns:minmax(0,1fr)}
+.ws-frame{min-width:0;min-height:0;max-width:100%;aspect-ratio:760 / 640}
+.work-step .chapter-copy{min-width:0}
+/* Keep inactive copy legible and don't hide facts that haven't animated yet. */
+.js .work-step:not(.on) .chapter-copy{opacity:.72}
+.js .work-step .outcomes>div:not(.lit){opacity:.72}
+@media(max-width:768px){.ws-frame{aspect-ratio:390 / 400}.ws-label{max-width:54%;white-space:normal;height:auto;min-height:26px;padding-block:4px;line-height:1.2}}
+@media(prefers-reduced-motion:reduce){.js .work-step:not(.on) .chapter-copy,.js .work-step .outcomes>div:not(.lit){opacity:1}}

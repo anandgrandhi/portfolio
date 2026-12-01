@@ -66,11 +66,11 @@ function works(root,projects){
     P.forEach((p,k)=>{
       h+=`<div class="wp wp-${p.key}" data-k="${k}">`;
       if(p.grid){const box=nar?[3,6,94,88]:[6,8,88,84],g=2,cw=(box[2]-2*g)/3,ch=(box[3]-2*g)/3;
-        p.grid.forEach((n,i)=>{const c=i%3,r=i/3|0;h+=`<figure class="wl wl-tile" data-i="${i}" style="${rectCss([box[0]+c*(cw+g),box[1]+r*(ch+g),cw,ch])}"><img src="${A}byjus/${n}.webp" alt="" loading="lazy" decoding="async"></figure>`})}
+        p.grid.forEach((n,i)=>{const c=i%3,r=i/3|0;h+=`<figure class="wl wl-tile" data-i="${i}" style="${rectCss([box[0]+c*(cw+g),box[1]+r*(ch+g),cw,ch])}"><img src="${A}byjus/${n}.webp" alt="" loading="eager" decoding="async"></figure>`})}
       (p.layers||[]).forEach(([key,src,w,n,o])=>{const r=nar?n:w;if(!r)return;
         h+=`<figure class="wl wl-${key}${o.wheel?' wl-wheel':''}${o.contain?' wl-contain':''}" data-key="${key}" style="${rectCss(r)}">`+
-          (o.wheel?`<img src="${src}" alt="" loading="lazy" decoding="async" style="position:absolute;max-width:none;width:262.2%;height:auto;left:-21.66%;top:-3.1%">`
-          :`<img src="${src}" alt="" loading="lazy" decoding="async" style="object-position:${o.pos||'50% 50%'};${o.zoom?`transform:scale(${o.zoom});transform-origin:${o.pos||'50% 50%'}`:''}">`)+'</figure>'});
+          (o.wheel?`<img src="${src}" alt="" loading="eager" decoding="async" style="position:absolute;max-width:none;width:262.2%;height:auto;left:-21.66%;top:-3.1%">`
+          :`<img src="${src}" alt="" loading="eager" decoding="async" style="object-position:${o.pos||'50% 50%'};${o.zoom?`transform:scale(${o.zoom});transform-origin:${o.pos||'50% 50%'}`:''}">`)+'</figure>'});
       if(p.key==='dd'){const [cx,cy,r]=p.ring[L],[lx,ly]=p.label[L];
         h+=`<span class="ws-ring" style="left:${cx}%;top:${cy}%;width:${r*2}%;"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" pathLength="1"/></svg></span><span class="ws-label" style="left:${lx}%;top:${ly}%"><i></i>The daily reminder</span>`}
       if(p.key==='wt'){h+='<svg class="ws-links" viewBox="0 0 100 100" preserveAspectRatio="none">'+p.links.map(()=>'<path pathLength="1" vector-effect="non-scaling-stroke"/>').join('')+'</svg>'+p.links.map(()=>'<i class="ws-node"></i><i class="ws-node"></i>').join('')+'<i class="ws-pulse"></i>'}
@@ -114,7 +114,7 @@ function works(root,projects){
       const lb=seg(e,.56,.66);o.label.style.opacity=f(sat(lb*4)*(1-x));o.label.style.transform=`translateY(-50%) scale(${f(Math.max(.01,back(lb)))})`;
       const kp=io(seg(e,.58,.76));tf(o.phone,0,-28*(1-kp)-18*x,1,0,seg(e,.58,.66)*(1-x));
       const kt=io(seg(e,.64,.82));tf(o.tips,26*(1-kt),-22*x,1,0,seg(e,.64,.72)*(1-x));
-      count(0,seg(e,.5,.86))},
+      /* The approved figures stay readable and unchanged while their rows highlight. */},
     function ath(o,e,k){const a=io(IN(e,k)),x=io(OUT(e,k)),spin=(e-.2)*34;
       tf(o.wheel,-64*(1-a)-56*x,0,1,-170*(1-a)-150*x+spin,seg(e,-.16,-.04)*(1-seg(e,1,1.14)));
       const kd=io(seg(e,.08,.4)),kt=io(seg(e,.16,.48));
@@ -152,17 +152,13 @@ function works(root,projects){
       o.boxes.forEach((b,i)=>{const lit=seg(e,.12+i*.12-.02,.12+i*.12+.04);b.style.opacity=f(lit)});
       o.chips.forEach((c,i)=>{const kk=seg(e,.52+i*.09,.7+i*.09);tf(c,0,12*(1-io(kk)),mix(.96,1,back(kk)),0,sat(kk*2.5));
         o.drops[i].style.transform=`scaleY(${f(io(seg(e,.48+i*.09,.56+i*.09)))})`})}];
-  function count(k,p){const st=steps[k];if(!st)return;st.querySelectorAll('.outcomes dt').forEach((dt,i)=>{const fin=dt.dataset.final;if(!fin)return;const kk=sat((p-i*.12)/.7);
-    if(kk>=1){if(dt.textContent!==fin)dt.textContent=fin;return}
-    const m=fin.match(/(\d+)k\s*→\s*(\d+)k/);if(m){dt.textContent=m[1]+'k → '+Math.round(mix(+m[1],+m[2],kk))+'k';return}
-    const n=fin.match(/[\d.]+/);if(!n)return;const dec=(n[0].split('.')[1]||'').length;dt.textContent=fin.replace(n[0],mix(fin.includes('×')?1:0,+n[0],kk).toFixed(dec))})}
   function draw(){
     panelAt(Gs);
     groups.forEach((g,k)=>{const e=Gs-k,on=e>-.6&&e<1.2;g.style.visibility=on?'visible':'hidden';if(on||g._e!==undefined&&g._e!==e&&(g._e>-.6&&g._e<1.2)){MOT[k](E[k],e,k);g._e=e}});
     /* outcomes light in step with the artwork; the index follows */
     steps.forEach((s,k)=>{const e=Gs-k;s.querySelectorAll('.outcomes>div').forEach((d,i)=>d.classList.toggle('lit',reduced.matches||e>.42+i*.12))});
     dots.forEach((d,i)=>d.style.setProperty('--p',f(sat(Gs-i))));
-    const a=Math.max(0,Math.min(5,Math.floor(Gs+.12)));if(a!==active){active=a;steps.forEach((s,i)=>s.classList.toggle('on',i===a));dots.forEach((d,i)=>d.classList.toggle('on',i===a))}
+    const a=Math.max(0,Math.min(5,Math.floor(Gs)));if(a!==active){active=a;steps.forEach((s,i)=>s.classList.toggle('on',i===a));dots.forEach((d,i)=>d.classList.toggle('on',i===a))}
   }
   function tick(n){const dt=last?Math.min(.05,(n-last)/1000):1/60;last=n;const d=G-Gs;
     Gs+=d*(1-Math.exp(-dt*api.k));if(Math.abs(G-Gs)<.0006)Gs=G;draw();if(Gs!==G)raf=requestAnimationFrame(tick);else{raf=0;last=0}}
@@ -171,17 +167,21 @@ function works(root,projects){
       const y=scrollY;tops=steps.map(s=>{const r=s.getBoundingClientRect();return [r.top+y,r.height]});
       /* the frame keeps its composed aspect and fits the stage at any viewport height */
       const [fw,fh]=FRAME[nar?'narrow':'wide'],idx=stage.querySelector('.ws-index'),aw=stage.clientWidth,ah=stage.clientHeight-(idx?idx.offsetHeight+14:0)-(nar?10:0);
-      const sc=Math.min(aw/fw,ah/fh);FW=Math.max(1,fw*sc);FH=Math.max(1,fh*sc);frame.style.width=f(FW)+'px';frame.style.height=f(FH)+'px';draw()},
+      /* Use the measured stage when available; never collapse artwork to a 1px frame during layout. */
+      const availableW=aw||root.clientWidth||innerWidth;
+      const availableH=ah>0?ah:Math.max(120,innerHeight*(nar?.52:.80)-48);
+      const sc=Math.min(availableW/fw,availableH/fh);FW=Math.max(1,fw*sc);FH=Math.max(1,fh*sc);frame.style.width=f(FW)+'px';frame.style.height=f(FH)+'px';draw()},
     update(h,y,speed,snap){
       if(!tops.length)return;
-      const line=h*(nar?.74:.5);let g=-1;
-      for(let k=0;k<tops.length;k++){const [t,ht]=tops[k];if(line>=t)g=k+Math.min(1.2,(line-t)/ht)}
-      if(g===-1){const [t]=tops[0];g=-Math.min(1,(t-line)/(h*.6))}
+      /* Step tops are document coordinates; convert the reading line to the same space. */
+      const line=y+h*(nar?.74:.5);let g=-1;
+      for(let k=0;k<tops.length;k++){const [t,ht]=tops[k];if(line>=t)g=k+Math.min(1.2,(line-t)/Math.max(1,ht))}
+      if(g===-1){const [t]=tops[0];g=-Math.min(.49,(t-line)/(h*.6))}
       g=Math.min(g,5+(nar?1:.92));G=g;
       /* reduced motion: each project's finished composition, swapped at the boundaries */
-      if(snap||reduced.matches){const k=Math.max(0,Math.min(5,Math.round(g-.36)));Gs=k+.8;G=Gs;cancelAnimationFrame(raf);raf=0;draw();return}
+      if(snap||reduced.matches){const k=Math.max(0,Math.min(5,Math.floor(g)));Gs=k+.85;G=Gs;cancelAnimationFrame(raf);raf=0;last=0;draw();return}
       api.k=10+Math.min(30,speed/120);
-      if(Math.abs(G-Gs)>1.1){Gs=G;draw();return} /* fast travel resolves to the right state at once */
+      if(Math.abs(G-Gs)>1.1){cancelAnimationFrame(raf);raf=0;last=0;Gs=G;draw();return} /* fast travel resolves to the right state at once */
       if(!raf&&G!==Gs){last=0;raf=requestAnimationFrame(tick)}},
     get state(){return {G,Gs,active}}};
   build();Gs=G;draw();
