@@ -3,12 +3,8 @@
 'use strict';
 const $=(q,root=document)=>root.querySelector(q), $$=(q,root=document)=>Array.from(root.querySelectorAll(q));
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-/* Smooth scrolling — Lenis (MIT, darkroom.engineering, vendored). It eases wheel input onto the
-   native scroll position, so sticky stages, the career ball and every scroll reader below keep
-   working unchanged. Touch keeps the platform's own momentum. Off under reduced motion. */
-const smooth=!!window.Lenis&&!reduced.matches;
-const lenis=smooth?new Lenis({lerp:.085,wheelMultiplier:1,autoRaf:true,anchors:{offset:-32},prevent:n=>!!n.closest?.('dialog')}):null;
-let caseLenis=null;
+/* Scrolling is native: the browser owns the scroll position (wheel, trackpad, touch, keys, anchors,
+   the case dialog's own scroller). Everything below only reads scrollY once per frame and draws. */
 const ns='http://www.w3.org/2000/svg';
 const clamp=n=>Math.max(0,Math.min(1,n));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -29,7 +25,7 @@ const covers={
 /* Short-lived effects register a ticker; update() runs them and keeps a frame queued only while any is live. */
 const tickers=new Set();
 function animate(fn){tickers.add(fn);queue()}
-let data=null, chapters=[], stageLayers=[], progress=[], marker=null, markerX=null, markerTarget=0, active=-1, raf=0, layout=true, opener=null, copyTimer=0;
+let data=null, chapters=[], stages=[], active=-1, raf=0, layout=true, opener=null, copyTimer=0;
 /* Google text motion: split a block into word spans; CSS staggers them by --i. Text content is unchanged. */
 function splitWords(el,kind,base){if(!el||el.dataset.split)return;el.dataset.split=kind;const words=el.textContent.trim().split(/\s+/);el.setAttribute('aria-label',el.textContent.trim());el.innerHTML=words.map((w,i)=>'<span class="word" aria-hidden="true" style="--i:'+i+'">'+esc(w)+(i<words.length-1?' ':'')+'</span>').join('');el.classList.add('split','split-'+kind);if(base)el.style.setProperty('--base',base)}
 const media=(src,alt,first=false)=>'<img src="'+esc(src)+'" alt="'+esc(alt)+'" width="800" height="600" loading="'+(first?'eager':'lazy')+'" decoding="async">';
@@ -40,45 +36,20 @@ function bindMedia(root){
 }
 function render(d){
   data=d;
-  $('#chapters').innerHTML=featured.map((id,i)=>{const p=d.projects[id];return '<article class="chapter" id="project-'+num(i)+'" data-era="'+eras[id]+'"><p class="eyebrow">'+num(i)+' · '+company(p)+'</p><h3>'+esc(p.title)+'</h3>'+(p.category?'<p class="scope">'+esc(p.category)+'</p>':'')+'<div class="mobile-visual">'+cover(id,i===0)+'</div>'+'<p>'+esc(p.summary)+'</p>'+(p.outcomes?.length?'<dl class="outcomes">'+p.outcomes.map(([v,l])=>'<div><dt>'+esc(v)+'</dt><dd>'+esc(l)+'</dd></div>').join('')+'</dl>':'')+'<button class="button text" type="button" data-case="'+id+'">View case study <span aria-hidden="true">↗</span></button></article>'}).join('');
-  $('#stage-frame').innerHTML=featured.map((id,i)=>cover(id,i===0)).join('');
-  $('#progress').innerHTML=featured.map((id,i)=>'<a href="#project-'+num(i)+'" aria-label="'+esc(d.projects[id].title)+'"></a>').join('')+'<span class="progress-marker" aria-hidden="true"></span>';
+  /* Open editorial gallery: each project is a stage (original illustration + the real artifacts) beside its copy. */
+  $('#chapters').innerHTML=featured.map((id,i)=>{const p=d.projects[id];return '<article class="chapter" id="project-'+num(i)+'" data-era="'+eras[id]+'"><div class="chapter-copy"><p class="eyebrow">'+num(i)+' · '+company(p)+'</p><h3>'+esc(p.title)+'</h3>'+(p.category?'<p class="scope">'+esc(p.category)+'</p>':'')+'<p>'+esc(p.summary)+'</p>'+(p.outcomes?.length?'<dl class="outcomes">'+p.outcomes.map(([v,l])=>'<div><dt>'+esc(v)+'</dt><dd>'+esc(l)+'</dd></div>').join('')+'</dl>':'')+'<button class="button text" type="button" data-case="'+id+'">View case study <span aria-hidden="true">↗</span></button></div><div class="work-stage">'+cover(id,i===0)+'</div></article>'}).join('');
   $('#more-list').innerHTML=secondary.map(id=>{const p=d.projects[id];return '<div class="more-row"><button class="more-open" type="button" data-case="'+id+'"><span>'+esc(p.title)+'</span><span aria-hidden="true">↗</span></button>'+company({...p,organisation:p.label||p.organisation})+'</div>'}).join('');
-  $('#stage-count').innerHTML='<span class="flip" id="stage-flip" aria-hidden="true"></span><span class="sr-only" id="stage-num"></span> / '+String(featured.length).padStart(2,'0');
-  chapters=$$('.chapter');stageLayers=$$('#stage-frame .visual');progress=$$('#progress a');marker=$('.progress-marker');
+  chapters=$$('.chapter');
   $$('.more-open>span:first-child').forEach(lift);$$('.button').forEach(roll);
-  bindMedia($('#work'));setActive(0);observeReveals();layout=true;queue();
+  bindMedia($('#work'));
+  stages=chapters.map((c,i)=>{const st=$('.work-stage',c);return {el:st,...Works.scene(st,i,$('.visual',st),{handoff:i===0})}});
+  observeReveals();layout=true;queue();
+  /* Deep links to a project resolve once the projects exist (they are rendered from content.json). */
+  const target=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(target&&$('#chapters').contains(target)){const go=()=>target.scrollIntoView({block:'start',behavior:'instant'}),y=()=>Math.abs(target.getBoundingClientRect().top)<4;go();
+    /* Late font swaps above can move it; re-aim only if the reader hasn't scrolled away themselves. */
+    let at=scrollY;Promise.all([document.fonts?.ready,new Promise(r=>addEventListener('load',r,{once:true})).catch(()=>{})]).then(()=>{if(Math.abs(scrollY-at)<2&&!y())go()});setTimeout(()=>{if(Math.abs(scrollY-at)<2&&!y())go()},1200)}
 }
-function placeMarker(){if(!marker||active<0)return;const a=progress[active];markerTarget=a.offsetLeft+a.offsetWidth/2;if(markerX===null){markerX=markerTarget;marker.style.transform='translateX('+markerX+'px)'}queue()}
-function setActive(i){
-  if(i===active||!data)return;
-  const prev=active,dir=prev<0||i>prev?'down':'up';active=i;
-  $('#stage-frame').dataset.dir=dir;
-  stageLayers.forEach((el,n)=>{el.classList.toggle('current',i===n);el.classList.toggle('leaving',n===prev);el.setAttribute('aria-hidden',String(i!==n))});
-  /* Existing stage layers transition directly; no image clones or extra 3D surfaces. */
-  progress.forEach((el,n)=>{if(i===n)el.setAttribute('aria-current','true');else el.removeAttribute('aria-current')});
-  $('.stage').dataset.era=eras[featured[i]];placeMarker();
-  scramble($('#stage-company'),data.projects[featured[i]].company);
-  flip($('#stage-flip'),num(i));$('#stage-num').textContent=num(i);
-}
-/* Counter — Google's number flipper (ai-number-flipper): each digit is a column of
-   0-9 repeated three times; the column slides to the new digit in .3 s, rolling through
-   the digits between. The third set is used when a column wraps, so it never spins backwards. */
-function flip(el,value){
-  if(!el)return;const digits=String(value).split('');
-  if(!el.cols||el.cols.length!==digits.length){
-    el.innerHTML=digits.map(()=>'<span class="flip-col">'+Array.from({length:30},(_,k)=>'<span>'+(k%10)+'</span>').join('')+'</span>').join('');
-    el.cols=[...el.children];el.vals=digits.map(()=>0);
-  }
-  const unit=el.cols[0].firstElementChild.getBoundingClientRect().height;if(!unit)return;
-  const at=(d,set)=>unit*(+d+10*(set-1));
-  el.classList.remove('animate');
-  digits.forEach((d,n)=>{if(el.vals[n]!==+d)el.cols[n].style.transform='translateY(-'+at(el.vals[n],2)+'px)'});
-  requestAnimationFrame(()=>{
-    el.classList.add('animate');
-    digits.forEach((d,n)=>{const y=Math.abs(el.vals[n]-+d)>=10?at(d,el.vals[n]>+d?1:3):at(d,2);el.cols[n].style.transform='translateY(-'+y+'px)';el.vals[n]=+d});
-  });
-}
+function setActive(i){if(i!==active&&data)active=i}
 const dialog=$('#case-dialog'), scroll=$('#case-scroll');
 function figure(a){return a?.src?'<figure class="case-figure">'+media(a.src,a.caption)+'<figcaption>'+esc(a.caption)+(a.kind?' · '+esc(a.kind):'')+'</figcaption></figure>':''}
 function gallery(g){if(!g?.images?.length)return '';return '<figure class="case-figure"><div class="gallery">'+g.images.map(a=>'<div class="gallery-item">'+(a.webm?'<video autoplay muted loop playsinline preload="metadata" width="800" height="600" aria-label="'+esc(a.title)+'"><source src="'+esc(a.webm)+'" type="video/webm"></video>':media(a.src,a.title))+'<span>'+esc(a.title)+'</span></div>').join('')+'</div><figcaption>'+esc(g.caption)+'</figcaption></figure>'}
@@ -116,24 +87,24 @@ function openCase(id,trigger){
   $$('.gallery-item',scroll).forEach(item=>{const m=$('img,video',item);if(!m)return;const mark=()=>{const w=m.naturalWidth||m.videoWidth,h=m.naturalHeight||m.videoHeight;if(w&&h&&h>w*1.05)item.classList.add('is-portrait')};if(m.tagName==='VIDEO')m.addEventListener('loadedmetadata',mark,{once:true});else if(m.complete)mark();else m.addEventListener('load',mark,{once:true})});
   $$('video',scroll).forEach(v=>{v.muted=true;if(reduced.matches){v.removeAttribute('autoplay');v.controls=true}else v.play?.().catch(()=>{v.controls=true})});
   dialog.showModal();scroll.scrollTop=0;caseProgress();caseSpy();$('#close-case').focus();
-  /* The case view scrolls inside the dialog: the page stops, and the case gets its own instance. */
-  if(smooth){lenis.stop();caseLenis=new Lenis({wrapper:scroll,content:scroll.firstElementChild,lerp:.085,autoRaf:true})}
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-case]');if(b)openCase(Number(b.dataset.case),b)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-case]');if(b)return openCase(Number(b.dataset.case),b);
+  /* The whole project stage is a pointer shortcut to its case; keyboard users have the button. */
+  const st=e.target.closest('.work-stage');if(st){const btn=$('[data-case]',st.closest('.chapter'));if(btn)openCase(Number(btn.dataset.case),btn)}});
 $('#close-case').addEventListener('click',()=>dialog.close());
-dialog.addEventListener('close',()=>{ caseLenis?.destroy();caseLenis=null;lenis?.start();$$('video',scroll).forEach(v=>v.pause());scroll.replaceChildren();opener?.focus();});
+dialog.addEventListener('close',()=>{ $$('video',scroll).forEach(v=>v.pause());scroll.replaceChildren();opener?.focus();});
 /* Reading progress across the case. */
 const caseBar=$('#case-progress-bar');
 function caseProgress(){const r=scroll.scrollHeight-scroll.clientHeight;caseBar.style.transform='scaleX('+(r>0?Math.min(1,scroll.scrollTop/r):0).toFixed(4)+')'}
 scroll.addEventListener('scroll',()=>{caseProgress();caseSpy()},{passive:true});
-scroll.addEventListener('click',e=>{const a=e.target.closest('.case-contents a');if(!a)return;const el=$(a.getAttribute('href'),scroll);if(el){e.preventDefault();if(caseLenis){caseLenis.scrollTo(el,{offset:-24});return}el.scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'})}});
+scroll.addEventListener('click',e=>{const a=e.target.closest('.case-contents a');if(!a)return;const el=$(a.getAttribute('href'),scroll);if(el){e.preventDefault();el.scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'})}});
 $('#copy-email')?.addEventListener('click',async()=>{const btn=$('#copy-email'),addr=$('#email').textContent,status=$('#copy-status');try{await navigator.clipboard.writeText(addr);status.textContent='Copied';rollTo(btn,'Copied');btn.classList.add('done');haptic([10,40,10])}catch{status.textContent='Select and copy the email address.'}clearTimeout(copyTimer);copyTimer=setTimeout(()=>{status.textContent='';rollTo(btn,'Copy email');btn.classList.remove('done')},1600)});
 /* Single visual vocabulary: flat isometric modules (Lottie-like), in the era colour. */
 function svg(tag,attrs={}){const el=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);return el}
 /* Career scenes live in scenes.js; this controller scrubs their build and runs their ambient loop. */
 const milestones=$$('.milestone').map((el,i)=>({el,p:1,...Scenes.create($('.milestone-art',el),i)}));
 let ambientOn=false;
-function ambient(t){let any=false;milestones.forEach(m=>{const r=m.el.getBoundingClientRect();if(m.p>=1&&r.bottom>0&&r.top<innerHeight){m.tick(t/1000);any=true}});if(!any)ambientOn=false;return any}
+function ambient(t){let any=false;if(G)milestones.forEach((m,i)=>{const top=G.milestones[i].top-scrollY;if(m.p>=1&&top+G.milestones[i].h>0&&top<innerHeight){m.tick(t/1000);any=true}});if(!any)ambientOn=false;return any}
 /* Career journey — Google timeline mechanics: grey stations joined by U-dip arcs; one era-coloured ball
    dwells at each station and travels between them, following with damped lerp (≈ .18 per frame at 60 fps). */
 const career=$('#career'),track=$('#career-track'),path=$('#track-base'),ball=$('#track-ball'),stationGroup=$('#track-stations');
@@ -166,23 +137,54 @@ function targetLength(y){
   for(let i=0;i<stationY.length-1;i++){if(y<=stationY[i+1]){const u=clamp((y-stationY[i])/(stationY[i+1]-stationY[i])),v=clamp((u-.25)/.5),e=v*v*v*(v*(6*v-15)+10);return stationL[i]+(stationL[i+1]-stationL[i])*e}}
   return stationL[stationL.length-1];
 }
+/* Geometry cache: document positions are measured only when layout changes (resize, fonts, content),
+   never per frame, so scrolling costs one scrollY read and a handful of transform writes. */
+let G=null;
+const workEl=$('#work'),threadEl=$('#thread'),threadEndEl=$('#thread-end'),courier=$('#courier');
+const thread=threadEl?Works.thread(threadEl,{hand:5}):null,threadEnd=threadEndEl?Works.thread(threadEndEl):null;
+const docTop=el=>el.getBoundingClientRect().top+scrollY;
+function measureAll(){
+  const wr=workEl.getBoundingClientRect();
+  thread?.size();threadEnd?.size();
+  G={nav:navSections.map(docTop),status:statusSections.map(docTop),chapters:chapters.map(docTop),
+    stages:stages.map(s=>{const r=s.el.getBoundingClientRect();return {top:r.top+scrollY,left:r.left,w:r.width}}),
+    milestones:milestones.map(m=>{const r=m.el.getBoundingClientRect();return {top:r.top+scrollY,h:r.height}}),
+    career:docTop(career),thread:threadEl&&{top:docTop(threadEl),h:threadEl.offsetHeight},end:threadEndEl&&{top:docTop(threadEndEl),h:threadEndEl.offsetHeight},
+    work:wr.top+scrollY,docH:document.documentElement.scrollHeight,courier:null};
+  /* The courier: the yellow node leaves the resolved strand and rides down into the first project's pulley. */
+  const hand=thread?.hand(),s0=stages[0],g0=G.stages[0];
+  if(hand&&s0&&g0){const tr=threadEl.getBoundingClientRect(),k=g0.w/600;
+    G.courier={x0:tr.left-wr.left+hand.at[0],y0:G.thread.top-G.work+hand.at[1],x1:g0.left-wr.left+s0.cx*k,y1:g0.top-G.work+s0.top*k,r0:+hand.node.getAttribute('r')||10,r1:12*k}}
+}
+/* The line on screen where travelling nodes ride: the courier and every project's strand node hold here. */
+const RIDE=.7;
 function update(t){
   raf=0;const needsLayout=layout;layout=false;
   const dt=lastTick?Math.min(.05,(t-lastTick)/1000):1/60;lastTick=t;
-  if(needsLayout){measure();placeMarker()}
+  if(needsLayout){measure();measureAll()}
   const h=innerHeight,top=scrollY,snap=reduced.matches,k=1-Math.exp(-dt*12);let again=false;
-  const navRects=navSections.map(e=>e.getBoundingClientRect());
-  const chapterRects=chapters.map(e=>e.getBoundingClientRect());
-  const careerRect=career.getBoundingClientRect(),eraRects=milestones.map(m=>m.el.getBoundingClientRect());
-  let n=-1;navRects.forEach((r,i)=>{if(r.top<=h*.35)n=i});if(top+h>=document.documentElement.scrollHeight-4)n=2;
+  const careerTop=G.career-top,eraRects=G.milestones.map(m=>({top:m.top-top,bottom:m.top-top+m.h,height:m.h}));
+  let n=-1;G.nav.forEach((y,i)=>{if(y-top<=h*.35)n=i});if(top+h>=G.docH-4)n=2;
   $('#header').classList.toggle('scrolled',top>8);
-  if(n!==navActive||needsLayout){navActive=n;navLinks.forEach((a,i)=>{if(i===n)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});if(n<0)indicator.style.opacity='0';else{const a=navLinks[n];indicator.style.transform='translateX('+a.offsetLeft+'px) scaleX('+(a.offsetWidth/32)+')';indicator.style.opacity='1'}}
-  if(chapters.length){let i=0;chapterRects.forEach((r,j)=>{if(r.top<=h*.48)i=j});setActive(i)}
-  /* Project navigation ball. */
-  if(marker&&markerX!==null){if(snap)markerX=markerTarget;else{markerX+=(markerTarget-markerX)*k;if(Math.abs(markerTarget-markerX)>.3)again=true;else markerX=markerTarget}marker.style.transform='translateX('+markerX.toFixed(2)+'px)'}
+  if(n!==navActive||needsLayout){navActive=n;navLinks.forEach((a,i)=>{if(i===n)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}
+  if(chapters.length){let i=0;G.chapters.forEach((y,j)=>{if(y-top<=h*.48)i=j});setActive(i)}
+  /* Act 1 → 2: the strand resolves, then its yellow node rides down into the first project. */
+  if(thread){const c=G.thread.top+G.thread.h/2-top;thread.draw(snap?1:clamp((1.05*h-c)/(.31*h)))}
+  /* The ending resolves on arrival, and always by the bottom of the page, however short the viewport. */
+  if(threadEnd){const c=G.end.top+G.end.h/2-top,end=clamp((top+h-(G.docH-h*.9))/(h*.6));threadEnd.draw(snap?1:Math.max(clamp((1.02*h-c)/(.42*h)),end))}
+  const C=G.courier;
+  if(C&&courier){const hand=thread.hand();
+    if(snap){courier.classList.remove('on');hand.node.style.opacity=''}
+    else{const y=top+h*RIDE-G.work,u=(y-C.y0)/(C.y1-C.y0),on=u>0&&u<1;
+      courier.classList.toggle('on',on);hand.node.style.opacity=u>0?'0':'';
+      if(on){const e=u*u*(3-2*u),x=C.x0+(C.x1-C.x0)*e,s=(C.r0+(C.r1-C.r0)*e)/10;courier.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0) scale('+s.toFixed(3)+')'}}}
+  /* Project scenes: each strand node is held on the same ride line, lands, and its scene builds. */
+  stages.forEach((s,i)=>{const g=G.stages[i];if(!g)return;const k=g.w/600,st=g.top-top;
+    if(st>h*1.2||st+g.w*.8<-h*.2){if(snap)s.draw(1e4);return}
+    s.draw(snap?1e4:Math.round((h*RIDE-(st+s.top*k))/k*10)/10)});
   /* Career ball. */
   if(pts.length){
-    const target=targetLength(h*.5-careerRect.top);
+    const target=targetLength(h*.5-careerTop);
     if(ballL===null||snap||needsLayout&&Math.abs(target-ballL)>h)ballL=target;
     else{ballL+=(target-ballL)*k;if(Math.abs(target-ballL)>.3)again=true;else ballL=target}
     const p=pointAt(ballL),key=p.x.toFixed(2)+','+p.y.toFixed(2);if(ball.dataset.position!==key){ball.setAttribute('cx',p.x.toFixed(2));ball.setAttribute('cy',p.y.toFixed(2));ball.dataset.position=key}
@@ -194,7 +196,6 @@ function update(t){
   /* Illustrations build with the scroll: 0 when the milestone's centre enters the viewport, complete when it reaches the middle — the moment the ball arrives. */
   milestones.forEach((m,i)=>{const r=eraRects[i],c=r.top+r.height/2,p=snap?1:clamp((h-c)/(h*.46));if(m.renderedP!==p){m.p=p;m.draw(p);m.renderedP=p}});
   if(!snap&&!ambientOn&&milestones.some((m,i)=>m.p>=1&&eraRects[i].bottom>0&&eraRects[i].top<h)){ambientOn=true;animate(ambient)}
-  /* Era copy: one scroll-driven state per milestone (no second controller). Fully on while its centre is inside the viewport band, fully off outside; hysteresis stops flicker at the edges. */
   milestones.forEach((m,i)=>{const r=eraRects[i],c=r.top+r.height/2,on=m.el.classList.contains('in');const show=snap||(on?(c<h*.86&&c>h*.06):(c<h*.74&&c>h*.14));if(show!==on)m.el.classList.toggle('in',show)});
   status(h);
   if(px>=0)followTarget();
@@ -207,7 +208,7 @@ let pillKey='';
 const dock=$('.dock');
 function status(h){
   dock?.classList.toggle('away',scrollY<h*.45);
-  if(!pill)return;let s=-1;statusSections.forEach((el,i)=>{if(el.getBoundingClientRect().top<=h*.5)s=i});
+  if(!pill||!G)return;let s=-1;G.status.forEach((y,i)=>{if(y-scrollY<=h*.5)s=i});
   let text='',era='';
   if(s===0&&data&&active>=0){text=data.projects[featured[active]].company+' · '+num(active)+' / '+String(featured.length).padStart(2,'0');era=eras[featured[active]]}
   else if(s===1){const i=Math.max(0,arrived>=0?arrived:ballEra);text=$('.milestone-copy .eyebrow',milestones[i].el).textContent;era=milestones[i].el.dataset.era}
@@ -222,7 +223,8 @@ themeBtn?.addEventListener('click',()=>{const t=document.documentElement.dataset
 if(document.documentElement.dataset.theme==='dark')themeBtn?.setAttribute('aria-label','Switch to light theme');
 function queue(){if(!raf)raf=requestAnimationFrame(update)}
 addEventListener('scroll',queue,{passive:true});addEventListener('resize',()=>{layout=true;queue()},{passive:true});reduced.addEventListener?.('change',()=>queue());
-if('ResizeObserver'in window)new ResizeObserver(()=>{layout=true;queue()}).observe(career);
+if('ResizeObserver'in window){const ro=new ResizeObserver(()=>{layout=true;queue()});ro.observe(career);ro.observe(document.body)}
+document.fonts?.ready.then(()=>{layout=true;queue()});
 /* Reveals: blocks below the fold rise in with Google timings; anything already in view plays immediately. */
 let revealObserver;
 function observeReveals(){
@@ -302,7 +304,6 @@ follow.innerHTML='<div class="follow-inner"><span class="follow-label">View case
 document.body.append(follow);
 let px=-1,py=-1,fx=0,fy=0,fOn=false,fSnap=true,fRunning=false;
 function setFollow(on,key){
-  $('#stage-frame')?.classList.toggle('has-follow',key==='stage');
   if(on&&!fOn)fSnap=true;if(on!==fOn){fOn=!!on;follow.classList.toggle('on',fOn)}
   if(fOn&&!fRunning){fRunning=true;animate(followTick)}
 }
@@ -310,7 +311,7 @@ function followTarget(){
   if(!fine.matches||reduced.matches||dialog.open||px<0)return setFollow(false);
   const el=document.elementFromPoint(px,py);if(!el)return setFollow(false);
   if(el.closest('.more-row')&&!el.closest('.company-link'))return setFollow(true,'row');
-  const stage=el.closest('#stage-frame');if(stage&&stage.offsetParent)return setFollow(true,'stage');
+  if(el.closest('.work-stage'))return setFollow(true,'stage');
   setFollow(false);
 }
 function followTick(t,dt){
@@ -322,28 +323,4 @@ function followTick(t,dt){
 }
 addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;px=e.clientX;py=e.clientY;followTarget();if(fOn&&!fRunning){fRunning=true;animate(followTick)}},{passive:true});
 document.documentElement.addEventListener('pointerleave',()=>{px=-1;setFollow(false)});
-$('#stage-frame').addEventListener('click',()=>{const b=$('#project-'+num(active)+' [data-case]');if(b)openCase(Number(b.dataset.case),b)});
 
-/* Split transition for the sticky stage: the outgoing project falls away in strips while the next
-   rises in, staggered in the scroll direction. A swap requested mid-split (fast scrolling) cancels
-   it and falls back to the plain crossfade, so the stage never queues up a backlog of motion. */
-let splitBusy=null;
-function splitSwap(from,to,dir){
-  const frame=$('#stage-frame');
-  if(splitBusy){splitBusy.cancel();return}
-  if(reduced.matches||!frame.offsetParent||!from||!to||typeof frame.animate!=='function')return;
-  const N=7,down=dir==='down'?1:-1,order=k=>down>0?k:N-1-k;
-  const make=src=>{const layer=document.createElement('div');layer.className='strip-layer';const parts=[];
-    for(let k=0;k<N;k++){const s=src.cloneNode(true);s.classList.remove('current','leaving');s.classList.add('strip');s.setAttribute('aria-hidden','true');
-      $$('img',s).forEach(i=>i.loading='eager');
-      s.style.clipPath='inset(0 '+Math.max(0,100-(k+1)*100/N-.2).toFixed(3)+'% 0 '+(k*100/N).toFixed(3)+'%)';
-      s.style.transformOrigin=((k+.5)*100/N).toFixed(2)+'% 50%';layer.append(s);parts.push(s)}
-    frame.append(layer);return {layer,parts}};
-  const out=make(from),inn=make(to),anims=[];
-  frame.classList.add('splitting');
-  out.parts.forEach((s,k)=>anims.push(s.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY('+(-down*22)+'px) rotateX('+(down*16)+'deg) scale(.98)'}],{duration:340,delay:order(k)*28,easing:'cubic-bezier(.4,0,.2,1)',fill:'both'})));
-  inn.parts.forEach((s,k)=>anims.push(s.animate([{opacity:0,transform:'translateY('+(down*30)+'px) rotateX('+(-down*20)+'deg)'},{opacity:1,transform:'none'}],{duration:620,delay:150+order(k)*44,easing:'cubic-bezier(.22,1,.36,1)',fill:'both'})));
-  const clear=()=>{out.layer.remove();inn.layer.remove();frame.classList.remove('splitting');splitBusy=null};
-  splitBusy={cancel(){anims.forEach(a=>a.cancel());clear()}};
-  Promise.all(anims.map(a=>a.finished)).then(()=>{to.style.transition='none';clear();void to.offsetWidth;requestAnimationFrame(()=>{to.style.transition=''})},()=>{});
-}

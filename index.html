@@ -8,16 +8,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:opsz,wght@17..18,400..700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Spline+Sans+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="vendor/lenis.css">
 <link rel="stylesheet" href="styles.css">
 <script>document.documentElement.classList.add('js');try{const t=localStorage.getItem('desk-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<script src="vendor/lenis.min.js" defer></script>
 <script src="hero.js" defer></script>
 <script src="scenes.js" defer></script>
+<script src="works.js" defer></script>
 <script src="main.js" defer></script>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 </head>
-<body>
+<body class="home">
 <div class="desk" aria-hidden="true"></div>
 <a class="skip" href="#work">Skip to work</a>
 <header class="topbar" id="header">
@@ -34,15 +33,10 @@
   </section>
   <section class="section wrap" id="work" aria-labelledby="work-title">
     <div class="bridge"><p class="statement">Previously at Amazon, I led initiatives to improve customer engagement, product adoption and operational efficiency. Today, I focus on applying AI to solve problems across products and operations.</p></div>
+    <div class="thread" id="thread" aria-hidden="true"></div>
     <div class="section-heading"><p class="eyebrow">Selected work</p><h2 id="work-title">Problems I’ve solved.</h2></div>
-    <div class="work-grid">
-      <aside class="stage" aria-label="Featured project visuals">
-        <div class="stage-frame" id="stage-frame"></div>
-        <div class="stage-label"><span id="stage-company"></span><span id="stage-count"></span></div>
-        <nav class="progress" id="progress" aria-label="Jump to a featured project"></nav>
-      </aside>
-      <div class="chapters" id="chapters"><p role="status">Loading case studies…</p></div>
-    </div>
+    <div class="courier" id="courier" aria-hidden="true"></div>
+    <div class="chapters" id="chapters"><p role="status">Loading case studies…</p></div>
     <section class="more" id="all-projects" aria-labelledby="more-title"><h3 id="more-title">More selected work.</h3><div id="more-list"></div></section>
   </section>
   <section class="section wrap" id="experience" aria-labelledby="career-title">
@@ -61,7 +55,8 @@
   </section>
   <section class="section contact" id="contact" aria-labelledby="contact-title">
     <div class="wrap"><div class="section-heading"><p class="eyebrow">Contact</p><h2 id="contact-title">Let’s connect.</h2></div>
-    <div class="actions"><a class="button primary" href="mailto:anandkgrandhi@gmail.com">Email <span aria-hidden="true">↗</span></a><a class="button secondary" href="https://www.linkedin.com/in/komal-v-anand-grandhi-39b65462/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a><a class="button secondary" href="resume.html">Resume <span aria-hidden="true">↗</span></a></div></div>
+    <div class="actions contact-actions"><a class="button primary" href="mailto:anandkgrandhi@gmail.com">Email <span aria-hidden="true">↗</span></a><a class="button secondary" href="https://www.linkedin.com/in/komal-v-anand-grandhi-39b65462/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a><a class="button secondary" href="resume.html">Resume <span aria-hidden="true">↗</span></a></div>
+    <div class="thread thread-end" id="thread-end" aria-hidden="true"></div></div>
   </section>
 </main>
 <footer class="footer wrap"><span>© Anand Grandhi</span><a href="#top">Back to top ↑</a></footer>

@@ -525,3 +525,91 @@ dialog .button.secondary{min-height:30px;padding:0 12px;font-family:var(--mono);
 .resume-role+.resume-role{margin-top:40px;padding-top:32px;border-top:1px solid var(--line)}.resume-role-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}.resume-role h3,.resume-section>h3{font-family:var(--font);font-size:1.15rem;font-weight:500;letter-spacing:0;text-wrap:initial}.resume-position{margin-top:8px;color:var(--ink-2);font-weight:500}.resume-bullets{padding-inline-start:20px;margin:14px 0 0;color:var(--body-ink);line-height:1.65}.resume-bullets li{padding-left:4px;margin-block:8px}.resume-bullets:empty{display:none}.resume-client-label{margin-top:28px}.resume-project{margin-top:22px;padding-left:20px;border-left:1px solid var(--line)}.resume-project h4{font-size:1rem;font-weight:500;color:var(--head)}.resume-actions{margin-top:40px}
 @media(max-width:600px){.resume-role-head{display:block}.resume-role-head .eyebrow{margin-top:6px}.resume-section{padding-block:32px}.resume-project{padding-left:12px}}
 @media print{.resume-top,.resume-actions,.resume-page .footer{display:none}.resume-main{padding:0;max-width:none}.resume-section{padding:20px 0}.resume-role{break-inside:auto}.resume-role-head,.resume-position,.resume-project h4{break-after:avoid}.resume-bullets li{break-inside:avoid}.resume-page{font-size:11pt;color:#111;background:#fff}}
+
+/* ════════════════════════════════════════════════════════════════════════════════════════════
+   Illustrated systems (homepage only — scoped to body.home so resume.html is untouched).
+   One grammar: pale steel rails and pivots, a thin strand, coloured nodes, one accent shape per
+   project. Drawn by works.js, driven by scroll in main.js. White canvas; colour only where it means something. */
+:root{--rail:#e9edf2;--rail-2:#d6dde5;--steel:#8f9caa;--strand:#aab2bc;--node-edge:rgba(32,33,36,.55);--sheet:#fff;--sig:#dfe4ea}
+:root[data-theme="dark"]{--rail:#1f242b;--rail-2:#2d343e;--steel:#6d7987;--strand:#4b535e;--node-edge:rgba(0,0,0,.6);--sheet:#181c22;--sig:#353c46}
+.home #work{position:relative}
+.home .bridge{margin-bottom:0}
+
+/* Act 1 → 2: the strand */
+.thread{position:relative;height:clamp(140px,15vw,200px);margin:var(--s5) 0 var(--s6)}
+.thread-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.t-strand{fill:none;stroke:var(--strand);stroke-width:1.3;stroke-linecap:round}
+.t-node,.t-ghost{stroke:var(--node-edge);stroke-width:1.1}
+.t-ghost{fill:var(--sig)}
+.t-blue{fill:var(--blue)}.t-red{fill:var(--red)}.t-yellow{fill:var(--yellow)}.t-green{fill:var(--green)}
+.courier{position:absolute;left:-10px;top:-10px;z-index:3;width:20px;height:20px;border-radius:50%;background:var(--yellow);box-shadow:inset 0 0 0 1.1px var(--node-edge);opacity:0;pointer-events:none;will-change:transform}
+.courier.on{opacity:1}
+
+/* Act 2: an open editorial gallery — copy beside a large illustrated stage, sides alternating. */
+.home .chapters{display:grid;gap:clamp(72px,11vw,168px)}
+.home .chapter{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:center;min-height:0;padding:0}
+.home .chapter:nth-child(even){grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.home .chapter:nth-child(even) .chapter-copy{order:2}
+.chapter-copy{display:flex;flex-direction:column;align-items:flex-start;gap:14px;min-width:0}
+.chapter-copy>.eyebrow{display:flex;align-items:center;gap:10px;color:var(--ink-3)}
+.chapter-copy>.eyebrow:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--era);box-shadow:inset 0 0 0 1px var(--node-edge)}
+.chapter-copy>.eyebrow .company-link{color:var(--era-ink)}
+.chapter-copy h3{font-size:clamp(1.5rem,2.3vw,2rem);line-height:1.25;letter-spacing:-.02em}
+.chapter-copy .scope{font-family:var(--mono);font-size:var(--label);letter-spacing:-.02em;color:var(--ink-3)}
+.work-stage{position:relative;aspect-ratio:5/4;min-width:0;cursor:pointer;isolation:isolate}
+.work-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:-1}
+.work-stage .visual{position:absolute;inset:0;display:block;padding:0;pointer-events:none}
+.work-stage .visual img,.work-stage .media-failure{position:absolute;max-width:none;max-height:none;height:auto;transform:translate(-50%,-50%);border-radius:10px;background:#fff;box-shadow:0 1px 2px rgba(22,52,92,.08),0 24px 48px -20px rgba(22,52,92,.32);will-change:transform,opacity}
+.work-stage .visual.pair img{max-width:none}
+.work-stage .media-failure{display:grid;place-items:center;aspect-ratio:16/9;padding:12px;font-size:var(--label);font-family:var(--mono);color:var(--ink-3);background:var(--panel);text-align:center}
+:root[data-theme="dark"] .work-stage .visual img{box-shadow:0 24px 48px -20px rgba(0,0,0,.7)}
+
+/* Scene kit */
+.work-svg :is(path,circle,rect){vector-effect:non-scaling-stroke}
+.k-rail{fill:none;stroke:var(--rail);stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.k-rail.thin{stroke-width:5}
+.k-pivot circle{fill:var(--rail-2)}.k-pivot .k-pin{fill:var(--steel)}
+.k-pivot.on circle:first-child{fill:color-mix(in srgb,var(--green) 45%,var(--rail-2))}
+.k-strand{fill:none;stroke:var(--strand);stroke-width:1.2}
+.k-disc{fill:var(--era)}
+.k-node-main,.k-token{fill:var(--era);stroke:var(--node-edge);stroke-width:1.2}
+.k-sig,.k-node{fill:var(--sig);stroke:var(--node-edge);stroke-width:1;transition:fill .28s var(--ease)}
+.k-sig.on,.k-node.on{fill:var(--era)}
+.k-sheet rect{fill:var(--sheet);stroke:var(--rail-2);stroke-width:1.4}
+.k-sheet path{fill:none;stroke:var(--rail-2);stroke-width:2;stroke-linecap:round;transition:stroke .28s var(--ease)}
+.k-sheet.on .k-sheet-top{stroke:var(--era)}
+.k-mod rect{fill:var(--sheet);stroke:var(--rail-2);stroke-width:1.5;transition:fill .3s var(--ease),stroke .3s var(--ease)}
+.k-mod.on rect{fill:var(--era);stroke:var(--node-edge)}
+.k-mod.alt.on rect{fill:var(--green)}
+.k-press{fill:var(--steel)}
+.k-edge{fill:none;stroke:var(--strand);stroke-width:1.4}
+.k-done{fill:none;stroke:var(--green);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* More selected work: a quiet ruled index, each row a node on the line. */
+.home #more-list{padding:0;background:none;border:0;border-top:1px solid var(--line);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:0}
+.home .more-row{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0!important;margin:0!important;padding-left:26px}
+.home .more-row:after{content:"";position:absolute;left:4px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--sig);box-shadow:inset 0 0 0 1px var(--node-edge);transition:background-color .28s var(--ease),transform .35s var(--spring)}
+.home .more-row:hover:after{background:var(--yellow);transform:scale(1.2)}
+.home .more-open{padding:22px 4px;font-size:1.1875rem}
+
+/* Act 3: the career track becomes the same steel rail; the ball is a node. */
+.home .track-base{stroke:var(--rail);stroke-width:6;stroke-dasharray:none}
+.home .station{fill:var(--rail-2);stroke:none}
+.home .track-ball{stroke:var(--node-edge);stroke-width:1.2;filter:drop-shadow(0 4px 6px rgba(22,52,92,.18))}
+
+/* Contact: a resolved, quiet ending — the strand at rest. */
+.home .contact .wrap{max-width:calc(var(--content) + 2 * var(--gutter));margin-inline:auto;padding:0 var(--gutter);background:none;border:0;box-shadow:none;text-align:center}
+.home .contact .section-heading{justify-items:center;margin-inline:auto}
+.home .contact-actions{justify-content:center}
+.thread-end{height:120px;margin:var(--s6) 0 0}
+
+@media(max-width:768px){
+  .home .chapter,.home .chapter:nth-child(even){grid-template-columns:minmax(0,1fr);gap:var(--s3)}
+  .home .chapter:nth-child(even) .chapter-copy{order:0}
+  .home .work-stage{order:-1;margin-inline:calc(-1 * var(--gutter))}
+  .thread{height:120px;margin:var(--s4) 0 var(--s5)}
+  .thread-end{height:90px}
+}
+/* Shorter hand-off between the hero and the work: no tall empty interlude. */
+.home .hero{padding-bottom:var(--s6)}
+.home #work{padding-top:var(--s5)}
