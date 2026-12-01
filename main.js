@@ -41,13 +41,13 @@ function render(d){
      layout — their real artifacts on white — until their own compositions are designed. */
   const copy=(p,i,id)=>'<div class="chapter-copy"><p class="eyebrow">'+num(i)+' · '+company(p)+'</p><h3>'+esc(p.title)+'</h3>'+(p.category?'<p class="scope">'+esc(p.category)+'</p>':'')+'<p>'+esc(p.summary)+'</p>'+(p.outcomes?.length?'<dl class="outcomes">'+p.outcomes.map(([v,l])=>'<div><dt>'+esc(v)+'</dt><dd>'+esc(l)+'</dd></div>').join('')+'</dl>':'')+'<button class="button text" type="button" data-case="'+id+'">View case study <span aria-hidden="true">↗</span></button></div>';
   $('#chapters').innerHTML=featured.map((id,i)=>{const p=d.projects[id],kind=SCENE_KINDS[i];
-    return kind?'<article class="chapter scene scene-'+kind+'" id="project-'+num(i)+'" data-era="'+eras[id]+'">'+copy(p,i,id)+'<div class="scene-art" role="img" aria-label="'+esc(SCENE_ALT[kind])+'"></div></article>'
+    return kind?'<article class="chapter feature feature-'+kind+'" id="project-'+num(i)+'" data-era="'+eras[id]+'">'+copy(p,i,id)+'<div class="spread" role="img" aria-label="'+esc(SCENE_ALT[kind])+'"></div></article>'
       :'<article class="chapter quiet" id="project-'+num(i)+'" data-era="'+eras[id]+'">'+copy(p,i,id)+'<div class="quiet-art">'+cover(id,false)+'</div></article>'}).join('');
   $('#more-list').innerHTML=secondary.map(id=>{const p=d.projects[id];return '<div class="more-row"><button class="more-open" type="button" data-case="'+id+'"><span>'+esc(p.title)+'</span><span aria-hidden="true">↗</span></button>'+company({...p,organisation:p.label||p.organisation})+'</div>'}).join('');
   chapters=$$('.chapter');
   $$('.more-open>span:first-child').forEach(lift);$$('.button').forEach(roll);
   bindMedia($('#work'));
-  Sequence.mount(SCENE_KINDS.map((k,i)=>k&&[chapters[i],k,SCENE_ART[k]]).filter(Boolean));
+  Editorial.mount(SCENE_KINDS.map((k,i)=>k&&[chapters[i],k]).filter(Boolean));
   observeReveals();layout=true;queue();
   /* Deep links to a project resolve once the projects exist (they are rendered from content.json). */
   const target=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(target&&$('#chapters').contains(target)){const go=()=>target.scrollIntoView({block:'start',behavior:'instant'}),y=()=>Math.abs(target.getBoundingClientRect().top)<4;go();
@@ -57,7 +57,7 @@ function render(d){
 function setActive(i){if(i!==active&&data)active=i}
 const SCENE_KINDS=['dailyDigest','athena'];
 const SCENE_ART={dailyDigest:{src:'assets/daily-digest/reminder.webp'},athena:{a:'assets/athena/dashboard.webp',b:'assets/athena/tasks.webp'}};
-const SCENE_ALT={dailyDigest:'Daily Digest reminder on Amazon Academy, shown in an illustrated content machine',athena:'Arete dashboard and task management screens, shown on an illustrated planning board'};
+const SCENE_ALT={dailyDigest:'Daily Digest on Amazon Academy: the reminder, the in-app Daily Digest entry, learning tips and the behaviour model behind it',athena:'Arete for Athena Education: the counselling services wheel, the student dashboard, task management and the grade-by-grade roadmap'};
 const dialog=$('#case-dialog'), scroll=$('#case-scroll');
 function figure(a){return a?.src?'<figure class="case-figure">'+media(a.src,a.caption)+'<figcaption>'+esc(a.caption)+(a.kind?' · '+esc(a.kind):'')+'</figcaption></figure>':''}
 function gallery(g){if(!g?.images?.length)return '';return '<figure class="case-figure"><div class="gallery">'+g.images.map(a=>'<div class="gallery-item">'+(a.webm?'<video autoplay muted loop playsinline preload="metadata" width="800" height="600" aria-label="'+esc(a.title)+'"><source src="'+esc(a.webm)+'" type="video/webm"></video>':media(a.src,a.title))+'<span>'+esc(a.title)+'</span></div>').join('')+'</div><figcaption>'+esc(g.caption)+'</figcaption></figure>'}
@@ -98,7 +98,7 @@ function openCase(id,trigger){
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-case]');if(b)return openCase(Number(b.dataset.case),b);
   /* The whole project stage is a pointer shortcut to its case; keyboard users have the button. */
-  const st=e.target.closest('.scene-art,.quiet-art');if(st){const btn=$('[data-case]',st.closest('.chapter'));if(btn)openCase(Number(btn.dataset.case),btn)}});
+  const st=e.target.closest('.spread,.quiet-art');if(st){const btn=$('[data-case]',st.closest('.chapter'));if(btn)openCase(Number(btn.dataset.case),btn)}});
 $('#close-case').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('close',()=>{ $$('video',scroll).forEach(v=>v.pause());scroll.replaceChildren();opener?.focus();});
 /* Reading progress across the case. */
@@ -156,7 +156,7 @@ function measureAll(){
   G={nav:navSections.map(docTop),status:statusSections.map(docTop),chapters:chapters.map(docTop),
     milestones:milestones.map(m=>{const r=m.el.getBoundingClientRect();return {top:r.top+scrollY,h:r.height}}),
     career:docTop(career),docH:document.documentElement.scrollHeight};
-  window.Sequence&&Sequence.measure();
+  window.Editorial&&Editorial.measure();
 }
 let lastY=scrollY,speed=0,lastT=0,quietTimer=0;
 function update(t){
@@ -174,7 +174,7 @@ function update(t){
   const inst=Math.abs(top-lastY)/gap;lastY=top;speed=speed*.6+inst*.4;
   /* when the scroll comes to rest, look again with zero speed so a scene the reader stopped on performs */
   clearTimeout(quietTimer);if(inst>0)quietTimer=setTimeout(()=>{speed=0;queue()},140);
-  window.Sequence&&Sequence.update(h,top,speed,snap);
+  window.Editorial&&Editorial.update(h,top,speed,snap);
   /* Career ball. */
   if(pts.length){
     const target=targetLength(h*.5-careerTop);
@@ -220,7 +220,7 @@ document.fonts?.ready.then(()=>{layout=true;queue()});
 /* Reveals: blocks below the fold rise in with Google timings; anything already in view plays immediately. */
 let revealObserver;
 function observeReveals(){
-  const els=$$('.section-heading,.chapter,.more-row,.topics article,.contact-email'); /* .bridge is revealed by hero.js */
+  const els=$$('.bridge,.section-heading,.chapter:not(.feature),.feature .chapter-copy,.more-row,.topics article,.contact-email');
   if(reduced.matches||!('IntersectionObserver'in window)){els.forEach(el=>el.classList.add('reveal-visible'));return}
   revealObserver??=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('reveal-pending');e.target.classList.add('reveal-visible');revealObserver.unobserve(e.target)}}),{threshold:0,rootMargin:'0px 0px -10% 0px'});
   els.forEach(el=>{if(el.dataset.observed)return;el.dataset.observed='true';[...el.children].forEach((c,i)=>c.style.setProperty('--order',i));if(el.getBoundingClientRect().top<innerHeight){el.classList.add('reveal-visible');return}el.classList.add('reveal-pending');revealObserver.observe(el)});

@@ -42,13 +42,15 @@ main{display:grid;place-items:center;padding:28px 20px 12px;min-height:calc(100v
 <p class="note" id="note"></p>
 <p class="note keys">Space pause · R replay · ← → step 1/30 s · F final frame · M mobile · D dark · <a href="mechanical.html" style="color:inherit">earlier mechanical scenes</a></p>
 <script src="c-core.js"></script>
-<script src="c-a.js"></script><script src="c-b.js"></script><script src="c-c.js"></script><script src="c-d.js"></script>
+<script src="c-a.js"></script><script src="c-b.js"></script><script src="c-c.js"></script><script src="c-d.js"></script><script src="c-career.js"></script>
 <script>
 const $=q=>document.querySelector(q),stage=$('#stage'),scrub=$('#scrub');
 const DIRS=[['A','Miniature worlds'],['B','Conceptual editorial'],['C','Kinetic geometry'],['D','Product-led editorial']];
-const P=new URLSearchParams(location.search);let id=P.get('k')||'A-dd',cur=null,narrow=P.get('m')==='1';
+const P=new URLSearchParams(location.search);let id=P.get('k')||'J1-career',cur=null,narrow=P.get('m')==='1';
 DIRS.forEach(([d,name])=>{const s=document.createElement('span');s.textContent=d+' · '+name;$('#pick').append(s);
   ['dd','career'].forEach(kind=>{const b=document.createElement('button');b.dataset.k=d+'-'+kind;b.textContent=kind==='dd'?'Daily Digest':'Career journey';b.onclick=()=>load(b.dataset.k,true);$('#pick').append(b)})});
+{const s=document.createElement('span');s.textContent='Approved · Career alternatives';$('#pick').prepend(s);
+  [['J2-career','2 · Body of work (D)'],['J1-career','1 · One form (B)']].forEach(([k,l])=>{const b=document.createElement('button');b.dataset.k=k;b.textContent=l;b.onclick=()=>load(k,true);s.after(b)})}
 function load(k,play){id=k;const c=CX.R[k];if(!c){stage.textContent='Missing concept '+k;return}
   history.replaceState(null,'','?k='+k+(narrow?'&m=1':''));stage.innerHTML='';stage.classList.toggle('mobile',narrow);
   cur=CX.create(k,stage,{narrow});cur.rate=+$('#rate').value;scrub.max=cur.duration;cur.onframe=show;

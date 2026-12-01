@@ -1,0 +1,60 @@
+/* Editorial homepage sequence — hero, introduction, featured spreads (editorial.js). */
+:root{--dd-panel:#f1edfb;--ath-panel:#fbf6ea;--hz-line:#bdc1c6;--hz-orbit:#dadce0;--sp-shadow:0 1px 2px rgba(22,32,60,.08),0 18px 40px -16px rgba(22,32,60,.26)}
+:root[data-theme="dark"]{--dd-panel:#1f1b2e;--ath-panel:#22201a;--hz-line:#4b525c;--hz-orbit:#3c4043;--sp-shadow:0 1px 2px rgba(0,0,0,.4),0 18px 40px -16px rgba(0,0,0,.7)}
+
+/* ── Hero: copy left, the transformation right ─────────────────────────────────────────────────── */
+.home .hero{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);align-items:center;justify-items:stretch;text-align:left;gap:clamp(24px,4vw,72px);
+  min-height:min(calc(100svh - 160px),700px);padding-block:clamp(16px,4vh,48px) clamp(24px,5vh,64px)}
+.home .hero-copy{justify-items:start;order:0}
+.home .hero h1{font-size:clamp(2.1rem,3.4vw,3.35rem);max-width:13.5em}
+.home .hero .actions{justify-content:flex-start}
+.home .hero-art{order:1;width:100%;height:auto;cursor:default;align-self:center}
+.hz{display:block;width:100%;height:auto;overflow:visible}
+.hz-line{stroke:var(--hz-line)}.hz-orbit{stroke:var(--hz-orbit)}
+.hz-shape{stroke:rgba(32,33,36,.55);stroke-width:1.4;stroke-linejoin:round}
+:root[data-theme="dark"] .hz-shape{stroke:rgba(232,234,237,.35)}
+.hz-label{fill:var(--ink-3,#80868b);font-family:var(--font,"Google Sans"),sans-serif;letter-spacing:.01em}
+.js .home .hero .hero-copy>*{opacity:0;transform:translateY(14px);transition:opacity .6s cubic-bezier(.2,0,0,1),transform .8s cubic-bezier(.2,0,0,1)}
+.js .home .hero.hz-in .hero-copy>*{opacity:1;transform:none}
+.js .home .hero.hz-in .hero-copy>*:nth-child(2){transition-delay:.08s}.js .home .hero.hz-in .hero-copy>*:nth-child(3){transition-delay:.2s}
+/* The introduction opens with a rule that continues the hero's baseline. */
+.home .bridge{position:relative;padding-top:clamp(28px,4vw,48px);margin-bottom:clamp(40px,6vw,80px)}
+.home .bridge::before{content:"";position:absolute;left:0;right:0;top:0;height:1.6px;background:var(--hz-line);transform-origin:100% 50%;transform:scaleX(var(--rule,0))}
+.home #work{padding-top:clamp(8px,2vw,24px)}
+
+/* ── Featured spreads ───────────────────────────────────────────────────────────────────────────── */
+.home .chapters{gap:clamp(72px,9vw,140px)}
+.feature{display:grid;gap:clamp(28px,4vw,64px);align-items:center}
+.feature-dailyDigest{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
+.feature-athena{grid-template-columns:minmax(0,8fr) minmax(0,4fr)}
+.feature-athena .spread{order:-1}
+.spread{position:relative;width:100%;cursor:pointer;isolation:isolate}
+.sp-panel{position:absolute;border-radius:28px;z-index:0}
+.sp-dd{background:var(--dd-panel)}.sp-ath{background:var(--ath-panel)}
+.sp-layer{position:absolute;margin:0;border-radius:12px;overflow:hidden;background:#fff;box-shadow:var(--sp-shadow);will-change:transform,opacity;z-index:1}
+.sp-layer img{display:block;width:100%;height:100%;object-fit:cover}
+.sp-wheel{border-radius:50%;background:#fdf8ec;box-shadow:0 30px 60px -30px rgba(15,60,60,.45)}
+.sp-wheel img{position:absolute;max-width:none;height:auto;object-fit:initial}
+.sp-dash,.sp-tasks{border-radius:16px}
+.sp-research{z-index:1}.sp-phone{z-index:2}.sp-hero{z-index:3;border-radius:16px}.sp-tips{z-index:4}
+.sp-wheel{z-index:1}.sp-roadmap{z-index:2;border-radius:10px}.sp-dash{z-index:3}.sp-tasks{z-index:4}
+.sp-annot{position:absolute;inset:0;width:100%;height:100%;z-index:6;overflow:visible;pointer-events:none}
+.sp-ring{fill:none;stroke:#fbbc04;stroke-width:4;stroke-linecap:round}
+.sp-lead{fill:none;stroke:var(--ink,#202124);stroke-width:1.4}
+.sp-label{position:absolute;z-index:7;display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px 0 12px;border-radius:999px;background:var(--panel,#fff);
+  border:1px solid var(--line,#e3e5e8);font-size:14px;color:var(--ink,#202124);white-space:nowrap;transform-origin:0 50%;box-shadow:0 6px 16px -10px rgba(22,32,60,.3)}
+.sp-label i{width:9px;height:9px;border-radius:50%;background:#fbbc04}
+.feature .chapter-copy .outcomes dt{font-variant-numeric:tabular-nums}
+
+@media (max-width:768px){
+  .home .hero{grid-template-columns:minmax(0,1fr);min-height:0;gap:8px;padding-block:8px 32px}
+  .home .hero-art{order:-1;margin-inline:-8px}
+  .home .hero h1{font-size:clamp(2rem,8.4vw,2.5rem)}
+  .feature-dailyDigest,.feature-athena{grid-template-columns:minmax(0,1fr);gap:28px}
+  .feature .spread{order:-1;margin-inline:calc(-1 * var(--gutter,16px));width:calc(100% + 2 * var(--gutter,16px))}
+  .sp-panel{border-radius:0}
+  .sp-layer{border-radius:10px}
+  .sp-roadmap{display:none}
+  .sp-label{height:28px;font-size:13px;transform-origin:0 50%}
+}
+@media (prefers-reduced-motion:reduce){.js .home .hero .hero-copy>*{opacity:1;transform:none;transition:none}}
