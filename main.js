@@ -48,6 +48,7 @@ function render(d){
   chapters=$$('.chapter');stageLayers=$$('#stage-frame .visual');progress=$$('#progress a');marker=$('.progress-marker');
   $$('.more-open>span:first-child').forEach(lift);$$('.button').forEach(roll);
   bindMedia($('#work'));setActive(0);observeReveals();layout=true;queue();
+  try{window.PortfolioExplore?.init(d)}catch(e){console.error('Explore features unavailable',e)}
 }
 function placeMarker(){if(!marker||active<0)return;const a=progress[active];markerTarget=a.offsetLeft+a.offsetWidth/2;if(markerX===null){markerX=markerTarget;marker.style.transform='translateX('+markerX+'px)'}queue()}
 function setActive(i){
@@ -97,7 +98,7 @@ function blocks(list){let html='',run=[];const flush=()=>{if(run.length){html+=i
   flush();return html}
 function overview(p){if(!p.overview?.length)return '';const labels=['The challenge','My contribution',['Athena Education','WhiteTable'].includes(p.company)?'Deliverables':'Outcome'];return '<aside class="case-overview" aria-label="At a glance"><h3>At a glance</h3><dl>'+p.overview.map((v,i)=>'<div><dt>'+esc(labels[i])+'</dt><dd>'+esc(v)+'</dd></div>').join('')+'</dl></aside>'}
 function caseV2(p){const c=p.case,S=c.sections;
-  return '<article class="case-article v2"><header class="case-intro"><p class="crumb">'+esc(c.breadcrumb)+'</p><h2 id="case-title">'+esc(c.title)+'</h2><p class="lead">'+esc(c.category)+'</p>'+company(p)+'</header>'+overview(p)
+  return '<article class="case-article v2"><header class="case-intro"><p class="crumb">'+esc(c.breadcrumb)+'</p><h2 id="case-title">'+esc(c.title)+'</h2><p class="lead">'+esc(c.category)+'</p>'+company(p)+'</header>'+overview(p)+(window.PortfolioExplore?.decisionMarkup(p)||'')
    +(c.stats&&c.stats.length?'<dl class="case-stats">'+c.stats.map(([v,l])=>'<div><dt>'+esc(v)+'</dt><dd>'+esc(l)+'</dd></div>').join('')+'</dl>':'')
    +'<nav class="case-contents" aria-label="Case study contents">'+S.map((s,i)=>'<a href="#case-section-'+i+'">'+esc(s.nav||s.title)+'</a>').join('')+'</nav>'
    +S.map((s,i)=>'<section id="case-section-'+i+'"><p class="section-label">'+num(i)+'</p><h3>'+esc(s.title)+'</h3>'+blocks(s.blocks)+'</section>').join('')
@@ -119,7 +120,7 @@ function openCase(id,trigger){
   /* The case view scrolls inside the dialog: the page stops, and the case gets its own instance. */
   if(smooth){lenis.stop();caseLenis=new Lenis({wrapper:scroll,content:scroll.firstElementChild,lerp:.085,autoRaf:true})}
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-case]');if(b)openCase(Number(b.dataset.case),b)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-case]');if(!b)return;openCase(Number(b.dataset.case),b);if(b.dataset.sourceSection!==undefined){const target=$('#case-section-'+Number(b.dataset.sourceSection),scroll);if(target)requestAnimationFrame(()=>{const top=target.getBoundingClientRect().top-scroll.getBoundingClientRect().top+scroll.scrollTop;caseLenis?caseLenis.scrollTo(top,{immediate:true}):scroll.scrollTop=top;caseSpy()})}});
 $('#close-case').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('close',()=>{ caseLenis?.destroy();caseLenis=null;lenis?.start();$$('video',scroll).forEach(v=>v.pause());scroll.replaceChildren();opener?.focus();});
 /* Reading progress across the case. */

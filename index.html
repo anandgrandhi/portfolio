@@ -11,11 +11,13 @@
 <link rel="stylesheet" href="vendor/lenis.css">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="journey.css?v=career2">
+<link rel="stylesheet" href="portfolio-explore.css">
 <script>document.documentElement.classList.add('js');try{const t=localStorage.getItem('desk-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <script src="vendor/lenis.min.js" defer></script>
 <script src="hero.js" defer></script>
 <script src="journey.js?v=career2" defer></script>
-<script src="main.js?v=career2" defer></script>
+<script src="portfolio-explore.js" defer></script>
+<script src="main.js?v=contentlab1" defer></script>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 </head>
 <body>
@@ -35,6 +37,14 @@
   </section>
   <section class="section wrap" id="work" aria-labelledby="work-title">
     <div class="bridge"><p class="statement">Previously at Amazon, I led initiatives to improve customer engagement, product adoption and operational efficiency. Today, I focus on applying AI to solve problems across products and operations.</p></div>
+<section class="capabilities" id="capabilities" aria-labelledby="capabilities-title">
+  <div class="pe-heading"><p class="eyebrow">What I do</p><h2 id="capabilities-title">Three ways I create value.</h2></div>
+  <div class="capability-grid">
+    <article><span class="pe-number">01</span><h3>Product growth</h3><p>Understand customer behaviour, identify friction and improve adoption, engagement and retention.</p><div class="pe-links"><button type="button" data-case="0">Daily Digest ↗</button><button type="button" data-case="8">Adaptive journeys ↗</button></div></article>
+    <article><span class="pe-number">02</span><h3>Operational transformation</h3><p>Redesign workflows, remove bottlenecks and build the systems and standards needed to scale.</p><div class="pe-links"><button type="button" data-case="3">BYJU’S ↗</button><button type="button" data-case="9">Amazon operations ↗</button><button type="button" data-case="4">EMotorad ↗</button></div></article>
+    <article><span class="pe-number">03</span><h3>Applied AI</h3><p>Identify where AI creates business value, define solution behaviour and establish requirements for reliability, evaluation and human review.</p><div class="pe-links"><button type="button" data-case="1">Athena ↗</button><button type="button" data-case="2">WhiteTable ↗</button><button type="button" data-case="5">Archmation ↗</button></div></article>
+  </div>
+</section>
     <div class="section-heading"><p class="eyebrow">Selected work</p><h2 id="work-title">Problems I’ve solved.</h2></div>
     <div class="work-grid">
       <aside class="stage" aria-label="Featured project visuals">
@@ -59,6 +69,30 @@
       </div>
     </div>
   </section>
+<section class="section wrap pe-approach" id="approach" aria-labelledby="approach-title">
+  <div class="pe-heading"><p class="eyebrow">How I think</p><h2 id="approach-title">Principles behind the work.</h2></div>
+  <div class="principle-grid">
+    <article><span class="pe-number">01</span><h3>Start with the problem.</h3><p>Understand the customer's context and the business constraint before choosing a technology.</p><button class="pe-text-link" data-case="0">Daily Digest ↗</button></article>
+    <article><span class="pe-number">02</span><h3>Design for how people work.</h3><p>Fit solutions into existing decisions, responsibilities and workflows rather than creating unnecessary new processes.</p><button class="pe-text-link" data-case="4">EMotorad ↗</button></article>
+    <article><span class="pe-number">03</span><h3>Make reliability explicit.</h3><p>Define expected behaviour, validation rules and human approval before giving an AI system more responsibility.</p><button class="pe-text-link" data-case="1">Athena ↗</button></article>
+    <article><span class="pe-number">04</span><h3>Measure what changes.</h3><p>Evaluate adoption, quality, time and business outcomes rather than treating implementation as success.</p><button class="pe-text-link" data-case="9">Amazon operations ↗</button></article>
+  </div>
+</section>
+<section class="section wrap" id="portfolio-assistant" aria-labelledby="assistant-title">
+  <div class="pe-heading"><p class="eyebrow">Explore my experience</p><h2 id="assistant-title">Find the work relevant to you.</h2><p>Ask about product growth, operational problems, AI strategy or how I approached a specific project.</p></div>
+  <div class="pe-assistant">
+    <div class="pe-assistant-meta"><span>Portfolio guide</span><span>Source-linked search · Prototype</span></div>
+    <div id="pe-suggestions" class="pe-suggestions"></div>
+    <form id="pe-question-form"><label class="sr-only" for="pe-question">Question about the portfolio</label><input id="pe-question" type="search" maxlength="240" placeholder="e.g. How did you improve retention?" autocomplete="off" required><button type="submit" class="button primary">Explore ↗</button></form>
+    <div id="pe-answer" aria-live="polite"><p>Choose a question or search for a topic to see relevant work and supporting case study passages.</p></div>
+    <p class="pe-note">Answers use published portfolio content and curated topic matching, not a live AI model. No questions leave your browser.</p>
+  </div>
+</section>
+<section class="section wrap" id="artifact-archive" aria-labelledby="archive-title">
+  <div class="pe-heading"><p class="eyebrow">Work archive</p><h2 id="archive-title">Explore the artifacts.</h2><p>Product interfaces, research, knowledge structures and workflow designs from the case studies.</p></div>
+  <div class="pe-archive-controls"><div id="pe-filters" class="pe-filters" role="group" aria-label="Filter artifacts"></div><label class="sr-only" for="pe-archive-search">Search artifacts</label><input id="pe-archive-search" type="search" placeholder="Search artifacts"></div>
+  <p id="pe-archive-count" class="pe-note" aria-live="polite"></p><div id="pe-artifacts" class="pe-artifacts"></div><button class="button secondary" type="button" id="pe-more" hidden>Show more artifacts</button>
+</section>
   <section class="section wrap" id="exploring" aria-labelledby="exploring-title">
     <div class="section-heading"><h2 id="exploring-title">Exploring what’s next.</h2></div>
     <p class="exploring-text">Agentic enterprises · Proactive AI · Decision intelligence · Organisational memory</p>
@@ -77,6 +111,8 @@
     <a href="#contact" ><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5" data-outline/><path d="m4.5 7 7.5 6 7.5-6" fill="none"/></svg><span class="tip">Contact</span></a>
   </div>
   <span class="dock-sep" aria-hidden="true"></span>
+  <a class="pe-dock-link" href="#portfolio-assistant" aria-label="Portfolio guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"/></svg><span class="tip">Explore</span></a>
+  <a class="pe-dock-link" href="resume.html" aria-label="Resume"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"/></svg><span class="tip">Resume</span></a>
   <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" fill="none"/></svg></button>
 </nav>
 <div class="status" id="status"><span class="rec" aria-hidden="true"></span><span id="status-text" aria-hidden="true"></span><span class="sr-only" id="status-live" aria-live="polite"></span></div>
