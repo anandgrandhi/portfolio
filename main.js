@@ -33,7 +33,24 @@ let data=null, chapters=[], stageLayers=[], progress=[], marker=null, markerX=nu
 /* Google text motion: split a block into word spans; CSS staggers them by --i. Text content is unchanged. */
 function splitWords(el,kind,base){if(!el||el.dataset.split)return;el.dataset.split=kind;const words=el.textContent.trim().split(/\s+/);el.setAttribute('aria-label',el.textContent.trim());el.innerHTML=words.map((w,i)=>'<span class="word" aria-hidden="true" style="--i:'+i+'">'+esc(w)+(i<words.length-1?' ':'')+'</span>').join('');el.classList.add('split','split-'+kind);if(base)el.style.setProperty('--base',base)}
 const media=(src,alt,first=false)=>'<img src="'+esc(src)+'" alt="'+esc(alt)+'" width="800" height="600" loading="'+(first?'eager':'lazy')+'" decoding="async">';
-const cover=(id,first=false)=>'<div class="visual '+(covers[id].length>1?'pair':'')+'">'+covers[id].map(([s,a])=>media(s,a,first)).join('')+'</div>';
+/* Original visual fields: the hero's geometry becomes six project-specific compositions.
+   These are decorative artworks, never representations of product data. */
+function storyField(id){
+ const palette={0:'#bd782d',1:'#6473bd',2:'#388a88',5:'#ba6479',3:'#64a16e',4:'#899743'};
+ const ink=palette[id],paths=[];
+ const line=(d,o=.32,w=.8)=>'<path d="'+d+'" fill="none" stroke="'+ink+'" stroke-width="'+w+'" opacity="'+o+'" vector-effect="non-scaling-stroke"/>';
+ const dot=(x,y,r=3)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+ink+'" opacity=".8"/>';
+ if(id===0){for(let k=0;k<18;k++){const q=k*12;paths.push(line('M -50 '+(490-q)+' C 115 '+(500-q)+' 230 '+(480-q)+' 330 '+(330-q)+' S 500 '+(110-q)+' 680 '+(45-q),.1+k*.023));}
+ paths.push(line('M -30 465 C 150 495 235 450 330 330 S 530 98 680 20',.65,1.4),dot(330,330,5),dot(551,99,4));}
+ else if(id===1){for(let k=0;k<16;k++){const q=k*12;paths.push(line('M '+(-40+q)+' 530 C '+(40+q)+' 325 '+(330-q)+' 320 '+(370+q)+' 175 Q '+(470+q)+' 85 '+(670+q)+' '+(-35+q),.12+k*.024));}
+ paths.push(dot(94,404,4),dot(388,205,5),dot(604,42,4));}
+ else if(id===2){const nodes=[[18,390],[94,280],[130,465],[215,215],[320,395],[455,165],[510,350],[620,83],[660,250],[568,460]];[[0,1],[0,2],[1,2],[1,3],[2,4],[3,4],[3,5],[4,5],[4,6],[4,9],[5,6],[5,7],[6,7],[6,8],[6,9],[7,8],[8,9]].forEach(([a,b])=>paths.push(line('M '+nodes[a].join(' ')+' L '+nodes[b].join(' '),.37)));nodes.forEach(([x,y],i)=>paths.push('<circle cx="'+x+'" cy="'+y+'" r="'+(12+i%3*7)+'" fill="none" stroke="'+ink+'" opacity=".22"/>',dot(x,y,4)));}
+ else if(id===5){for(let k=0;k<18;k++){const q=k*10;paths.push(line('M -20 '+(80+q)+' C 155 '+(-60+q)+' 350 '+(350+q)+' 680 '+(85+q)+' M -30 '+(285+q)+' C 200 '+(465+q)+' 430 '+(100+q)+' 680 '+(285+q),.1+k*.019));}paths.push(dot(56,104,4),dot(600,110,5));}
+ else if(id===3){for(let k=0;k<14;k++){const q=k*12;paths.push(line('M '+(20+q)+' 520 V '+(360-q/2)+' Q '+(20+q)+' '+(340-q/2)+' '+(40+q)+' '+(340-q/2)+' H '+(190+q)+' Q '+(212+q)+' '+(340-q/2)+' '+(212+q)+' '+(315-q/2)+' V '+(135-q/2)+' Q '+(212+q)+' '+(113-q/2)+' '+(235+q)+' '+(113-q/2)+' H 680',.12+k*.026));}paths.push(dot(80,470,4),dot(610,70,5));}
+ else{for(let k=0;k<13;k++){const q=k*14;paths.push(line('M -20 '+(65+q)+' H '+(175+q)+' Q '+(200+q)+' '+(65+q)+' '+(200+q)+' '+(90+q)+' V '+(310+q/3)+' Q '+(200+q)+' '+(335+q/3)+' '+(225+q)+' '+(335+q/3)+' H 680',.13+k*.025));}paths.push(dot(54,107,4),dot(300,355,5),dot(600,350,4));}
+ return '<svg class="story-field" viewBox="0 0 640 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><g class="field-lines">'+paths.join('')+'</g><path d="M24 42V24H42 M598 24H616V42 M24 458V476H42 M598 476H616V458" fill="none" stroke="'+ink+'" opacity=".42"/></svg>';
+}
+const cover=(id,first=false)=>'<div class="visual '+(covers[id].length>1?'pair':'')+'" data-field="'+id+'">'+storyField(id)+'<div class="artifact-stack">'+covers[id].map(([s,a])=>media(s,a,first)).join('')+'</div></div>';
 const company=p=>p.companyUrl?'<a class="company-link" href="'+esc(p.companyUrl)+'" target="_blank" rel="noopener noreferrer">'+esc(p.organisation||p.company)+' ↗</a>':'<span class="company-name">'+esc(p.organisation||p.company)+'</span>';
 function bindMedia(root){
   $$('img',root).forEach(img=>{const fail=()=>{if(!img.isConnected)return;const msg=document.createElement('span');msg.className='media-failure';msg.textContent=img.alt+' — image unavailable';img.replaceWith(msg)};img.addEventListener('error',fail,{once:true});if(img.complete&&!img.naturalWidth&&img.currentSrc&&img.loading!=='lazy')fail()});
@@ -47,13 +64,12 @@ function render(d){
   $('#stage-count').innerHTML='<span class="flip" id="stage-flip" aria-hidden="true"></span><span class="sr-only" id="stage-num"></span> / '+String(featured.length).padStart(2,'0');
   chapters=$$('.chapter');stageLayers=$$('#stage-frame .visual');progress=$$('#progress a');marker=$('.progress-marker');
   $$('.more-open>span:first-child').forEach(lift);$$('.button').forEach(roll);
-  bindMedia($('#work'));setActive(0);renderDailyStory();observeReveals();layout=true;queue();
+  bindMedia($('#work'));setActive(0);observeReveals();layout=true;queue();
 }
 function placeMarker(){if(!marker||active<0)return;const a=progress[active];markerTarget=a.offsetLeft+a.offsetWidth/2;if(markerX===null){markerX=markerTarget;marker.style.transform='translateX('+markerX+'px)'}queue()}
 function setActive(i){
   if(i===active||!data)return;
   const prev=active,dir=prev<0||i>prev?'down':'up';active=i;
-  chapters.forEach((chapter,n)=>chapter.dataset.storyActive=String(n===i));
   $('#stage-frame').dataset.dir=dir;
   stageLayers.forEach((el,n)=>{el.classList.toggle('current',i===n);el.classList.toggle('leaving',n===prev);el.setAttribute('aria-hidden',String(i!==n))});
   /* Existing stage layers transition directly; no image clones or extra 3D surfaces. */
@@ -179,9 +195,12 @@ function update(t){
   $('#header').classList.toggle('scrolled',top>8);
   if(n!==navActive||needsLayout){navActive=n;navLinks.forEach((a,i)=>{if(i===n)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});if(n<0)indicator.style.opacity='0';else{const a=navLinks[n];indicator.style.transform='translateX('+a.offsetLeft+'px) scaleX('+(a.offsetWidth/32)+')';indicator.style.opacity='1'}}
   if(chapters.length){let i=0;chapterRects.forEach((r,j)=>{if(r.top<=h*.48)i=j});setActive(i);
-    const first=chapterRects[0],last=chapterRects[chapterRects.length-1],total=last.bottom-first.top;
-    const storyProgress=clamp((h*.5-first.top)/Math.max(1,total)).toFixed(3);
-    if($('#work').style.getPropertyValue('--story-progress')!==storyProgress)$('#work').style.setProperty('--story-progress',storyProgress);
+    const r=chapterRects[i],p=snap?.5:clamp((h*.48-r.top)/Math.max(1,r.height));
+    const layer=stageLayers[i];if(layer){const shift=((p-.5)*32).toFixed(1)+'px';if(layer.style.getPropertyValue('--field-shift')!==shift)layer.style.setProperty('--field-shift',shift);}
+  }
+  const bridge=document.querySelector('.bridge');if(bridge){
+    const r=bridge.getBoundingClientRect(),p=snap?1:clamp((h*.85-r.top)/Math.max(1,r.height*.6));
+    const v=p.toFixed(3);if(bridge.style.getPropertyValue('--handoff')!==v)bridge.style.setProperty('--handoff',v);
   }
   /* Project navigation ball. */
   if(marker&&markerX!==null){if(snap)markerX=markerTarget;else{markerX+=(markerTarget-markerX)*k;if(Math.abs(markerTarget-markerX)>.3)again=true;else markerX=markerTarget}marker.style.transform='translateX('+markerX.toFixed(2)+'px)'}
@@ -351,40 +370,4 @@ function splitSwap(from,to,dir){
   const clear=()=>{out.layer.remove();inn.layer.remove();frame.classList.remove('splitting');splitBusy=null};
   splitBusy={cancel(){anims.forEach(a=>a.cancel());clear()}};
   Promise.all(anims.map(a=>a.finished)).then(()=>{to.style.transition='none';clear();void to.offsetWidth;requestAnimationFrame(()=>{to.style.transition=''})},()=>{});
-}
-
-
-/* Storytelling experiment 02 — illustrative Daily Digest scenario explorer.
-   These are educational examples, not a reproduction of production ranking. */
-function renderDailyStory(){
-  const chapter=document.querySelector('#project-01');
-  if(!chapter||chapter.querySelector('.digest-story'))return;
-  const scenarios=[
-    {name:'Limited time',signals:['7 minutes available','Recent learning activity'],logic:'Time constraints · Activity relevance',activities:['Conceptual refresher','Short accuracy challenge'],next:'Continue to relevant practice when ready.',reason:'A short, curated session reduces the effort required to decide what to do next.'},
-    {name:'Knowledge gap',signals:['Weak concept identified','Assessment performance'],logic:'Knowledge gaps · Appropriate difficulty',activities:['Targeted remediation','Conceptual refresher'],next:'Explore practice for the weak concept.',reason:'Prioritise an identified weakness and connect the activity to deeper practice.'},
-    {name:'Revision',signals:['Learning progress','Preparation stage'],logic:'User priorities · Activity relevance',activities:['Revision activity','Accuracy challenge'],next:'Continue to a relevant chapter assessment.',reason:'Use preparation stage and learning progress to select relevant revision activities.'}
-  ];
-  const panel=document.createElement('section');panel.className='digest-story';panel.setAttribute('aria-label','Illustrative Daily Digest product logic');
-  panel.innerHTML='<div class="digest-head"><span class="digest-kicker">DAILY DIGEST / PRODUCT LOGIC</span><span class="digest-tag">Illustrative</span></div>'+
-  '<fieldset class="digest-options"><legend>Choose a user context</legend>'+scenarios.map((s,i)=>'<label><input type="radio" name="digest-context" value="'+i+'" '+(i===0?'checked':'')+'><span>'+s.name+'</span></label>').join('')+'</fieldset>'+
-  '<div class="digest-flow" aria-live="polite" aria-atomic="true">'+
-  '<div class="digest-step"><span class="digest-index">01</span><div><span class="digest-label">User signals</span><div class="digest-signals"></div></div></div>'+
-  '<div class="digest-step"><span class="digest-index">02</span><div><span class="digest-label">Personalisation logic</span><strong class="digest-logic"></strong></div></div>'+
-  '<div class="digest-step digest-output"><span class="digest-index">03</span><div><span class="digest-label">Personalised daily experience</span><div class="digest-activities"></div><p class="digest-next"></p></div></div>'+
-  '<p class="digest-reason"></p></div><p class="digest-note">Conceptual simulation based on the case study; not the original product interface or ranking algorithm.</p>';
-  const set=(index,animateChange=false)=>{
-    const s=scenarios[index];if(!s)return;
-    panel.querySelector('.digest-signals').replaceChildren(...s.signals.map(t=>{const e=document.createElement('span');e.textContent=t;return e}));
-    panel.querySelector('.digest-logic').textContent=s.logic;
-    panel.querySelector('.digest-activities').replaceChildren(...s.activities.map(t=>{const e=document.createElement('div');e.textContent=t;return e}));
-    panel.querySelector('.digest-next').textContent=s.next;
-    panel.querySelector('.digest-reason').textContent=s.reason;
-    if(animateChange&&!reduced.matches&&typeof panel.animate==='function'){
-      panel.querySelectorAll('.digest-step').forEach((el,i)=>{el.getAnimations().forEach(a=>a.cancel());el.animate([{opacity:.55,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:320,delay:i*40,easing:'cubic-bezier(.22,1,.36,1)'})});
-    }
-    layout=true;queue();
-  };
-  panel.addEventListener('change',e=>{if(e.target.matches('input[name="digest-context"]'))set(Number(e.target.value),true)});
-  const link=chapter.querySelector('[data-case]');chapter.insertBefore(panel,link);
-  set(0);
 }
