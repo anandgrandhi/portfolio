@@ -5,16 +5,16 @@ const DECISIONS=[["Reduce the effort required to return.","A short, personalised
 const CATEGORIES=['All','AI systems','Product interfaces','Operational workflows','Research & evaluation','Generative AI','Knowledge architecture'];
 const CAT=[['Product interfaces','Research & evaluation'],['AI systems','Product interfaces'],['AI systems','Research & evaluation'],['Product interfaces','Knowledge architecture'],['Operational workflows','AI systems'],['Generative AI','Operational workflows'],['Research & evaluation','Product interfaces'],['Operational workflows','Product interfaces'],['Knowledge architecture','Product interfaces'],['Operational workflows','Research & evaluation']];
 const QUESTIONS=[
-['What are your strongest capabilities?',[0,3,2],[5,0,4]],
+['What are your strongest capabilities?',[0,3,2],[5,0,5]],
 ['How did you improve customer engagement?',[0],[6]],
-['How do you evaluate AI systems?',[2,1],[3,3]],
+['How do you evaluate AI systems?',[2,1],[4,4]],
 ['How do you identify opportunities for AI?',[1,2],[1,0]],
 ['How did you improve operational efficiency?',[9,4,7],[2,3,0]],
 ['What generative AI work have you done?',[5],[1]]
 ];
 const TOPICS=[{match:/\b(strongest|capabilities|strengths|good at|expertise)\b/,preset:0,answer:"My work spans three areas: improving product adoption and engagement, designing scalable operating workflows, and defining AI solutions around organisational needs. Daily Digest, BYJU’S and WhiteTable illustrate these complementary capabilities."},
 {match:/\b(retention|engagement|daily digest|dau|practice conversion)\b/,preset:1,answer:"At Amazon, I defined Daily Digest around short personalised daily activities and behavioural interventions. Reported outcomes included daily active users rising from 35k to 80k+, retention uplift of 32%, and 2.5× practice conversion."},
-{match:/\b(eval|evals|evaluation|evaluate|guardrails|reliability|validation|rag)\b/,preset:2,answer:"I define system behaviour and failure modes, then establish validation, review and evaluation requirements. WhiteTable included assistant evaluation and prototyping of execution controls; Athena focused on requirements for unsupported claims, conflicting records and counsellor approval."},
+{match:/\b(eval|evals|evaluation|evaluate|guardrails|reliability|validation|rag|golden dataset|llm as a judge|regression testing)\b/,preset:2,answer:"I start with a golden dataset of representative questions and SME-verified answers. I compare system outputs against these answers using deterministic checks, LLM-as-a-judge or human review. For failed cases, I review execution logs, identify the source of the error, refine the system and repeat the evaluation. For agent workflows, I also check whether tasks were executed correctly."},
 {match:/\b(opportunities for ai|identify opportunities|ai strategy|business problems|ai product strategy)\b/,preset:3,answer:"I begin with business constraints, repeated work and existing information flows. At Athena, I examined counselling activities and institutional knowledge to define AI product capabilities. At WhiteTable, I examined coordination, feedback and customer acquisition before defining reusable AI workflows."},
 {match:/\b(operational efficiency|operations|operational|workflow automation|automation|quality system)\b/,preset:4,answer:"At Amazon, I redesigned editorial review using acceptance criteria, automated checks and feedback. Reported improvements included publishing turnaround reduced by 40%, 98% editorial accuracy and review rounds reduced from eight to three. EMotorad and Archmation illustrate workflow design and coordination."},
 {match:/\b(generative|photoshoot|photography|comfyui|flux|sdxl)\b/,preset:5,answer:"At Archmation, I developed reusable generative production workflows for photography, video, branding and visualisation. Model and workflow selection depended on output quality, cost, reliability and the level of human intervention."}];

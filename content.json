@@ -529,6 +529,18 @@
             ]
           },
           {
+            "title": "Evaluation requirements",
+            "nav": "Evaluation requirements",
+            "blocks": [
+              {
+                "p": "I defined evaluation criteria for transcript extraction, student record accuracy and recommendation quality. The proposed approach used counsellor-verified golden datasets, LLM-as-a-judge and human review."
+              },
+              {
+                "p": "Eligibility, deadlines and scheduling constraints were to be checked through deterministic rules."
+              }
+            ]
+          },
+          {
             "title": "From strategy to implementation",
             "nav": "From strategy to implementation",
             "blocks": [
@@ -763,6 +775,18 @@
                     }
                   ]
                 }
+              }
+            ]
+          },
+          {
+            "title": "Evaluation and reliability",
+            "nav": "Evaluation and reliability",
+            "blocks": [
+              {
+                "p": "I tested the knowledge assistant using a golden dataset of questions and expected answers. Repeated tests helped identify problems in retrieval and answer generation and guide system improvements."
+              },
+              {
+                "p": "For agent workflows, I tested task completion, output validation, duplicate prevention and approval requirements. The broader evaluation approach included SME-verified answers, LLM-as-a-judge and regression testing."
               }
             ]
           },
@@ -1365,6 +1389,9 @@
               },
               {
                 "p": "I translated repeatable production methods into delivery standards covering input completeness, reference assets, quality review and client approval. This helped separate technical experimentation from recurring client delivery."
+              },
+              {
+                "p": "I evaluated alternative models and workflows against product fidelity, visual consistency, generation cost and turnaround time. Client feedback and quality requirements informed workflow improvements and model selection."
               }
             ]
           },
