@@ -21,3 +21,5 @@
 .illo .m-hole{fill:var(--m-joint)}.illo .m-board{fill:var(--m-board,#f6f7f9)}:root[data-theme="dark"] .illo{--m-board:#16191e}
 .illo .m-cup{fill:var(--m-paper);stroke:var(--m-edge);stroke-width:2}
 .illo .m-rollmark{fill:none;stroke:var(--m-bolt);stroke-width:3;stroke-linecap:round}
+.illo .m-cell{fill:none;stroke:var(--m-ink);stroke-width:2.5}
+.illo .m-ghost{fill:none;stroke:var(--m-bolt);stroke-width:2;stroke-dasharray:6 7}

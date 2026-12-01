@@ -247,7 +247,110 @@ function athena(mount,art){
   return {s,D,seek};
 }
 
-const SCENES={dailyDigest,athena};
+/* ═══ Career · BYJU'S — foundations for scale ═════════════════════════════════════════════════════════
+   First station of one continuous works. A gantry crane hand-builds the first column of modules — each
+   locks in and takes its colour. The column becomes a template: three more rise from the foundation at
+   once. A telescoping deck runs across them, pennants go up over the new columns, and the yellow node the
+   deck carried keeps rolling, onto the conveyor that leads to the next station. */
+function careerByjus(mount){
+  const COL=[390,540,690,840],ROW=j=>532-j*56,SUP=[452,506,560],SX=104,UP=280,BY=212;
+  const band={1:['green','green','blue'],2:['green','blue','red'],3:['blue','red','green']};
+  const block=(k,b,fill)=>`<g data-k="${k}"><g data-k="${k}s">
+      <rect class="m-paper" x="-56" y="-26" width="112" height="52" rx="8"/>
+      <rect class="m-band m-grey" x="-56" y="-26" width="112" height="12" rx="6"/><rect class="m-band m-grey" x="-56" y="-20" width="112" height="6"/>
+      ${fill?`<g data-k="${k}f"><rect class="m-band m-${fill}" x="0" y="-26" width="112" height="12" rx="6"/><rect class="m-band m-${fill}" x="0" y="-20" width="112" height="6"/></g>`:''}
+      <path class="m-ink" d="M-40 0 H-6 M-40 10 H-14"/><rect class="m-cell" x="8" y="-5" width="14" height="14" rx="3"/><rect class="m-cell" x="28" y="-5" width="14" height="14" rx="3"/>
+    </g></g>`;
+  const risen=c=>`<g data-k="col${c}">${[0,1,2].map(j=>`<g transform="translate(${COL[c]} ${ROW(j)})"><g data-k="c${c}r${j}">${block('x','',0).replace('m-grey','m-'+band[c][j]).replace('m-grey','m-'+band[c][j]).replace(/data-k="x[sf]?"/g,'')}</g></g>`).join('')}</g>`;
+  const m=`
+  <defs>
+    <clipPath id="cb-rise"><rect x="300" y="100" width="680" height="459"/></clipPath>
+    <radialGradient id="cb-shadow"><stop offset="0" stop-color="#3c4043" stop-opacity=".16"/><stop offset="1" stop-color="#3c4043" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse cx="620" cy="612" rx="380" ry="12" fill="url(#cb-shadow)"/><ellipse cx="104" cy="606" rx="80" ry="7" fill="url(#cb-shadow)"/>
+  <!-- gantry -->
+  ${C.pipe('M20 212 V600',16)}${C.pipe('M1020 212 V600',16)}${C.pipe('M0 212 H1040',18)}
+  ${C.collar(20,212,34,14)}${C.collar(1020,212,34,14)}${C.foot(20,600,96)}${C.foot(1020,600,110)}
+  <!-- supply pallet -->
+  <rect class="m-joint" x="40" y="586" width="128" height="12" rx="6"/><rect class="m-struct" x="50" y="594" width="16" height="10" rx="3"/><rect class="m-struct" x="142" y="594" width="16" height="10" rx="3"/>
+  <!-- conveyor to the next station -->
+  ${C.pipe('M1110 400 V600',12)}${C.foot(1110,600,80)}
+  <rect class="m-joint" x="946" y="393" width="290" height="14" rx="7"/>
+  <g data-k="rollers">${Array.from({length:10},(_,i)=>`<g transform="translate(${972+i*26} 389)"><circle class="m-struct" r="8"/><path class="m-rollmark" d="M-4 0 H4"/></g>`).join('')}</g>
+  <rect class="m-dark" x="1214" y="356" width="8" height="34" rx="4"/>
+  <!-- template outlines -->
+  ${[1,2,3].map(c=>`<rect data-k="gh${c}" class="m-ghost" x="${COL[c]-56}" y="394" width="112" height="164" rx="10"/>`).join('')}
+  <!-- columns that rise from the foundation -->
+  <g clip-path="url(#cb-rise)">${[1,2,3].map(risen).join('')}</g>
+  <!-- foundation -->
+  <rect class="m-struct" x="290" y="572" width="680" height="28" rx="6"/><rect class="m-joint" x="300" y="559" width="660" height="16" rx="8"/>
+  ${[1,2,3].map(c=>`<rect class="m-dark" data-k="lift${c}" x="${COL[c]-30}" y="563" width="60" height="6" rx="3"/>`).join('')}
+  <!-- hand-built modules -->
+  ${[0,1,2].map(j=>block('b'+j,0,'green')).join('')}
+  <!-- deck: four telescoping segments, the yellow node rides its tip -->
+  ${[0,1,2,3].map(i=>`<g data-k="dk${i}"><rect class="m-joint" x="0" y="-12" width="164" height="12" rx="4"/><rect class="m-dark" x="154" y="-12" width="10" height="12" rx="3"/></g>`).join('')}
+  <!-- feeder: the stowed deck waits in a housing bolted to the gantry post -->
+  ${C.pipe('M252 400 V600',12)}${C.foot(252,600,72)}<rect class="m-struct" x="184" y="371" width="152" height="30" rx="9"/><rect class="m-joint" x="184" y="371" width="152" height="8" rx="4"/>${C.pivot(204,390,6)}${C.pivot(316,390,6)}
+  ${[1,2,3].map((c,i)=>`<g data-k="pn${c}" transform="translate(${COL[c]} 381)"><g data-k="pnf${c}"><path class="m-hand" style="stroke-width:3" d="M0 0 V-58"/><path class="m-${['blue','red','green'][i]}" d="M2 -58 L34 -48 L2 -38 Z"/></g></g>`).join('')}
+  <g data-k="ball"><circle class="m-signal" r="14"/><path class="m-rollmark" style="stroke:rgba(60,64,67,.45)" d="M-6 0 H6"/></g>
+  <!-- crane: trolley, cable, spreader with two clamps -->
+  <g data-k="trolley"><rect class="m-dark" x="-30" y="-16" width="60" height="26" rx="7"/><circle class="m-joint" cx="-15" cy="-14" r="6"/><circle class="m-joint" cx="15" cy="-14" r="6"/></g>
+  <g data-k="rig"><path data-k="cable" class="m-hand" style="stroke-width:3"/><g data-k="spread"><rect class="m-dark" x="-70" y="-5" width="140" height="10" rx="5"/><circle class="m-joint" r="7"/>
+    <path data-k="clL" class="m-jaw"/><path data-k="clR" class="m-jaw"/></g></g>`;
+  const s=svg(m,'illo-cb','-24 176 1284 456');mount.append(s);
+  const K=n=>q(s,n);
+  const B=[0,1,2].map(j=>({g:K('b'+j),s:K('b'+j+'s'),f:K('b'+j+'f')})),trolley=K('trolley'),rig=K('rig'),cable=K('cable'),spread=K('spread'),clL=K('clL'),clR=K('clR');
+  const ball=K('ball'),rollers=K('rollers').children;
+  const cyc=j=>.3+j*.78,D=4.8;
+  function seek(t){
+    t=Math.max(0,Math.min(D,t));
+    /* crane: where the trolley is, how long the cable is, whether the clamps hold, which module it carries */
+    let x=620,hook=UP,grip=0,carry=-1,sw=0;
+    if(t<.3)x=620+Math.sin(Math.PI*seg(t,0,.3))*14; // anticipation: the trolley eases back before it sets off
+    for(let j=0;j<3;j++){const a=cyc(j);if(t<a)break;const from=j?COL[0]:620;
+      const g1=seg(t,a,a+.16),lo=seg(t,a+.16,a+.27),cl=seg(t,a+.27,a+.31),li=seg(t,a+.31,a+.41),g2=seg(t,a+.41,a+.57),dn=seg(t,a+.57,a+.67),op=seg(t,a+.68,a+.72),rs=seg(t,a+.72,a+.8);
+      x=t<a+.41?mix(from,SX,E.io(g1)):mix(SX,COL[0],E.io(g2));
+      const gy=SUP[j]-30,py=ROW(j)-30;
+      hook=t<a+.27?mix(UP,gy,E.std(lo)):t<a+.41?mix(gy,UP,E.std(li)):t<a+.68?mix(UP,py,E.std(dn)):mix(py,UP,E.std(rs));
+      grip=t<a+.68?E.std(cl):1-E.std(op);
+      if(t>=a+.31&&t<a+.68)carry=j;
+      const dir1=SX<from?-1:1;
+      if(g1>0&&g1<1)sw=dir1*6*Math.sin(2*Math.PI*g1);else if(t<a+.41)sw=ring(t-a-.16,1.5,6)*-dir1*4;
+      if(g2>0&&g2<1)sw=9*Math.sin(2*Math.PI*g2);else if(t>=a+.57)sw=ring(t-a-.57,1.5,6)*-6;
+    }
+    const park=seg(t,2.66,2.98);if(park>0){x=mix(COL[0],930,E.io(park));sw=park<1?7*Math.sin(2*Math.PI*park):ring(t-2.98,1.5,6)*-5}
+    const L=hook-BY,th=sw*Math.PI/180;
+    T(trolley,`translate(${f(x)} ${BY})`);T(rig,`translate(${f(x)} ${BY}) rotate(${f(sw)})`);A(cable,'d',`M0 0 V${f(L)}`);T(spread,`translate(0 ${f(L)})`);
+    const o=58+(1-grip)*10;A(clL,'d',`M${-o} 0 V34 H${-o+6}`);A(clR,'d',`M${o} 0 V34 H${o-6}`);
+    /* modules: on the pallet, in the clamps, or locked into the column (land with a squash; colour wipes in) */
+    B.forEach((b,j)=>{const a=cyc(j);
+      if(j===carry){const d=L+30;T(b.g,`translate(${f(x-Math.sin(th)*d)} ${f(BY+Math.cos(th)*d)}) rotate(${f(sw)})`)}
+      else if(t<a+.31)T(b.g,`translate(${SX} ${SUP[j]})`);
+      else T(b.g,`translate(${COL[0]} ${ROW(j)})`);
+      const sq=Math.sin(Math.PI*seg(t,a+.66,a+.78)),lift=Math.sin(Math.PI*seg(t,a+.29,a+.37));
+      T(b.s,`translate(0 ${f(26*sq*.08)}) scale(${f(1+.05*sq-.02*lift)} ${f(1-.09*sq+.04*lift)})`);
+      T(b.f,`translate(-56 0) scale(${f(E.std(seg(t,a+.68,a+.86)))} 1)`)});
+    /* template outlines slide out from the finished column */
+    [1,2,3].forEach((c,i)=>{const k=E.std(seg(t,2.5+i*.08,2.86+i*.08));T(K('gh'+c),`translate(${f((COL[0]-COL[c])*(1-k))} 0)`);
+      O(K('gh'+c),Math.min(seg(t,2.5,2.6),1-seg(t,3.05+i*.1,3.3+i*.1)))});
+    /* columns rise together, staggered — overshoot, settle, and a squash on the lift plate */
+    [1,2,3].forEach((c,i)=>{const a=2.92+i*.1,k=E.emph(seg(t,a,a+.42)),y=(1-k)*172-(t>a+.42?ring(t-a-.42,1.8,7)*5:0);
+      T(K('col'+c),`translate(0 ${f(y)})`);const p=Math.sin(Math.PI*seg(t,a-.08,a+.06));T(K('lift'+c),`translate(0 ${f(p*3)})`)});
+    /* deck telescopes across, each segment a beat behind the last */
+    /* deck telescopes out of the housing: the leading segment first, the others drawn after it */
+    const ext=[0,1,2,3].map(i=>E.std(seg(t,3.5+(3-i)*.05,3.9+(3-i)*.05)));
+    [0,1,2,3].forEach(i=>T(K('dk'+i),`translate(${f(178+(124+i*160)*ext[i])} 393)`));
+    /* pennants go up over the new columns */
+    [1,2,3].forEach((c,i)=>{const a=3.86+i*.09,k=E.emph(seg(t,a,a+.3)),w=t>a+.3?ring(t-a-.3,1.3,4)*6:0;T(K('pnf'+c),`scale(1 ${f(Math.max(.001,k))}) rotate(${f(w)})`);O(K('pn'+c),k>0?1:0)});
+    /* the yellow node rides the deck tip; when the deck stops it keeps going, and rolls to the stop */
+    const tip=178+(124+480)*ext[3]+144,rel=seg(t,4.02,4.66),bx=t<4.02?tip:mix(926,1196,E.std(rel))-(t>4.66?ring(t-4.66,2,8)*-4:0);
+    T(ball,`translate(${f(bx)} 367) rotate(${f(bx/14*57.3)})`);
+    const rr=rel>0?bx/8*57.3:0;[...rollers].forEach(n=>T(n.lastElementChild,`rotate(${f(rr)})`));
+  }
+  return {s,D,seek};
+}
+
+const SCENES={dailyDigest,athena,careerByjus};
 /* Performance tempo: scenes are authored at a comfortable tempo and played slightly faster on the page,
    so their key result lands while the reader is still looking at them. */
 const TEMPO={dailyDigest:1.25,athena:1.35};
