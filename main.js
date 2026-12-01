@@ -48,6 +48,7 @@ function render(d){
   chapters=$$('.chapter');stageLayers=$$('#stage-frame .visual');progress=$$('#progress a');marker=$('.progress-marker');
   $$('.more-open>span:first-child').forEach(lift);$$('.button').forEach(roll);
   bindMedia($('#work'));setActive(0);observeReveals();layout=true;queue();
+  try{window.PortfolioExplore?.init(d)}catch(e){console.error('Explore features unavailable',e)}
 }
 function placeMarker(){if(!marker||active<0)return;const a=progress[active];markerTarget=a.offsetLeft+a.offsetWidth/2;if(markerX===null){markerX=markerTarget;marker.style.transform='translateX('+markerX+'px)'}queue()}
 function setActive(i){
@@ -119,7 +120,7 @@ function openCase(id,trigger){
   /* The case view scrolls inside the dialog: the page stops, and the case gets its own instance. */
   if(smooth){lenis.stop();caseLenis=new Lenis({wrapper:scroll,content:scroll.firstElementChild,lerp:.085,autoRaf:true})}
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-case]');if(b)openCase(Number(b.dataset.case),b)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-case]');if(!b)return;openCase(Number(b.dataset.case),b);if(b.dataset.sourceSection!==undefined){const target=$('#case-section-'+Number(b.dataset.sourceSection),scroll);if(target)requestAnimationFrame(()=>{const top=target.getBoundingClientRect().top-scroll.getBoundingClientRect().top+scroll.scrollTop;caseLenis?caseLenis.scrollTo(top,{immediate:true}):scroll.scrollTop=top;caseSpy()})}});
 $('#close-case').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('close',()=>{ caseLenis?.destroy();caseLenis=null;lenis?.start();$$('video',scroll).forEach(v=>v.pause());scroll.replaceChildren();opener?.focus();});
 /* Reading progress across the case. */

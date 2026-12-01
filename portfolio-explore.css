@@ -1,0 +1,40 @@
+/* Isolated content experiment; no changes to existing layout or typography. */
+.pe-heading{display:grid;gap:12px;margin-bottom:32px;max-width:740px}
+.pe-heading h2{font-family:var(--serif);font-size:clamp(1.8rem,3.1vw,2.6rem);font-weight:400;line-height:1.24}
+.pe-heading>p:not(.eyebrow){color:var(--ink-2);max-width:60ch}
+.capabilities{padding-block:20px 68px}
+.capability-grid,.principle-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,48px)}
+.capability-grid article,.principle-grid article{border-top:1px solid var(--line);padding-top:18px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.capability-grid h3,.principle-grid h3,.pe-decision h3{font-family:var(--serif);font-size:clamp(1.15rem,1.7vw,1.5rem);font-weight:400;line-height:1.4}
+.capability-grid p,.principle-grid p{color:var(--ink-2);line-height:1.65}
+.pe-number,.pe-note,.pe-answer-label,.pe-artifact-meta{font-family:var(--mono);font-size:11px;color:var(--ink-3);line-height:1.6}
+.pe-links{display:flex;flex-wrap:wrap;gap:5px 14px;margin-top:auto}
+.pe-links button,.pe-text-link{font:inherit;font-size:13px;border:0;background:none;color:var(--era-ink,var(--ink));text-align:left;padding:4px 0;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line)}
+.pe-links button:hover,.pe-text-link:hover{text-decoration-color:currentColor}
+.principle-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pe-assistant{max-width:860px;padding:clamp(18px,4vw,36px);border:1px solid var(--line);border-radius:16px;background:var(--panel);display:grid;gap:20px}
+.pe-assistant-meta{display:flex;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:11px;color:var(--ink-3);border-bottom:1px solid var(--line);padding-bottom:12px}
+.pe-suggestions,.pe-filters{display:flex;flex-wrap:wrap;gap:8px}
+.pe-suggestions button,.pe-filters button{font:inherit;font-size:12px;color:var(--ink-2);padding:8px 13px;border:1px solid var(--line);border-radius:100px;background:var(--paper);cursor:pointer}
+.pe-suggestions button:hover,.pe-filters button[aria-pressed="true"]{color:var(--paper);background:var(--ink);border-color:var(--ink)}
+#pe-question-form{display:flex;gap:10px}
+#pe-question,#pe-archive-search{width:100%;min-width:0;padding:12px 14px;font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:9px}
+#pe-question-form .button{flex-shrink:0}
+#pe-answer{display:grid;gap:16px;min-height:48px}
+.pe-result{display:grid;gap:8px;padding-top:14px;border-top:1px solid var(--line);max-width:75ch}
+.pe-result p{line-height:1.65}
+.pe-archive-controls{display:grid;gap:16px;margin-bottom:12px}
+#pe-archive-search{max-width:360px}
+.pe-artifacts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-block:20px}
+.pe-artifact{border:0;background:none;color:var(--ink);text-align:left;display:grid;align-content:start;gap:6px;min-width:0;padding:0;font:inherit;cursor:pointer}
+.pe-artifact-img{aspect-ratio:4/3;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:var(--panel);overflow:hidden;padding:10px}
+.pe-artifact-img img{width:100%;height:100%;min-height:0;object-fit:contain}
+.pe-artifact-title{font-size:13px;line-height:1.45}
+.pe-artifact:hover .pe-artifact-title{text-decoration:underline;text-underline-offset:3px}
+.pe-decision{grid-column:1/-1;display:grid;gap:12px;padding:24px;border:1px solid var(--line);border-left:3px solid var(--era);border-radius:10px;background:var(--paper);margin-block:20px}
+.pe-dock-link{position:relative;display:grid;place-items:center;width:32px;height:32px;color:var(--ink-2);text-decoration:none;flex-shrink:0}
+.pe-dock-link svg{width:20px;height:20px}
+.pe-dock-link .tip{pointer-events:none;opacity:0;position:absolute;bottom:calc(100% + 10px);background:var(--ink);color:var(--paper);font-size:11px;padding:3px 8px;border-radius:5px;white-space:nowrap}
+.pe-dock-link:hover .tip,.pe-dock-link:focus-visible .tip{opacity:1}
+#portfolio-assistant,#artifact-archive,#approach{scroll-margin-top:64px}
+@media(max-width:768px){.capability-grid,.principle-grid{grid-template-columns:1fr;gap:28px}.capabilities{padding-block:8px 44px}.pe-artifacts{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.pe-assistant-meta{flex-wrap:wrap}.pe-assistant{padding:16px}#pe-question-form{flex-wrap:wrap}#pe-question-form .button{width:100%}.pe-decision{padding:18px}}
