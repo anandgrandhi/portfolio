@@ -246,13 +246,14 @@ function scene(canvas,{narrow=false}={}){
     if(t>14.1){const k=io(seg(t,14.1,14.9));ringIso(1.35,0,.32*k,k);const pk=seg(t,14.25,15.2);if(pk>0&&pk<1)ringIso(mix(.9,3.5,out(pk)),0,.4*(1-pk),1,2)}
     if(s.a>0&&s.sup<s.z-s.r-.05&&s.sup===0)shadow(s.x,s.y,s.z-s.r,s.r*1.3,dark?.4:.2,0);
     const order=vis.map(p=>[p,p.x+p.y+p.z*.001]).sort((a,b)=>a[1]-b[1]);
-    order.forEach(([p])=>block(p));
+    /* Paint links behind solids: block faces occlude the lines naturally. */
     /* links: drawn from the core to each part as it is reached */
     if(t>13.2&&s.a>0){const [cx,cy]=P(s.x,s.y,s.z);
       for(let b=0;b<N;b++){const k0=STEP[b],p=blocks[b],k=io(seg(t,linkT(k0),linkT(k0)+.32));if(k<=0)continue;
         const [tx,ty]=P(p.x,p.y,p.z+p.h),ex=mix(cx,tx,k),ey=mix(cy,ty,k);
         ctx.strokeStyle=rgb(SLOT_C[k0],.5);ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(ex,ey);ctx.stroke();
         ctx.fillStyle=rgb(cm(SLOT_C[k0],WHITE,.2));ctx.beginPath();ctx.arc(ex,ey,k<1?3.2:2.4,0,PI*2);ctx.fill()}}
+    order.forEach(([p])=>block(p));
     if(s.a>0){if(s.sup>0)shadow(s.x,s.y,s.z-s.r,s.r*1.05,dark?.5:.28,s.sup);orb(s)}
   }
   function ringIso(r,z,alpha,prog=1,lw=1.2){if(alpha<=0||prog<=0)return;const [cx,cy]=P(0,0,z);ctx.save();ctx.translate(cx,cy);ctx.scale(1,.5/ISO);ctx.beginPath();ctx.arc(0,0,r*u*ISO*Math.SQRT2,-PI/2,-PI/2+PI*2*prog);ctx.restore();ctx.strokeStyle=rgb(C.b,alpha);ctx.lineWidth=lw;ctx.stroke()}
@@ -284,6 +285,7 @@ function mount(root){
       if(k!==active){active=k;steps.forEach((s,i)=>s.classList.toggle('on',i===k))}
       const want=k<0?0:END[k];
       if(snap||reduced.matches){cur=target=k<0?END[0]:want;cancelAnimationFrame(raf);raf=0;draw();return}
+      if(!vis){if(cur!==want||target!==want){cur=target=want;cancelAnimationFrame(raf);raf=0;last=0;draw()}return}
       if(want===target)return;
       /* fast scrolling, or jumping several chapters, arrives at the previous chapter's end and performs only the last */
       /* (speed is a noisy signal on wheels and trackpads: only a sustained fling forward skips the performance) */
@@ -292,6 +294,7 @@ function mount(root){
       if(want<target&&cur>want+(END[k+1]-START[k+1])*1.2)cur=want+.0001;
       api.speed=speed;target=want;run()},
     get state(){return {cur,target,active}}};
+  NARROW.addEventListener?.('change',()=>{api.narrow();api.measure()});
   draw();J=api;return api;
 }
 window.Journey={mount,scene,D,START,END,get api(){return J}};

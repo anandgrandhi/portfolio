@@ -36,11 +36,8 @@ function bindMedia(root){
 }
 function render(d){
   data=d;
-  /* Open editorial gallery: each project is a stage (original illustration + the real artifacts) beside its copy. */
-  /* The first two projects are full compositions (illustrations.js + sequence.js); the rest use a quiet holding
-     layout — their real artifacts on white — until their own compositions are designed. */
-  const copy=(p,i,id)=>'<div class="chapter-copy"><p class="eyebrow">'+num(i)+' · '+company(p)+'</p><h3>'+esc(p.title)+'</h3>'+(p.category?'<p class="scope">'+esc(p.category)+'</p>':'')+'<p>'+esc(p.summary)+'</p>'+(p.outcomes?.length?'<dl class="outcomes">'+p.outcomes.map(([v,l])=>'<div><dt>'+esc(v)+'</dt><dd>'+esc(l)+'</dd></div>').join('')+'</dl>':'')+'<button class="button text" type="button" data-case="'+id+'">View case study <span aria-hidden="true">↗</span></button></div>';
-  /* One continuous sequence: a sticky stage of real artifacts (works.js) beside the six projects' copy. */
+  const copy=(p,i,id)=>'<div class="chapter-copy"><p class="eyebrow">'+num(i)+' · '+company(p)+'</p><h3>'+esc(p.title)+'</h3>'+(p.category?'<p class="scope">'+esc(p.category)+'</p>':'')+'<p>'+esc(p.summary)+'</p>'+(window.Works?Works.markup(i,true):'')+(p.outcomes?.length?'<dl class="outcomes">'+p.outcomes.map(([v,l])=>'<div><dt>'+esc(v)+'</dt><dd>'+esc(l)+'</dd></div>').join('')+'</dl>':'')+'<button class="button text" type="button" data-case="'+id+'">View case study <span aria-hidden="true">↗</span></button></div>';
+  /* One continuous desktop stage; responsive inline artifacts on mobile. */
   $('#chapters').innerHTML='<div class="works" id="works"><div class="works-stage" aria-hidden="true"><div class="ws-frame"></div><ol class="ws-index">'+featured.map((id,i)=>'<li data-era="'+eras[id]+'"><i></i><span>'+num(i)+'</span></li>').join('')+'</ol></div><div class="works-steps">'+
     featured.map((id,i)=>{const p=d.projects[id];return '<article class="chapter work-step" id="project-'+num(i)+'" data-era="'+eras[id]+'">'+copy(p,i,id)+'</article>'}).join('')+'</div></div>';
   $('#more-list').innerHTML=secondary.map(id=>{const p=d.projects[id];return '<div class="more-row"><button class="more-open" type="button" data-case="'+id+'"><span>'+esc(p.title)+'</span><span aria-hidden="true">↗</span></button>'+company({...p,organisation:p.label||p.organisation})+'</div>'}).join('');
@@ -140,7 +137,7 @@ function update(t){
   /* when the scroll comes to rest, look again with zero speed so a scene the reader stopped on performs */
   clearTimeout(quietTimer);if(inst>0)quietTimer=setTimeout(()=>{speed=0;queue()},140);
   window.Editorial&&Editorial.update(h,top,speed,snap);
-  journey&&journey.update(h,top,speed,snap);works&&works.update(h,top,speed,snap);
+  journey&&journey.update(h,top,speed,snap);if(works){works.update(h,top,speed,snap);setActive(works.state.active)}
   status(h);
   if(tickers.size){tickers.forEach(f=>{if(f(t,dt)===false)tickers.delete(f)});if(tickers.size)again=true}
   if(again)queue();else lastTick=0;
