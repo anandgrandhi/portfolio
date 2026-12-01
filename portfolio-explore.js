@@ -12,6 +12,13 @@ const QUESTIONS=[
 ['How have you improved operational efficiency?',[9,4,7],[2,3,0]],
 ['What generative AI work have you done?',[5],[1]]
 ];
+const TOPICS=[{match:/\b(strongest|capabilities|strengths|good at|expertise)\b/,preset:0,answer:"My work spans three areas: improving product adoption and engagement, designing scalable operating workflows, and defining AI solutions around organisational needs. Daily Digest, BYJU’S and WhiteTable illustrate these complementary capabilities."},
+{match:/\b(retention|engagement|daily digest|dau|practice conversion)\b/,preset:1,answer:"At Amazon, I defined Daily Digest around short personalised daily activities and behavioural interventions. Reported outcomes included daily active users rising from 35k to 80k+, retention uplift of 32%, and 2.5× practice conversion."},
+{match:/\b(eval|evals|evaluation|evaluate|guardrails|reliability|validation|rag)\b/,preset:2,answer:"I define system behaviour and failure modes, then establish validation, review and evaluation requirements. WhiteTable included assistant evaluation and prototyping of execution controls; Athena focused on requirements for unsupported claims, conflicting records and counsellor approval."},
+{match:/\b(athena|counselling|counseling|counsellor)\b/,preset:3,answer:"My Athena engagement focused on AI product strategy and advisory. I defined three capabilities, their requirements, solution architecture, reliability controls and implementation roadmap. The case study describes strategy and design, not a claim of production deployment."},
+{match:/\b(operational efficiency|operations|operational|workflow automation|automation|quality system)\b/,preset:4,answer:"At Amazon, I redesigned editorial review using acceptance criteria, automated checks and feedback. Reported improvements included publishing turnaround reduced by 40%, 98% editorial accuracy and review rounds reduced from eight to three. EMotorad and Archmation illustrate workflow design and coordination."},
+{match:/\b(generative|photoshoot|photography|comfyui|flux|sdxl)\b/,preset:5,answer:"At Archmation, I developed reusable generative production workflows for photography, video, branding and visualisation. Model and workflow selection depended on output quality, cost, reliability and the level of human intervention."}];
+const topic=q=>TOPICS.find(t=>t.match.test(norm(q)));
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=s=>document.querySelector(s);
 const norm=s=>String(s??'').toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ').trim();
@@ -23,7 +30,7 @@ function passages(projects){
  return projects.flatMap((p,id)=>p.case.sections.map((s,section)=>{const ps=s.blocks.flatMap(b=>b.p?[b.p]:b.item?[b.item.join(' — ')]:b.outcomes?[b.outcomes.map(x=>x.join(': ')).join('; ')]:[]);return {id,section,title:s.title,company:p.company,summary:p.summary,text:ps.join(' '),paragraphs:ps,project:p.title}}));
 }
 function answer(projects,query){
- const docs=passages(projects),q=norm(query),preset=QUESTIONS.find(x=>norm(x[0])===q);
+ const docs=passages(projects),q=norm(query),preset=QUESTIONS.find(x=>norm(x[0])===q)||QUESTIONS[topic(q)?.preset];
  if(preset)return preset[1].map((id,i)=>docs.find(x=>x.id===id&&x.section===preset[2][i])).filter(Boolean);
  const terms=topicTokens(query);if(!terms.length)return [];
  const scored=docs.map(doc=>{const h=norm(doc.company+' '+doc.project+' '+doc.title),body=norm(doc.text);let score=0;for(const t of terms){if(h.includes(t))score+=4;if(body.includes(t))score+=2;}return {doc,score}}).filter(x=>x.score>=4&&x.doc.text).sort((a,b)=>b.score-a.score);
@@ -41,7 +48,7 @@ function init(data){
  const projects=data.projects;window.PortfolioExplore.projects=projects;
  const suggestions=$('#pe-suggestions'),form=$('#pe-question-form'),input=$('#pe-question'),out=$('#pe-answer');if(!form||!out)return;
  suggestions.innerHTML=QUESTIONS.map(([q])=>'<button type="button">'+esc(q)+'</button>').join('');
- function ask(q){const docs=answer(projects,q);out.innerHTML=docs.length?'<p class="pe-answer-label">Relevant passages from the portfolio</p>'+docs.map(d=>'<article class="pe-result"><p class="eyebrow">'+esc(d.company)+' · '+esc(d.title)+'</p><p>'+esc(d.paragraphs.slice(0,2).join(' ').slice(0,850))+'</p><button type="button" class="pe-text-link" data-case="'+d.id+'" data-source-section="'+d.section+'">Read source case study ↗</button></article>').join(''):'<p>I couldn’t find enough published information to answer that. Try a project, company or capability such as retention, evaluation or workflow automation.</p>';}
+ function ask(q){const docs=answer(projects,q),summary=topic(q)?.answer;out.innerHTML=docs.length?(summary?'<p class="pe-answer-label">Portfolio summary</p><p>'+esc(summary)+'</p>':'')+'<p class="pe-answer-label">Supporting passages from the portfolio</p>'+docs.map(d=>'<article class="pe-result"><p class="eyebrow">'+esc(d.company)+' · '+esc(d.title)+'</p><p>'+esc(d.paragraphs.slice(0,2).join(' ').slice(0,850))+'</p><button type="button" class="pe-text-link" data-case="'+d.id+'" data-source-section="'+d.section+'">Read source case study ↗</button></article>').join(''):'<p>I couldn’t find enough published information to answer that. Try a project, company or capability such as retention, evaluation or workflow automation.</p>';}
  form.addEventListener('submit',e=>{e.preventDefault();ask(input.value)});
  suggestions.addEventListener('click',e=>{const b=e.target.closest('button');if(b){input.value=b.textContent;ask(input.value)}});
  const items=artifacts(projects),filters=$('#pe-filters'),search=$('#pe-archive-search'),grid=$('#pe-artifacts'),count=$('#pe-archive-count'),more=$('#pe-more');let category='All',limit=8;
