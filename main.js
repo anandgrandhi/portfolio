@@ -47,7 +47,7 @@ function render(d){
   $('#stage-count').innerHTML='<span class="flip" id="stage-flip" aria-hidden="true"></span><span class="sr-only" id="stage-num"></span> / '+String(featured.length).padStart(2,'0');
   chapters=$$('.chapter');stageLayers=$$('#stage-frame .visual');progress=$$('#progress a');marker=$('.progress-marker');
   $$('.more-open>span:first-child').forEach(lift);$$('.button').forEach(roll);
-  bindMedia($('#work'));setActive(0);observeReveals();layout=true;queue();
+  bindMedia($('#work'));setActive(0);renderDailyStory();observeReveals();layout=true;queue();
 }
 function placeMarker(){if(!marker||active<0)return;const a=progress[active];markerTarget=a.offsetLeft+a.offsetWidth/2;if(markerX===null){markerX=markerTarget;marker.style.transform='translateX('+markerX+'px)'}queue()}
 function setActive(i){
@@ -351,4 +351,40 @@ function splitSwap(from,to,dir){
   const clear=()=>{out.layer.remove();inn.layer.remove();frame.classList.remove('splitting');splitBusy=null};
   splitBusy={cancel(){anims.forEach(a=>a.cancel());clear()}};
   Promise.all(anims.map(a=>a.finished)).then(()=>{to.style.transition='none';clear();void to.offsetWidth;requestAnimationFrame(()=>{to.style.transition=''})},()=>{});
+}
+
+
+/* Storytelling experiment 02 — illustrative Daily Digest scenario explorer.
+   These are educational examples, not a reproduction of production ranking. */
+function renderDailyStory(){
+  const chapter=document.querySelector('#project-01');
+  if(!chapter||chapter.querySelector('.digest-story'))return;
+  const scenarios=[
+    {name:'Limited time',signals:['7 minutes available','Recent learning activity'],logic:'Time constraints · Activity relevance',activities:['Conceptual refresher','Short accuracy challenge'],next:'Continue to relevant practice when ready.',reason:'A short, curated session reduces the effort required to decide what to do next.'},
+    {name:'Knowledge gap',signals:['Weak concept identified','Assessment performance'],logic:'Knowledge gaps · Appropriate difficulty',activities:['Targeted remediation','Conceptual refresher'],next:'Explore practice for the weak concept.',reason:'Prioritise an identified weakness and connect the activity to deeper practice.'},
+    {name:'Revision',signals:['Learning progress','Preparation stage'],logic:'User priorities · Activity relevance',activities:['Revision activity','Accuracy challenge'],next:'Continue to a relevant chapter assessment.',reason:'Use preparation stage and learning progress to select relevant revision activities.'}
+  ];
+  const panel=document.createElement('section');panel.className='digest-story';panel.setAttribute('aria-label','Illustrative Daily Digest product logic');
+  panel.innerHTML='<div class="digest-head"><span class="digest-kicker">DAILY DIGEST / PRODUCT LOGIC</span><span class="digest-tag">Illustrative</span></div>'+
+  '<fieldset class="digest-options"><legend>Choose a user context</legend>'+scenarios.map((s,i)=>'<label><input type="radio" name="digest-context" value="'+i+'" '+(i===0?'checked':'')+'><span>'+s.name+'</span></label>').join('')+'</fieldset>'+
+  '<div class="digest-flow" aria-live="polite" aria-atomic="true">'+
+  '<div class="digest-step"><span class="digest-index">01</span><div><span class="digest-label">User signals</span><div class="digest-signals"></div></div></div>'+
+  '<div class="digest-step"><span class="digest-index">02</span><div><span class="digest-label">Personalisation logic</span><strong class="digest-logic"></strong></div></div>'+
+  '<div class="digest-step digest-output"><span class="digest-index">03</span><div><span class="digest-label">Personalised daily experience</span><div class="digest-activities"></div><p class="digest-next"></p></div></div>'+
+  '<p class="digest-reason"></p></div><p class="digest-note">Conceptual simulation based on the case study; not the original product interface or ranking algorithm.</p>';
+  const set=(index,animateChange=false)=>{
+    const s=scenarios[index];if(!s)return;
+    panel.querySelector('.digest-signals').replaceChildren(...s.signals.map(t=>{const e=document.createElement('span');e.textContent=t;return e}));
+    panel.querySelector('.digest-logic').textContent=s.logic;
+    panel.querySelector('.digest-activities').replaceChildren(...s.activities.map(t=>{const e=document.createElement('div');e.textContent=t;return e}));
+    panel.querySelector('.digest-next').textContent=s.next;
+    panel.querySelector('.digest-reason').textContent=s.reason;
+    if(animateChange&&!reduced.matches&&typeof panel.animate==='function'){
+      panel.querySelectorAll('.digest-step').forEach((el,i)=>{el.getAnimations().forEach(a=>a.cancel());el.animate([{opacity:.55,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:320,delay:i*40,easing:'cubic-bezier(.22,1,.36,1)'})});
+    }
+    layout=true;queue();
+  };
+  panel.addEventListener('change',e=>{if(e.target.matches('input[name="digest-context"]'))set(Number(e.target.value),true)});
+  const link=chapter.querySelector('[data-case]');chapter.insertBefore(panel,link);
+  set(0);
 }
