@@ -525,3 +525,28 @@ dialog .button.secondary{min-height:30px;padding:0 12px;font-family:var(--mono);
 .resume-role+.resume-role{margin-top:40px;padding-top:32px;border-top:1px solid var(--line)}.resume-role-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}.resume-role h3,.resume-section>h3{font-family:var(--font);font-size:1.15rem;font-weight:500;letter-spacing:0;text-wrap:initial}.resume-position{margin-top:8px;color:var(--ink-2);font-weight:500}.resume-bullets{padding-inline-start:20px;margin:14px 0 0;color:var(--body-ink);line-height:1.65}.resume-bullets li{padding-left:4px;margin-block:8px}.resume-bullets:empty{display:none}.resume-client-label{margin-top:28px}.resume-project{margin-top:22px;padding-left:20px;border-left:1px solid var(--line)}.resume-project h4{font-size:1rem;font-weight:500;color:var(--head)}.resume-actions{margin-top:40px}
 @media(max-width:600px){.resume-role-head{display:block}.resume-role-head .eyebrow{margin-top:6px}.resume-section{padding-block:32px}.resume-project{padding-left:12px}}
 @media print{.resume-top,.resume-actions,.resume-page .footer{display:none}.resume-main{padding:0;max-width:none}.resume-section{padding:20px 0}.resume-role{break-inside:auto}.resume-role-head,.resume-position,.resume-project h4{break-after:avoid}.resume-bullets li{break-inside:avoid}.resume-page{font-size:11pt;color:#111;background:#fff}}
+
+
+/* Storytelling experiment 01 — existing motion, typography and content remain intact. */
+body:not(.resume-page) #work{--story-progress:0}
+body:not(.resume-page) .bridge{position:relative;padding-top:40px;border-top:1px solid var(--line)}
+body:not(.resume-page) .bridge:before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 5px var(--blue-tint)}
+.stage[data-era="yellow"],.chapter[data-era="yellow"]{--story-a:#fff9eb;--story-b:#f4dfba;--story-edge:#e9d7b7}
+.stage[data-era="blue"],.chapter[data-era="blue"]{--story-a:#f6f9ff;--story-b:#dce8f7;--story-edge:#d8e2f1}
+.stage[data-era="red"],.chapter[data-era="red"]{--story-a:#fff8f5;--story-b:#f2d8cf;--story-edge:#ead6d0}
+.stage[data-era="green"],.chapter[data-era="green"]{--story-a:#f6fbf7;--story-b:#d8ecdf;--story-edge:#d4e6d9}
+:root[data-theme="dark"] .stage,:root[data-theme="dark"] .chapter{--story-a:var(--panel);--story-b:var(--era-tint);--story-edge:var(--panel-edge)}
+.stage-frame,.mobile-visual{background:var(--story-a,var(--box));border-color:var(--story-edge,var(--box-edge));transition:background-color .65s var(--ease),border-color .65s var(--ease)}
+.stage-frame:before,.mobile-visual:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 80% 100%,var(--story-b,var(--box)) 0%,transparent 75%);opacity:.85}
+.stage-label{color:var(--era-ink)}
+.chapters{position:relative;padding-left:22px}
+.chapters:before,.chapters:after{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;pointer-events:none}
+.chapters:before{background:var(--line)}
+.chapters:after{background:linear-gradient(var(--yellow),var(--blue),var(--red),var(--green),var(--blue));transform:scaleY(var(--story-progress));transform-origin:top}
+.chapter{position:relative}
+.chapter:before{content:"";position:absolute;top:50%;left:-26px;width:9px;height:9px;border:1px solid var(--era);border-radius:50%;background:var(--paper);transition:background .25s,box-shadow .25s;z-index:1}
+.chapter[data-story-active="true"]:before{background:var(--era);box-shadow:0 0 0 5px var(--era-tint)}
+#experience .section-heading,#exploring .section-heading{position:relative;padding-top:32px;border-top:1px solid var(--line)}
+#experience .section-heading:before,#exploring .section-heading:before{content:"";position:absolute;top:-4px;left:0;width:7px;height:7px;border-radius:50%;background:var(--blue)}
+@media(max-width:768px){.chapters{padding-left:0}.chapters:before,.chapters:after,.chapter:before{display:none}.bridge{padding-top:28px}}
+@media(prefers-reduced-motion:reduce){.stage-frame,.mobile-visual,.chapter:before{transition:none}.chapters:after{transform:none}}

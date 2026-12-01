@@ -53,6 +53,7 @@ function placeMarker(){if(!marker||active<0)return;const a=progress[active];mark
 function setActive(i){
   if(i===active||!data)return;
   const prev=active,dir=prev<0||i>prev?'down':'up';active=i;
+  chapters.forEach((chapter,n)=>chapter.dataset.storyActive=String(n===i));
   $('#stage-frame').dataset.dir=dir;
   stageLayers.forEach((el,n)=>{el.classList.toggle('current',i===n);el.classList.toggle('leaving',n===prev);el.setAttribute('aria-hidden',String(i!==n))});
   /* Existing stage layers transition directly; no image clones or extra 3D surfaces. */
@@ -177,7 +178,11 @@ function update(t){
   let n=-1;navRects.forEach((r,i)=>{if(r.top<=h*.35)n=i});if(top+h>=document.documentElement.scrollHeight-4)n=2;
   $('#header').classList.toggle('scrolled',top>8);
   if(n!==navActive||needsLayout){navActive=n;navLinks.forEach((a,i)=>{if(i===n)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});if(n<0)indicator.style.opacity='0';else{const a=navLinks[n];indicator.style.transform='translateX('+a.offsetLeft+'px) scaleX('+(a.offsetWidth/32)+')';indicator.style.opacity='1'}}
-  if(chapters.length){let i=0;chapterRects.forEach((r,j)=>{if(r.top<=h*.48)i=j});setActive(i)}
+  if(chapters.length){let i=0;chapterRects.forEach((r,j)=>{if(r.top<=h*.48)i=j});setActive(i);
+    const first=chapterRects[0],last=chapterRects[chapterRects.length-1],total=last.bottom-first.top;
+    const storyProgress=clamp((h*.5-first.top)/Math.max(1,total)).toFixed(3);
+    if($('#work').style.getPropertyValue('--story-progress')!==storyProgress)$('#work').style.setProperty('--story-progress',storyProgress);
+  }
   /* Project navigation ball. */
   if(marker&&markerX!==null){if(snap)markerX=markerTarget;else{markerX+=(markerTarget-markerX)*k;if(Math.abs(markerTarget-markerX)>.3)again=true;else markerX=markerTarget}marker.style.transform='translateX('+markerX.toFixed(2)+'px)'}
   /* Career ball. */
