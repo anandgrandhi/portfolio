@@ -1,0 +1,30 @@
+.journey{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,88px);margin-top:clamp(8px,2vw,24px)}
+.journey-stage{order:2;position:sticky;top:max(88px,calc(50svh - min(37svh,340px)));height:min(74svh,680px);align-self:start;display:grid;grid-template-rows:minmax(0,1fr) auto}
+.journey-art{position:relative;min-height:0}
+.journey-art canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.journey-years{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.journey-years li{display:grid;gap:2px;font-size:13px;color:var(--ink-3,#80868b)}
+.journey-years i{display:block;height:2px;border-radius:2px;background:var(--line,#e3e5e8);overflow:hidden;margin-bottom:8px;position:relative}
+.journey-years i::after{content:"";position:absolute;inset:0;background:var(--era);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+.journey-years span{font-variant-numeric:tabular-nums}
+.journey-years b{font-weight:500;color:var(--ink,#202124);opacity:calc(.35 + .65 * min(1, var(--p,0) * 4))}
+.journey-steps{order:1}
+.jstep{min-height:min(76svh,720px);display:flex;align-items:center}
+.jstep:last-child{min-height:min(70svh,660px)}
+.jstep .milestone-copy{max-width:30em;transition:opacity .5s cubic-bezier(.2,0,0,1)}
+.js .jstep .milestone-copy>*{opacity:1;transform:none;transition:none}
+.js .jstep:not(.on) .milestone-copy{opacity:.26}
+.jstep h3{font-family:var(--serif,"Libre Baskerville"),Georgia,serif;font-weight:400;font-size:clamp(1.6rem,2.3vw,2.1rem);line-height:1.25;margin:0}
+@media (max-width:768px){
+  .journey{grid-template-columns:minmax(0,1fr);gap:0}
+  .journey-stage{order:0;top:56px;height:min(50svh,430px);z-index:2;background:var(--paper);margin-inline:calc(-1 * var(--gutter,16px));padding:0 var(--gutter,16px) 12px;
+    box-shadow:0 14px 14px -14px rgba(0,0,0,.08)}
+  .journey-years{gap:8px}.journey-years li{font-size:12px}
+  .jstep{min-height:62svh;align-items:flex-start;padding-top:28px}
+  .jstep:last-child{min-height:56svh}
+  .jstep h3{font-size:1.55rem}
+}
+@media (prefers-reduced-motion:reduce){.jstep .milestone-copy{transition:none}}
+/* Keep career text readable independently of the animation. */
+#journey .milestone-copy,.js #journey .jstep:not(.on) .milestone-copy{opacity:1;transition:none}
+#journey .milestone-copy>*{opacity:1;transform:none}
