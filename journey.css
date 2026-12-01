@@ -28,3 +28,7 @@
 /* Keep career text readable independently of the animation. */
 #journey .milestone-copy,.js #journey .jstep:not(.on) .milestone-copy{opacity:1;transition:none}
 #journey .milestone-copy>*{opacity:1;transform:none}
+
+#journey.journey-fallback{display:block}
+#journey.journey-fallback .journey-stage{display:none}
+#journey.journey-fallback .jstep{min-height:0;padding:28px 0;display:block}

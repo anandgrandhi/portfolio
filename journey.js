@@ -294,6 +294,7 @@ function mount(root){
       if(want>target&&k>1&&cur<END[k-2])cur=END[k-2];
       if(want<target&&cur>want+(END[k+1]-START[k+1])*1.2)cur=want+.0001;
       api.speed=speed;target=want;run()},
+    destroy(){cancelAnimationFrame(raf);raf=0;last=0;canvas.remove()},
     get state(){return {cur,target,active}}};
   NARROW.addEventListener?.('change',()=>{api.narrow();api.measure()});
   draw();J=api;return api;

@@ -131,7 +131,18 @@ $('#copy-email')?.addEventListener('click',async()=>{const btn=$('#copy-email'),
 /* Single visual vocabulary: flat isometric modules (Lottie-like), in the era colour. */
 function svg(tag,attrs={}){const el=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);return el}
 /* Career journey — one continuous illustration; all other scroll readers are unchanged. */
-const career=$('#journey'),journey=window.Journey&&career?Journey.mount(career):null;
+const career=$('#journey');
+let journey=null;
+function careerCall(method,...args){
+  if(!journey)return;
+  try{return journey[method](...args)}catch(error){
+    console.error('Career animation failed:',error);
+    try{journey.destroy?.()}catch{}
+    journey=null;career?.classList.add('journey-fallback');
+  }
+}
+try{if(window.Journey&&career)journey=window.Journey.mount(career);else career?.classList.add('journey-fallback')}
+catch(error){console.error('Career animation unavailable:',error);career?.classList.add('journey-fallback')}
 const milestones=$$('.jstep');
 const navLinks=$$('.navigation a'),indicator=$('.nav-indicator');
 const navSections=navLinks.map(a=>$(a.getAttribute('href')));
@@ -139,7 +150,7 @@ let navActive=-2,lastTick=0,careerLastY=scrollY,careerLastT=0,careerSpeed=0;
 function update(t){
   raf=0;const needsLayout=layout;layout=false;
   const dt=lastTick?Math.min(.05,(t-lastTick)/1000):1/60;lastTick=t;
-  if(needsLayout){journey?.measure();placeMarker()}
+  if(needsLayout){careerCall('measure');placeMarker()}
   const h=innerHeight,top=scrollY,snap=reduced.matches,k=1-Math.exp(-dt*12);let again=false;
   const navRects=navSections.map(e=>e.getBoundingClientRect());
   const chapterRects=chapters.map(e=>e.getBoundingClientRect());
@@ -153,7 +164,7 @@ function update(t){
   const elapsed=careerLastT?Math.max(1/240,(t-careerLastT)/1000):1/60;
   const inst=Math.abs(top-careerLastY)/elapsed;
   careerSpeed=careerSpeed*.6+inst*.4;careerLastY=top;careerLastT=t;
-  journey?.update(h,top,careerSpeed,snap);
+  careerCall('update',h,top,careerSpeed,snap);
   status(h);
   if(px>=0)followTarget();
   if(tickers.size){tickers.forEach(f=>{if(f(t,dt)===false)tickers.delete(f)});if(tickers.size)again=true}
