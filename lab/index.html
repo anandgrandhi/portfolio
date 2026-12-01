@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Motion lab</title>
+<link rel="stylesheet" href="../illustrations.css">
+<style>
+:root{--ink:#202124;--mute:#80868b;--line:#e8eaed}
+*{box-sizing:border-box}body{margin:0;font:14px/1.4 system-ui,-apple-system,sans-serif;color:var(--ink);background:#fff}
+:root[data-theme="dark"]{--ink:#e8eaed;--line:#2a2f36}:root[data-theme="dark"] body{background:#0d0e11}
+header{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 20px;border-bottom:1px solid var(--line);background:inherit}
+header b{margin-right:12px}button,select{font:inherit;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:none;color:inherit;cursor:pointer}
+input[type=range]{flex:1;min-width:200px}#t{font-variant-numeric:tabular-nums;width:72px;color:var(--mute)}
+main{padding:40px 20px;display:grid;place-items:center}#stage{width:min(100%,1200px)}#stage.mobile{width:390px;outline:1px dashed var(--line)}
+</style></head>
+<body>
+<header><b>Motion lab</b><select id="kind"></select><button id="play">Play</button><button id="slow">Play ¼×</button><button id="reset">Reset</button><button id="settle">Settle</button>
+<input id="scrub" type="range" min="0" max="1" step="0.01" value="0"><span id="t">0.00 s</span><button id="w">Mobile width</button><button id="theme">Dark</button></header>
+<main><div id="stage"></div></main>
+<script src="../illustrations.js"></script>
+<script>
+const $=q=>document.querySelector(q),stage=$('#stage'),scrub=$('#scrub');let cur;
+const art={dailyDigest:{src:'../assets/daily-digest/reminder.webp'},athena:{a:'../assets/athena/dashboard.webp',b:'../assets/athena/tasks.webp'}};
+function load(k){stage.innerHTML='';cur=Illo.create(k,stage,{art:art[k],tempo:+(new URLSearchParams(location.search).get('tempo')||1)});scrub.max=cur.duration;scrub.value=0;show()}
+function show(){$('#t').textContent=cur.time.toFixed(2)+' s';scrub.value=cur.time;if(cur.state==='playing')requestAnimationFrame(show)}
+Illo.kinds.forEach(k=>$('#kind').add(new Option(k,k)));$('#kind').onchange=e=>load(e.target.value);
+$('#play').onclick=()=>{cur.reset();cur.play(1);show()};$('#slow').onclick=()=>{cur.reset();cur.play(.25);show()};
+$('#reset').onclick=()=>{cur.reset();show()};$('#settle').onclick=()=>{cur.settle();show()};
+scrub.oninput=()=>{cur.seek(+scrub.value);show()};
+$('#w').onclick=()=>stage.classList.toggle('mobile');$('#theme').onclick=()=>{const d=document.documentElement;d.dataset.theme=d.dataset.theme==='dark'?'':'dark'};
+window.lab={load,seek:t=>cur.seek(t),get cur(){return cur}};
+load(new URLSearchParams(location.search).get('k')||Illo.kinds[0]);
+</script></body></html>

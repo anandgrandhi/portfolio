@@ -1,0 +1,23 @@
+/* Material system for illustrations.js — one palette, one set of weights, light and dark. */
+.illo{--m-struct:#e8eaed;--m-joint:#d5d9de;--m-bolt:#9aa0a6;--m-dark:#5f6368;--m-paper:#fff;--m-edge:#d5d9de;--m-ink:#c4c9cf;--m-glass:rgba(66,133,244,.10);--m-off:#eef0f3;
+  --m-blue:#4285f4;--m-red:#ea4335;--m-yellow:#fbbc04;--m-green:#34a853;display:block;width:100%;height:auto;overflow:visible}
+:root[data-theme="dark"] .illo{--m-struct:#262a31;--m-joint:#323843;--m-bolt:#6b7380;--m-dark:#a3aab4;--m-paper:#1b1f25;--m-edge:#363d47;--m-ink:#454c57;--m-glass:rgba(138,180,248,.10);--m-off:#20242b}
+.illo .m-pipe{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.illo .m-struct{fill:var(--m-struct)}.illo .m-pipe.m-struct{fill:none;stroke:var(--m-struct)}
+.illo .m-joint{fill:var(--m-joint)}.illo .m-pipe.m-joint{fill:none;stroke:var(--m-joint)}
+.illo .m-bolt{fill:var(--m-bolt)}.illo .m-dark{fill:var(--m-dark)}
+.illo .m-paper{fill:var(--m-paper);stroke:var(--m-edge);stroke-width:2}
+.illo .m-ink{fill:none;stroke:var(--m-ink);stroke-width:3;stroke-linecap:round}
+.illo .m-band{stroke:none}.illo .m-grey{fill:var(--m-joint)}.illo .m-blue{fill:var(--m-blue)}.illo .m-red{fill:var(--m-red)}.illo .m-yellow{fill:var(--m-yellow)}.illo .m-green{fill:var(--m-green)}
+.illo .m-tick{fill:var(--m-joint);transition:fill .2s}.illo .on>.m-tick{fill:var(--m-yellow)}
+.illo .m-hand{fill:none;stroke:var(--m-dark);stroke-width:5;stroke-linecap:round}
+.illo .m-glass{fill:var(--m-glass)}.illo .m-rim{fill:none;stroke:var(--m-bolt)}
+.illo .m-glint{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;opacity:.9}
+.illo .m-jaw{fill:none;stroke:var(--m-dark);stroke-width:4;stroke-linecap:round}
+.illo .m-off{fill:var(--m-off)}
+.illo .m-lit{fill:none;stroke:var(--m-yellow);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.illo .m-signal{fill:var(--m-yellow);stroke:rgba(60,64,67,.35);stroke-width:1.5}
+.illo .m-spark path{fill:none;stroke:var(--m-yellow);stroke-width:4;stroke-linecap:round}
+.illo .m-hole{fill:var(--m-joint)}.illo .m-board{fill:var(--m-board,#f6f7f9)}:root[data-theme="dark"] .illo{--m-board:#16191e}
+.illo .m-cup{fill:var(--m-paper);stroke:var(--m-edge);stroke-width:2}
+.illo .m-rollmark{fill:none;stroke:var(--m-bolt);stroke-width:3;stroke-linecap:round}

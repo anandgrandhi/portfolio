@@ -25,7 +25,7 @@ const covers={
 /* Short-lived effects register a ticker; update() runs them and keeps a frame queued only while any is live. */
 const tickers=new Set();
 function animate(fn){tickers.add(fn);queue()}
-let data=null, chapters=[], stages=[], active=-1, raf=0, layout=true, opener=null, copyTimer=0;
+let data=null, chapters=[], active=-1, raf=0, layout=true, opener=null, copyTimer=0;
 /* Google text motion: split a block into word spans; CSS staggers them by --i. Text content is unchanged. */
 function splitWords(el,kind,base){if(!el||el.dataset.split)return;el.dataset.split=kind;const words=el.textContent.trim().split(/\s+/);el.setAttribute('aria-label',el.textContent.trim());el.innerHTML=words.map((w,i)=>'<span class="word" aria-hidden="true" style="--i:'+i+'">'+esc(w)+(i<words.length-1?' ':'')+'</span>').join('');el.classList.add('split','split-'+kind);if(base)el.style.setProperty('--base',base)}
 const media=(src,alt,first=false)=>'<img src="'+esc(src)+'" alt="'+esc(alt)+'" width="800" height="600" loading="'+(first?'eager':'lazy')+'" decoding="async">';
@@ -37,12 +37,17 @@ function bindMedia(root){
 function render(d){
   data=d;
   /* Open editorial gallery: each project is a stage (original illustration + the real artifacts) beside its copy. */
-  $('#chapters').innerHTML=featured.map((id,i)=>{const p=d.projects[id];return '<article class="chapter" id="project-'+num(i)+'" data-era="'+eras[id]+'"><div class="chapter-copy"><p class="eyebrow">'+num(i)+' · '+company(p)+'</p><h3>'+esc(p.title)+'</h3>'+(p.category?'<p class="scope">'+esc(p.category)+'</p>':'')+'<p>'+esc(p.summary)+'</p>'+(p.outcomes?.length?'<dl class="outcomes">'+p.outcomes.map(([v,l])=>'<div><dt>'+esc(v)+'</dt><dd>'+esc(l)+'</dd></div>').join('')+'</dl>':'')+'<button class="button text" type="button" data-case="'+id+'">View case study <span aria-hidden="true">↗</span></button></div><div class="work-stage">'+cover(id,i===0)+'</div></article>'}).join('');
+  /* The first two projects are full compositions (illustrations.js + sequence.js); the rest use a quiet holding
+     layout — their real artifacts on white — until their own compositions are designed. */
+  const copy=(p,i,id)=>'<div class="chapter-copy"><p class="eyebrow">'+num(i)+' · '+company(p)+'</p><h3>'+esc(p.title)+'</h3>'+(p.category?'<p class="scope">'+esc(p.category)+'</p>':'')+'<p>'+esc(p.summary)+'</p>'+(p.outcomes?.length?'<dl class="outcomes">'+p.outcomes.map(([v,l])=>'<div><dt>'+esc(v)+'</dt><dd>'+esc(l)+'</dd></div>').join('')+'</dl>':'')+'<button class="button text" type="button" data-case="'+id+'">View case study <span aria-hidden="true">↗</span></button></div>';
+  $('#chapters').innerHTML=featured.map((id,i)=>{const p=d.projects[id],kind=SCENE_KINDS[i];
+    return kind?'<article class="chapter scene scene-'+kind+'" id="project-'+num(i)+'" data-era="'+eras[id]+'">'+copy(p,i,id)+'<div class="scene-art" role="img" aria-label="'+esc(SCENE_ALT[kind])+'"></div></article>'
+      :'<article class="chapter quiet" id="project-'+num(i)+'" data-era="'+eras[id]+'">'+copy(p,i,id)+'<div class="quiet-art">'+cover(id,false)+'</div></article>'}).join('');
   $('#more-list').innerHTML=secondary.map(id=>{const p=d.projects[id];return '<div class="more-row"><button class="more-open" type="button" data-case="'+id+'"><span>'+esc(p.title)+'</span><span aria-hidden="true">↗</span></button>'+company({...p,organisation:p.label||p.organisation})+'</div>'}).join('');
   chapters=$$('.chapter');
   $$('.more-open>span:first-child').forEach(lift);$$('.button').forEach(roll);
   bindMedia($('#work'));
-  stages=chapters.map((c,i)=>{const st=$('.work-stage',c);return {el:st,...Works.scene(st,i,$('.visual',st),{handoff:i===0})}});
+  Sequence.mount(SCENE_KINDS.map((k,i)=>k&&[chapters[i],k,SCENE_ART[k]]).filter(Boolean));
   observeReveals();layout=true;queue();
   /* Deep links to a project resolve once the projects exist (they are rendered from content.json). */
   const target=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(target&&$('#chapters').contains(target)){const go=()=>target.scrollIntoView({block:'start',behavior:'instant'}),y=()=>Math.abs(target.getBoundingClientRect().top)<4;go();
@@ -50,6 +55,9 @@ function render(d){
     let at=scrollY;Promise.all([document.fonts?.ready,new Promise(r=>addEventListener('load',r,{once:true})).catch(()=>{})]).then(()=>{if(Math.abs(scrollY-at)<2&&!y())go()});setTimeout(()=>{if(Math.abs(scrollY-at)<2&&!y())go()},1200)}
 }
 function setActive(i){if(i!==active&&data)active=i}
+const SCENE_KINDS=['dailyDigest','athena'];
+const SCENE_ART={dailyDigest:{src:'assets/daily-digest/reminder.webp'},athena:{a:'assets/athena/dashboard.webp',b:'assets/athena/tasks.webp'}};
+const SCENE_ALT={dailyDigest:'Daily Digest reminder on Amazon Academy, shown in an illustrated content machine',athena:'Arete dashboard and task management screens, shown on an illustrated planning board'};
 const dialog=$('#case-dialog'), scroll=$('#case-scroll');
 function figure(a){return a?.src?'<figure class="case-figure">'+media(a.src,a.caption)+'<figcaption>'+esc(a.caption)+(a.kind?' · '+esc(a.kind):'')+'</figcaption></figure>':''}
 function gallery(g){if(!g?.images?.length)return '';return '<figure class="case-figure"><div class="gallery">'+g.images.map(a=>'<div class="gallery-item">'+(a.webm?'<video autoplay muted loop playsinline preload="metadata" width="800" height="600" aria-label="'+esc(a.title)+'"><source src="'+esc(a.webm)+'" type="video/webm"></video>':media(a.src,a.title))+'<span>'+esc(a.title)+'</span></div>').join('')+'</div><figcaption>'+esc(g.caption)+'</figcaption></figure>'}
@@ -90,7 +98,7 @@ function openCase(id,trigger){
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-case]');if(b)return openCase(Number(b.dataset.case),b);
   /* The whole project stage is a pointer shortcut to its case; keyboard users have the button. */
-  const st=e.target.closest('.work-stage');if(st){const btn=$('[data-case]',st.closest('.chapter'));if(btn)openCase(Number(btn.dataset.case),btn)}});
+  const st=e.target.closest('.scene-art,.quiet-art');if(st){const btn=$('[data-case]',st.closest('.chapter'));if(btn)openCase(Number(btn.dataset.case),btn)}});
 $('#close-case').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('close',()=>{ $$('video',scroll).forEach(v=>v.pause());scroll.replaceChildren();opener?.focus();});
 /* Reading progress across the case. */
@@ -113,8 +121,11 @@ let pts=[],trackLen=0,stationL=[],stationY=[],eraColors=[],ballL=null,lastTick=0
 const navLinks=$$('.navigation a'),indicator=$('.nav-indicator');
 const navSections=navLinks.map(a=>$(a.getAttribute('href')));
 let navActive=-2;
+let careerKey='';
 function measure(){
   const box=career.getBoundingClientRect(),mobile=matchMedia('(max-width:768px)').matches,w=box.width,h=box.height;
+  /* The track is sampled 600 times: only rebuild it when the career block itself changed size. */
+  const key=w.toFixed(0)+'x'+h.toFixed(0)+(mobile?'m':'');if(key===careerKey&&pts.length)return;careerKey=key;
   track.setAttribute('viewBox','0 0 '+w+' '+h);
   const x=mobile?20:w/2;
   stationY=milestones.map(m=>m.el.offsetTop+m.el.offsetHeight/2);
@@ -140,24 +151,14 @@ function targetLength(y){
 /* Geometry cache: document positions are measured only when layout changes (resize, fonts, content),
    never per frame, so scrolling costs one scrollY read and a handful of transform writes. */
 let G=null;
-const workEl=$('#work'),threadEl=$('#thread'),threadEndEl=$('#thread-end'),courier=$('#courier');
-const thread=threadEl?Works.thread(threadEl,{hand:5}):null,threadEnd=threadEndEl?Works.thread(threadEndEl):null;
 const docTop=el=>el.getBoundingClientRect().top+scrollY;
 function measureAll(){
-  const wr=workEl.getBoundingClientRect();
-  thread?.size();threadEnd?.size();
   G={nav:navSections.map(docTop),status:statusSections.map(docTop),chapters:chapters.map(docTop),
-    stages:stages.map(s=>{const r=s.el.getBoundingClientRect();return {top:r.top+scrollY,left:r.left,w:r.width}}),
     milestones:milestones.map(m=>{const r=m.el.getBoundingClientRect();return {top:r.top+scrollY,h:r.height}}),
-    career:docTop(career),thread:threadEl&&{top:docTop(threadEl),h:threadEl.offsetHeight},end:threadEndEl&&{top:docTop(threadEndEl),h:threadEndEl.offsetHeight},
-    work:wr.top+scrollY,docH:document.documentElement.scrollHeight,courier:null};
-  /* The courier: the yellow node leaves the resolved strand and rides down into the first project's pulley. */
-  const hand=thread?.hand(),s0=stages[0],g0=G.stages[0];
-  if(hand&&s0&&g0){const tr=threadEl.getBoundingClientRect(),k=g0.w/600;
-    G.courier={x0:tr.left-wr.left+hand.at[0],y0:G.thread.top-G.work+hand.at[1],x1:g0.left-wr.left+s0.cx*k,y1:g0.top-G.work+s0.top*k,r0:+hand.node.getAttribute('r')||10,r1:12*k}}
+    career:docTop(career),docH:document.documentElement.scrollHeight};
+  window.Sequence&&Sequence.measure();
 }
-/* The line on screen where travelling nodes ride: the courier and every project's strand node hold here. */
-const RIDE=.7;
+let lastY=scrollY,speed=0,lastT=0,quietTimer=0;
 function update(t){
   raf=0;const needsLayout=layout;layout=false;
   const dt=lastTick?Math.min(.05,(t-lastTick)/1000):1/60;lastTick=t;
@@ -168,20 +169,12 @@ function update(t){
   $('#header').classList.toggle('scrolled',top>8);
   if(n!==navActive||needsLayout){navActive=n;navLinks.forEach((a,i)=>{if(i===n)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}
   if(chapters.length){let i=0;G.chapters.forEach((y,j)=>{if(y-top<=h*.48)i=j});setActive(i)}
-  /* Act 1 → 2: the strand resolves, then its yellow node rides down into the first project. */
-  if(thread){const c=G.thread.top+G.thread.h/2-top;thread.draw(snap?1:clamp((1.05*h-c)/(.31*h)))}
-  /* The ending resolves on arrival, and always by the bottom of the page, however short the viewport. */
-  if(threadEnd){const c=G.end.top+G.end.h/2-top,end=clamp((top+h-(G.docH-h*.9))/(h*.6));threadEnd.draw(snap?1:Math.max(clamp((1.02*h-c)/(.42*h)),end))}
-  const C=G.courier;
-  if(C&&courier){const hand=thread.hand();
-    if(snap){courier.classList.remove('on');hand.node.style.opacity=''}
-    else{const y=top+h*RIDE-G.work,u=(y-C.y0)/(C.y1-C.y0),on=u>0&&u<1;
-      courier.classList.toggle('on',on);hand.node.style.opacity=u>0?'0':'';
-      if(on){const e=u*u*(3-2*u),x=C.x0+(C.x1-C.x0)*e,s=(C.r0+(C.r1-C.r0)*e)/10;courier.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0) scale('+s.toFixed(3)+')'}}}
-  /* Project scenes: each strand node is held on the same ride line, lands, and its scene builds. */
-  stages.forEach((s,i)=>{const g=G.stages[i];if(!g)return;const k=g.w/600,st=g.top-top;
-    if(st>h*1.2||st+g.w*.8<-h*.2){if(snap)s.draw(1e4);return}
-    s.draw(snap?1e4:Math.round((h*RIDE-(st+s.top*k))/k*10)/10)});
+  /* Scroll speed (px/s, smoothed): scenes reached at speed settle instead of performing. */
+  const now=performance.now(),gap=Math.min(.1,Math.max(1/240,(now-lastT)/1000));lastT=now;
+  const inst=Math.abs(top-lastY)/gap;lastY=top;speed=speed*.6+inst*.4;
+  /* when the scroll comes to rest, look again with zero speed so a scene the reader stopped on performs */
+  clearTimeout(quietTimer);if(inst>0)quietTimer=setTimeout(()=>{speed=0;queue()},140);
+  window.Sequence&&Sequence.update(h,top,speed,snap);
   /* Career ball. */
   if(pts.length){
     const target=targetLength(h*.5-careerTop);
@@ -311,7 +304,7 @@ function followTarget(){
   if(!fine.matches||reduced.matches||dialog.open||px<0)return setFollow(false);
   const el=document.elementFromPoint(px,py);if(!el)return setFollow(false);
   if(el.closest('.more-row')&&!el.closest('.company-link'))return setFollow(true,'row');
-  if(el.closest('.work-stage'))return setFollow(true,'stage');
+  if(el.closest('.scene-art,.quiet-art'))return setFollow(true,'stage');
   setFollow(false);
 }
 function followTick(t,dt){
