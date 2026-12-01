@@ -29,6 +29,7 @@ main{display:grid;place-items:center;padding:28px 20px 12px;min-height:calc(100v
 .cx{--c-ink:#202124;--c-ink2:#5f6368;--c-ink3:#9aa0a6;--c-line:#dadce0;--c-paper:#fff;--c-soft:#f6f7f9;--c-edge:#202124;font-family:"Google Sans",system-ui,sans-serif}
 :root[data-theme="dark"] .cx{--c-ink:#e8eaed;--c-ink2:#bdc1c6;--c-ink3:#80868b;--c-line:#3c4043;--c-paper:#121316;--c-soft:#1b1d21;--c-edge:#e8eaed}
 .cx text{font-family:"Google Sans",system-ui,sans-serif}.cx .serif{font-family:"Libre Baskerville",Georgia,serif}
+.jx-canvas{display:block;width:100%;aspect-ratio:1.3}.jx-canvas.narrow{aspect-ratio:.92}
 </style></head>
 <body>
 <div class="bar"><b>Concept studio</b>
@@ -42,7 +43,7 @@ main{display:grid;place-items:center;padding:28px 20px 12px;min-height:calc(100v
 <p class="note" id="note"></p>
 <p class="note keys">Space pause · R replay · ← → step 1/30 s · F final frame · M mobile · D dark · <a href="mechanical.html" style="color:inherit">earlier mechanical scenes</a></p>
 <script src="c-core.js"></script>
-<script src="c-a.js"></script><script src="c-b.js"></script><script src="c-c.js"></script><script src="c-d.js"></script><script src="c-career.js"></script>
+<script src="c-a.js"></script><script src="c-b.js"></script><script src="c-c.js"></script><script src="c-d.js"></script><script src="c-career.js"></script><script src="../journey.js"></script>
 <script>
 const $=q=>document.querySelector(q),stage=$('#stage'),scrub=$('#scrub');
 const DIRS=[['A','Miniature worlds'],['B','Conceptual editorial'],['C','Kinetic geometry'],['D','Product-led editorial']];

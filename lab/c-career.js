@@ -19,7 +19,7 @@ const sphere=(id,c)=>`<radialGradient id="${id}" cx=".35" cy=".3" r=".75"><stop 
    that finds the people in them (Amazon), fanned into a stair towards a new horizon (ARCHMATION), and opened
    into an orbital system whose nodes keep every earlier colour (applied AI). A single timeline beneath fills
    continuously, so the four chapters read as one sentence. */
-CX.reg('J1-career',{title:'Career alternative 1 — One form, four chapters (B)',idea:'Conceptual editorial: one set of forms is re-shaped by each chapter and keeps its earlier colours; a single continuous timeline carries the story.'},(mount,{narrow,uid})=>{
+CX.reg('J1-draft',{title:'Career alternative 1 — first draft (superseded)',idea:'Conceptual editorial: one set of forms is re-shaped by each chapter and keeps its earlier colours; a single continuous timeline carries the story.'},(mount,{narrow,uid})=>{
   const L=narrow?{vb:[640,1060],cx:330,cy:330,tx:48,ty:620,tl:[48,930,544]}:{vb:[1280,760],cx:840,cy:330,tx:72,ty:250,tl:[72,640,1136]};
   const [VW,VH]=L.vb,N=9,{cx,cy}=L;
   const K1=i=>({x:cx,y:cy+160-i*28,rx:160-i*5,ry:42-i*.8,th:15,fo:1,so:0,rot:0});

@@ -109,62 +109,27 @@ scroll.addEventListener('click',e=>{const a=e.target.closest('.case-contents a')
 $('#copy-email')?.addEventListener('click',async()=>{const btn=$('#copy-email'),addr=$('#email').textContent,status=$('#copy-status');try{await navigator.clipboard.writeText(addr);status.textContent='Copied';rollTo(btn,'Copied');btn.classList.add('done');haptic([10,40,10])}catch{status.textContent='Select and copy the email address.'}clearTimeout(copyTimer);copyTimer=setTimeout(()=>{status.textContent='';rollTo(btn,'Copy email');btn.classList.remove('done')},1600)});
 /* Single visual vocabulary: flat isometric modules (Lottie-like), in the era colour. */
 function svg(tag,attrs={}){const el=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);return el}
-/* Career scenes live in scenes.js; this controller scrubs their build and runs their ambient loop. */
-const milestones=$$('.milestone').map((el,i)=>({el,p:1,...Scenes.create($('.milestone-art',el),i)}));
-let ambientOn=false;
-function ambient(t){let any=false;if(G)milestones.forEach((m,i)=>{const top=G.milestones[i].top-scrollY;if(m.p>=1&&top+G.milestones[i].h>0&&top<innerHeight){m.tick(t/1000);any=true}});if(!any)ambientOn=false;return any}
-/* Career journey — Google timeline mechanics: grey stations joined by U-dip arcs; one era-coloured ball
-   dwells at each station and travels between them, following with damped lerp (≈ .18 per frame at 60 fps). */
-const career=$('#career'),track=$('#career-track'),path=$('#track-base'),ball=$('#track-ball'),stationGroup=$('#track-stations');
-const stations=milestones.map(()=>{const g=svg('g'),o1=svg('circle',{r:22,class:'orbit'}),o2=svg('circle',{r:36,class:'orbit outer'}),c=svg('circle',{r:10.5,class:'station'});g.append(o2,o1,c);stationGroup.append(g);return {g,o1,o2,c}});
-let pts=[],trackLen=0,stationL=[],stationY=[],eraColors=[],ballL=null,lastTick=0,arrived=-1,ballEra=-1;
+/* Career journey lives in journey.js: one system, one timeline; scroll chooses the chapter, each chapter performs. */
+const journey=window.Journey&&$('#journey')?Journey.mount($('#journey')):null;
+let lastTick=0;
 const navLinks=$$('.navigation a'),indicator=$('.nav-indicator');
 const navSections=navLinks.map(a=>$(a.getAttribute('href')));
 let navActive=-2;
-let careerKey='';
-function measure(){
-  const box=career.getBoundingClientRect(),mobile=matchMedia('(max-width:768px)').matches,w=box.width,h=box.height;
-  /* The track is sampled 600 times: only rebuild it when the career block itself changed size. */
-  const key=w.toFixed(0)+'x'+h.toFixed(0)+(mobile?'m':'');if(key===careerKey&&pts.length)return;careerKey=key;
-  track.setAttribute('viewBox','0 0 '+w+' '+h);
-  const x=mobile?20:w/2;
-  stationY=milestones.map(m=>m.el.offsetTop+m.el.offsetHeight/2);
-  eraColors=milestones.map(m=>getComputedStyle(m.el).getPropertyValue('--era').trim());
-  /* Start above the first station, U-dip between stations (dip = distance × .17 + 30, alternating sides), end below the last. */
-  let d='M'+x+' 0 L'+x+' '+stationY[0];
-  for(let i=0;i<stationY.length-1;i++){
-    const a=stationY[i],b=stationY[i+1],dist=b-a,dip=mobile?Math.min(18,dist*.05):Math.min(160,dist*.17+30),side=mobile?1:(i%2?1:-1),k=dip/.75;
-    d+=' C'+(x+side*k)+' '+(a+dist*.06)+' '+(x+side*k)+' '+(b-dist*.06)+' '+x+' '+b;
-  }
-  d+=' L'+x+' '+h;path.setAttribute('d',d);trackLen=path.getTotalLength();
-  pts=Array.from({length:601},(_,i)=>path.getPointAtLength(trackLen*i/600));
-  stationL=stationY.map(y=>{let best=0,bd=1e9;pts.forEach((p,i)=>{const dd=Math.abs(p.y-y)+Math.abs(p.x-x)*.01;if(dd<bd){bd=dd;best=i}});return trackLen*best/600});
-  stations.forEach((s,i)=>{const p=pointAt(stationL[i]);s.g.setAttribute('transform','translate('+p.x+' '+p.y+')');s.o1.setAttribute('stroke',eraColors[i]);s.o2.setAttribute('stroke',eraColors[i])});
-}
-function pointAt(l){const f=clamp(l/Math.max(1,trackLen))*600,i=Math.min(599,Math.floor(f)),q=f-i,a=pts[i],b=pts[i+1]||a;return {x:a.x+(b.x-a.x)*q,y:a.y+(b.y-a.y)*q}}
-/* Scroll → length along the path, with dwell: the ball rests at a station for the first and last quarter of each interval. */
-function targetLength(y){
-  if(y<=stationY[0])return stationL[0];
-  for(let i=0;i<stationY.length-1;i++){if(y<=stationY[i+1]){const u=clamp((y-stationY[i])/(stationY[i+1]-stationY[i])),v=clamp((u-.25)/.5),e=v*v*v*(v*(6*v-15)+10);return stationL[i]+(stationL[i+1]-stationL[i])*e}}
-  return stationL[stationL.length-1];
-}
 /* Geometry cache: document positions are measured only when layout changes (resize, fonts, content),
    never per frame, so scrolling costs one scrollY read and a handful of transform writes. */
 let G=null;
 const docTop=el=>el.getBoundingClientRect().top+scrollY;
 function measureAll(){
   G={nav:navSections.map(docTop),status:statusSections.map(docTop),chapters:chapters.map(docTop),
-    milestones:milestones.map(m=>{const r=m.el.getBoundingClientRect();return {top:r.top+scrollY,h:r.height}}),
-    career:docTop(career),docH:document.documentElement.scrollHeight};
-  window.Editorial&&Editorial.measure();
+    docH:document.documentElement.scrollHeight};
+  window.Editorial&&Editorial.measure();journey&&journey.measure();
 }
 let lastY=scrollY,speed=0,lastT=0,quietTimer=0;
 function update(t){
   raf=0;const needsLayout=layout;layout=false;
   const dt=lastTick?Math.min(.05,(t-lastTick)/1000):1/60;lastTick=t;
-  if(needsLayout){measure();measureAll()}
+  if(needsLayout)measureAll();
   const h=innerHeight,top=scrollY,snap=reduced.matches,k=1-Math.exp(-dt*12);let again=false;
-  const careerTop=G.career-top,eraRects=G.milestones.map(m=>({top:m.top-top,bottom:m.top-top+m.h,height:m.h}));
   let n=-1;G.nav.forEach((y,i)=>{if(y-top<=h*.35)n=i});if(top+h>=G.docH-4)n=2;
   $('#header').classList.toggle('scrolled',top>8);
   if(n!==navActive||needsLayout){navActive=n;navLinks.forEach((a,i)=>{if(i===n)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}
@@ -175,21 +140,7 @@ function update(t){
   /* when the scroll comes to rest, look again with zero speed so a scene the reader stopped on performs */
   clearTimeout(quietTimer);if(inst>0)quietTimer=setTimeout(()=>{speed=0;queue()},140);
   window.Editorial&&Editorial.update(h,top,speed,snap);
-  /* Career ball. */
-  if(pts.length){
-    const target=targetLength(h*.5-careerTop);
-    if(ballL===null||snap||needsLayout&&Math.abs(target-ballL)>h)ballL=target;
-    else{ballL+=(target-ballL)*k;if(Math.abs(target-ballL)>.3)again=true;else ballL=target}
-    const p=pointAt(ballL),key=p.x.toFixed(2)+','+p.y.toFixed(2);if(ball.dataset.position!==key){ball.setAttribute('cx',p.x.toFixed(2));ball.setAttribute('cy',p.y.toFixed(2));ball.dataset.position=key}
-    let near=0;stationL.forEach((l,i)=>{if(Math.abs(l-ballL)<Math.abs(stationL[near]-ballL))near=i});
-    const at=Math.abs(stationL[near]-ballL)<3?near:-1;
-    if(near!==ballEra){ballEra=near;ball.style.fill=eraColors[near]}
-    if(at!==arrived){arrived=at;milestones.forEach((m,i)=>{m.el.classList.toggle('arrived',i===at);stations[i].o1.classList.toggle('on',i===at);stations[i].o2.classList.toggle('on',i===at)})}
-  }
-  /* Illustrations build with the scroll: 0 when the milestone's centre enters the viewport, complete when it reaches the middle — the moment the ball arrives. */
-  milestones.forEach((m,i)=>{const r=eraRects[i],c=r.top+r.height/2,p=snap?1:clamp((h-c)/(h*.46));if(m.renderedP!==p){m.p=p;m.draw(p);m.renderedP=p}});
-  if(!snap&&!ambientOn&&milestones.some((m,i)=>m.p>=1&&eraRects[i].bottom>0&&eraRects[i].top<h)){ambientOn=true;animate(ambient)}
-  milestones.forEach((m,i)=>{const r=eraRects[i],c=r.top+r.height/2,on=m.el.classList.contains('in');const show=snap||(on?(c<h*.86&&c>h*.06):(c<h*.74&&c>h*.14));if(show!==on)m.el.classList.toggle('in',show)});
+  journey&&journey.update(h,top,speed,snap);
   status(h);
   if(tickers.size){tickers.forEach(f=>{if(f(t,dt)===false)tickers.delete(f)});if(tickers.size)again=true}
   if(again)queue();else lastTick=0;
@@ -203,7 +154,7 @@ function status(h){
   if(!pill||!G)return;let s=-1;G.status.forEach((y,i)=>{if(y-scrollY<=h*.5)s=i});
   let text='',era='';
   if(s===0&&data&&active>=0){text=data.projects[featured[active]].company+' · '+num(active)+' / '+String(featured.length).padStart(2,'0');era=eras[featured[active]]}
-  else if(s===1){const i=Math.max(0,arrived>=0?arrived:ballEra);text=$('.milestone-copy .eyebrow',milestones[i].el).textContent;era=milestones[i].el.dataset.era}
+  else if(s===1){const st=$('.jstep.on')||$('.jstep');text=$('.eyebrow',st).textContent;era=st.dataset.era}
   else if(s>=2){text=($('.eyebrow',statusSections[s])||$('h2',statusSections[s])).textContent;era='blue'}
   const key=text+era;if(key===pillKey)return;pillKey=key;
   pill.classList.toggle('on',!!text);if(text){scramble(pillText,text);$('#status-live').textContent=text}if(era)pill.dataset.era=era;
@@ -215,7 +166,7 @@ themeBtn?.addEventListener('click',()=>{const t=document.documentElement.dataset
 if(document.documentElement.dataset.theme==='dark')themeBtn?.setAttribute('aria-label','Switch to light theme');
 function queue(){if(!raf)raf=requestAnimationFrame(update)}
 addEventListener('scroll',queue,{passive:true});addEventListener('resize',()=>{layout=true;queue()},{passive:true});reduced.addEventListener?.('change',()=>queue());
-if('ResizeObserver'in window){const ro=new ResizeObserver(()=>{layout=true;queue()});ro.observe(career);ro.observe(document.body)}
+if('ResizeObserver'in window){const ro=new ResizeObserver(()=>{layout=true;queue()});ro.observe($('#journey'));ro.observe(document.body)}
 document.fonts?.ready.then(()=>{layout=true;queue()});
 /* Reveals: blocks below the fold rise in with Google timings; anything already in view plays immediately. */
 let revealObserver;

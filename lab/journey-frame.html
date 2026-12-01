@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Journey frame</title>
+<style>html,body{margin:0;background:#fff}:root[data-theme="dark"] body{background:#121316}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas><script src="../journey.js"></script><script>
+const P=new URLSearchParams(location.search),m=P.get('m')==='1',c=document.getElementById('c');
+if(P.get('dark')==='1')document.documentElement.dataset.theme='dark';
+c.style.width=(m?390:960)+'px';c.style.height=(m?380:720)+'px';
+const s=Journey.scene(c,{narrow:m});window.seek=t=>s.seek(t);seek(+(P.get('t')||0));
+</script></body></html>
