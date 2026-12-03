@@ -206,7 +206,7 @@ const heroEl=$('.hero');
 /* The hero and the statement below it are one composition, choreographed in hero.js. */
 $$('.section-heading h2').forEach(h=>splitWords(h,'title','.1s'));
 observeReveals();queue();
-fetch('content.json?v=norefs1').then(r=>{if(!r.ok)throw Error('Content unavailable');return r.json()}).then(render).catch(()=>{$('#chapters').innerHTML='<p role="alert">Case studies could not be loaded. Please refresh the page or contact me directly.</p>'});
+fetch('content.json?v=norefs2').then(r=>{if(!r.ok)throw Error('Content unavailable');return r.json()}).then(render).catch(()=>{$('#chapters').innerHTML='<p role="alert">Case studies could not be loaded. Please refresh the page or contact me directly.</p>'});
 
 /* ——— Interaction layer (Framer University patterns, adapted) ———————————————— */
 const fine=matchMedia('(hover:hover) and (pointer:fine)');
