@@ -283,13 +283,7 @@
             ]
           }
         ],
-        "sources": [
-          {
-            "label": "Amazon · official 2021 product launch announcement",
-            "url": "https://press.aboutamazon.com/in/2021/1/amazon-india-launches-amazon-academy-to-help-students-prepare-for-competitive-entrance-examinations"
-          }
-        ],
-        "referenceTitle": "Company website",
+        "sources": [],
         "title": "Turning declining engagement into sustained product usage.",
         "category": "Product Strategy · Engagement & Retention",
         "breadcrumb": "Amazon · Daily Digest",
@@ -549,13 +543,7 @@
             ]
           }
         ],
-        "sources": [
-          {
-            "label": "Athena · company website",
-            "url": "https://athenaeducation.co.in/"
-          }
-        ],
-        "referenceTitle": "Company website",
+        "sources": [],
         "title": "Scaling personalised counselling through AI.",
         "category": "AI Strategy · Solution Architecture",
         "breadcrumb": "Athena Education"
@@ -792,13 +780,7 @@
             ]
           }
         ],
-        "sources": [
-          {
-            "label": "WhiteTable · company website",
-            "url": "https://whitetable.ai/"
-          }
-        ],
-        "referenceTitle": "Company website",
+        "sources": [],
         "title": "Building the intelligent backbone of a startup.",
         "category": "AI Strategy · Agentic Systems",
         "breadcrumb": "WhiteTable"
@@ -1045,13 +1027,7 @@
             ]
           }
         ],
-        "sources": [
-          {
-            "label": "BYJU’S · company website",
-            "url": "https://byjus.com/"
-          }
-        ],
-        "referenceTitle": "Company website",
+        "sources": [],
         "title": "Building innovative learning products at scale.",
         "category": "Product Leadership · Innovation & Scale",
         "breadcrumb": "BYJU’S"
@@ -1167,13 +1143,7 @@
             ]
           }
         ],
-        "sources": [
-          {
-            "label": "EMotorad · company website",
-            "url": "https://www.emotorad.com/"
-          }
-        ],
-        "referenceTitle": "Company website",
+        "sources": [],
         "title": "Simplifying business operations through AI and automation.",
         "category": "Business Operations · Intelligent Automation",
         "breadcrumb": "EMotorad"
@@ -1416,13 +1386,7 @@
             ]
           }
         ],
-        "sources": [
-          {
-            "label": "Archmation",
-            "url": "https://archmation.com/about-us"
-          }
-        ],
-        "referenceTitle": "Company website",
+        "sources": [],
         "title": "Transforming creative production with generative AI.",
         "category": "Generative AI · Production Systems",
         "breadcrumb": "ARCHMATION"
@@ -1566,8 +1530,7 @@
             ]
           }
         ],
-        "sources": [],
-        "referenceTitle": "References"
+        "sources": []
       }
     },
     {
@@ -1801,8 +1764,7 @@
             ]
           }
         ],
-        "sources": [],
-        "referenceTitle": "References"
+        "sources": []
       }
     },
     {
@@ -1911,8 +1873,7 @@
             ]
           }
         ],
-        "sources": [],
-        "referenceTitle": "References"
+        "sources": []
       }
     },
     {
@@ -2056,7 +2017,6 @@
           }
         ],
         "sources": [],
-        "referenceTitle": "References",
         "stats": [
           [
             "35% → 82%",

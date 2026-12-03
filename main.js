@@ -102,7 +102,6 @@ function caseV2(p){const c=p.case,S=c.sections;
    +(c.stats&&c.stats.length?'<dl class="case-stats">'+c.stats.map(([v,l])=>'<div><dt>'+esc(v)+'</dt><dd>'+esc(l)+'</dd></div>').join('')+'</dl>':'')
    +'<nav class="case-contents" aria-label="Case study contents">'+S.map((s,i)=>'<a href="#case-section-'+i+'">'+esc(s.nav||s.title)+'</a>').join('')+'</nav>'
    +S.map((s,i)=>'<section id="case-section-'+i+'"><p class="section-label">'+num(i)+'</p><h3>'+esc(s.title)+'</h3>'+blocks(s.blocks)+'</section>').join('')
-   +(c.sources&&c.sources.length?'<section class="references"><p class="section-label">'+esc(c.referenceTitle||'References')+'</p><ul>'+c.sources.map(r=>'<li><a href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">'+esc(r.label)+' ↗</a></li>').join('')+'</ul></section>':'')
    +'</article>'}
 /* The contents rail follows the reader: the section crossing 35% of the case viewport is current. */
 function caseSpy(){const links=$$('.case-contents a',scroll);if(!links.length)return;const y=scroll.getBoundingClientRect().top+scroll.clientHeight*.35;let on=0;links.forEach((a,i)=>{const el=$(a.getAttribute('href'),scroll);if(el&&el.getBoundingClientRect().top<=y)on=i});links.forEach((a,i)=>a.classList.toggle('on',i===on))}
@@ -111,7 +110,7 @@ function openCase(id,trigger){
   const a=p.article||{}, chapters=p.chapters||[];
   dialog.dataset.era=eras[id]||'blue';
   $('#case-company').textContent=p.company;
-  scroll.innerHTML=p.case?caseV2(p):'<article class="case-article"><div class="case-intro"><p class="eyebrow">'+esc(a.meta||p.engagement||p.company)+'</p><h2 id="case-title">'+esc(a.title||p.title)+'</h2><p class="lead">'+esc(a.subtitle||p.summary||p.problem)+'</p>'+(a.metric?'<p class="metric">'+esc(a.metric)+'</p><p>'+esc(a.metricLabel)+'</p>':'')+company(p)+'</div>'+overview(p)+stats(a.stats)+'<nav class="case-contents" aria-label="Case study contents">'+chapters.map((c,i)=>'<a href="#case-section-'+i+'">'+esc(c.label)+'</a>').join('')+'</nav>'+chapters.map((c,i)=>'<section id="case-section-'+i+'">'+(c.label&&c.label!==c.title?'<p class="section-label">'+esc(c.label)+'</p>':'')+'<h3>'+esc(c.title)+'</h3>'+c.paragraphs.map(t=>'<p>'+rich(t)+'</p>').join('')+figure(a.artifacts?.[i])+framework(a.frameworks?.[i])+gallery(a.galleries?.[i])+(a.slideshows?.[i]?gallery({caption:'Behavioural science principles',images:a.slideshows[i]}):'')+'</section>').join('')+(a.sources?.length?'<section class="sources"><h3>'+esc(a.referenceTitle||'References')+'</h3>'+a.sources.map(x=>'<a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">'+esc(x.label)+' ↗</a>').join('')+'</section>':'')+'</article>';
+  scroll.innerHTML=p.case?caseV2(p):'<article class="case-article"><div class="case-intro"><p class="eyebrow">'+esc(a.meta||p.engagement||p.company)+'</p><h2 id="case-title">'+esc(a.title||p.title)+'</h2><p class="lead">'+esc(a.subtitle||p.summary||p.problem)+'</p>'+(a.metric?'<p class="metric">'+esc(a.metric)+'</p><p>'+esc(a.metricLabel)+'</p>':'')+company(p)+'</div>'+overview(p)+stats(a.stats)+'<nav class="case-contents" aria-label="Case study contents">'+chapters.map((c,i)=>'<a href="#case-section-'+i+'">'+esc(c.label)+'</a>').join('')+'</nav>'+chapters.map((c,i)=>'<section id="case-section-'+i+'">'+(c.label&&c.label!==c.title?'<p class="section-label">'+esc(c.label)+'</p>':'')+'<h3>'+esc(c.title)+'</h3>'+c.paragraphs.map(t=>'<p>'+rich(t)+'</p>').join('')+figure(a.artifacts?.[i])+framework(a.frameworks?.[i])+gallery(a.galleries?.[i])+(a.slideshows?.[i]?gallery({caption:'Behavioural science principles',images:a.slideshows[i]}):'')+'</section>').join('')+'</article>';
   bindMedia(scroll);
   /* Landscape media spans the full width of the case; portrait media pairs up two per row. */
   $$('.gallery-item',scroll).forEach(item=>{const m=$('img,video',item);if(!m)return;const mark=()=>{const w=m.naturalWidth||m.videoWidth,h=m.naturalHeight||m.videoHeight;if(w&&h&&h>w*1.05)item.classList.add('is-portrait')};if(m.tagName==='VIDEO')m.addEventListener('loadedmetadata',mark,{once:true});else if(m.complete)mark();else m.addEventListener('load',mark,{once:true})});
@@ -207,7 +206,7 @@ const heroEl=$('.hero');
 /* The hero and the statement below it are one composition, choreographed in hero.js. */
 $$('.section-heading h2').forEach(h=>splitWords(h,'title','.1s'));
 observeReveals();queue();
-fetch('content.json').then(r=>{if(!r.ok)throw Error('Content unavailable');return r.json()}).then(render).catch(()=>{$('#chapters').innerHTML='<p role="alert">Case studies could not be loaded. Please refresh the page or contact me directly.</p>'});
+fetch('content.json?v=norefs1').then(r=>{if(!r.ok)throw Error('Content unavailable');return r.json()}).then(render).catch(()=>{$('#chapters').innerHTML='<p role="alert">Case studies could not be loaded. Please refresh the page or contact me directly.</p>'});
 
 /* ——— Interaction layer (Framer University patterns, adapted) ———————————————— */
 const fine=matchMedia('(hover:hover) and (pointer:fine)');
