@@ -268,21 +268,33 @@ function mount(root){
   const art=root.querySelector('.journey-art'),canvas=document.createElement('canvas');art.append(canvas);
   const steps=[...root.querySelectorAll('.jstep')],years=[...root.querySelectorAll('.journey-years li')];
   let sc=scene(canvas,{narrow:NARROW.matches}),cur=0,target=0,raf=0,last=0,active=-1,tops=[],stageTop=0,stageH=1,vis=false,first=true;
-  const draw=()=>{sc.seek(cur);years.forEach((li,i)=>li.style.setProperty('--p',sat((cur-START[i])/(END[i]-START[i]-.4)).toFixed(3)))};
+  let mobileArts=[],mobileRaf=0,mobilePlaying=-1,mobileStarted=null,mobileDone=new Set(),mobileObserver=null;
+  function stopMobile(){cancelAnimationFrame(mobileRaf);mobileRaf=0;mobilePlaying=-1;mobileStarted=null}
+  function clearMobile(){stopMobile();mobileObserver?.disconnect();mobileObserver=null;mobileArts.forEach(a=>a.host.remove());mobileArts=[];mobileDone.clear()}
+  function mobileDraw(a,t){a.renderer.seek(t)}
+  function setupMobile(){
+    if(!NARROW.matches||mobileArts.length)return;
+    mobileArts=steps.map((step,i)=>{const host=document.createElement('div'),c=document.createElement('canvas');host.className='journey-mobile-art';host.setAttribute('aria-hidden','true');host.append(c);step.prepend(host);const renderer=scene(c,{narrow:true});renderer.seek(END[i]);return {host,renderer,i}});
+    if('IntersectionObserver' in window)mobileObserver=new IntersectionObserver(entries=>{for(const e of entries){if(!e.isIntersecting||reduced.matches)continue;const a=mobileArts.find(a=>a.host===e.target);if(a&&!mobileDone.has(a.i)){if(mobilePlaying>=0){const previous=mobileArts[mobilePlaying];if(previous)mobileDraw(previous,END[previous.i]);stopMobile()}mobilePlaying=a.i;mobileDone.add(a.i);mobileStarted=null;const tickMobile=t=>{if(mobilePlaying!==a.i)return;if(mobileStarted===null)mobileStarted=t;const k=sat((t-mobileStarted)/Math.min(2600,(END[a.i]-START[a.i])*1000));mobileDraw(a,mix(START[a.i],END[a.i],k));if(k<1)mobileRaf=requestAnimationFrame(tickMobile);else stopMobile()};mobileRaf=requestAnimationFrame(tickMobile)}}},{threshold:.6});
+    mobileArts.forEach(a=>mobileObserver?.observe(a.host));
+  }
+  setupMobile();
+  const draw=()=>{if(NARROW.matches)return;sc.seek(cur);years.forEach((li,i)=>li.style.setProperty('--p',sat((cur-START[i])/(END[i]-START[i]-.4)).toFixed(3)))};
   function tick(n){const dt=last?Math.min(.05,(n-last)/1000):0;last=n;
     const dir=Math.sign(target-cur);cur+=dir*dt*(dir>0?(active>0&&cur<START[active]?2.4:1):2.2);if((target-cur)*dir<=0)cur=target;draw();
     if(cur!==target)raf=requestAnimationFrame(tick);else{raf=0;last=0}}
   const run=()=>{if(!raf){last=0;raf=requestAnimationFrame(tick)}};
   const api={
     measure(){const y=scrollY;tops=steps.map(s=>{const r=s.getBoundingClientRect();return [r.top+y,r.height]});const r=root.getBoundingClientRect();stageTop=r.top+y;stageH=r.height;
-      sc.size();draw()},
-    narrow(){sc=scene(canvas,{narrow:NARROW.matches});draw()},
+      if(NARROW.matches){setupMobile();mobileArts.forEach(a=>{a.renderer.size();if(a.i!==mobilePlaying)mobileDraw(a,END[a.i])})}else{sc.size();draw()}},
+    narrow(){cancelAnimationFrame(raf);raf=0;last=0;cur=target=0;active=-1;first=true;if(NARROW.matches)setupMobile();else{clearMobile();sc=scene(canvas,{narrow:false});draw()}},
     update(h,y,speed,snap){
       /* a chapter is current once its text reaches the reading line */
       const line=h*(NARROW.matches?.78:.6);let k=-1;tops.forEach(([tp,ht],i)=>{if(tp-y+Math.min(ht*.35,h*.22)<line)k=i});
       const stTop=stageTop-y;vis=stTop<h&&stTop+stageH>0;
       if(k===-1&&stTop<h*.32)k=0; /* the stage is fully in view before the first text reaches the line */
       if(k!==active){active=k;steps.forEach((s,i)=>s.classList.toggle('on',i===k))}
+      if(NARROW.matches){if(snap||reduced.matches){stopMobile();mobileArts.forEach(a=>mobileDraw(a,END[a.i]))}return}
       const want=k<0?0:END[k];
       const initial=first;first=false;
       if(snap||reduced.matches||(initial&&k>=0&&scrollY>0)){cur=target=k<0?END[0]:want;cancelAnimationFrame(raf);raf=0;last=0;draw();return}
@@ -294,9 +306,9 @@ function mount(root){
       if(want>target&&k>1&&cur<END[k-2])cur=END[k-2];
       if(want<target&&cur>want+(END[k+1]-START[k+1])*1.2)cur=want+.0001;
       api.speed=speed;target=want;run()},
-    destroy(){cancelAnimationFrame(raf);raf=0;last=0;canvas.remove()},
+    destroy(){cancelAnimationFrame(raf);raf=0;last=0;clearMobile();canvas.remove();NARROW.removeEventListener?.('change',onNarrow)},
     get state(){return {cur,target,active}}};
-  NARROW.addEventListener?.('change',()=>{api.narrow();api.measure()});
+  const onNarrow=()=>{api.narrow();api.measure()};NARROW.addEventListener?.('change',onNarrow);
   draw();J=api;return api;
 }
 window.Journey={mount,scene,D,START,END,get api(){return J}};
