@@ -287,13 +287,9 @@
           {
             "label": "Amazon · official 2021 product launch announcement",
             "url": "https://press.aboutamazon.com/in/2021/1/amazon-india-launches-amazon-academy-to-help-students-prepare-for-competitive-entrance-examinations"
-          },
-          {
-            "label": "Harry Fletcher-Wood · Habits of Success: Getting Every Student Learning",
-            "url": "https://improvingteaching.co.uk/habits-of-success/"
           }
         ],
-        "referenceTitle": "References",
+        "referenceTitle": "Company website",
         "title": "Turning declining engagement into sustained product usage.",
         "category": "Product Strategy · Engagement & Retention",
         "breadcrumb": "Amazon · Daily Digest",
@@ -555,15 +551,11 @@
         ],
         "sources": [
           {
-            "label": "Athena · official admissions journey",
-            "url": "https://athenaeducation.co.in/admissions-journey/"
-          },
-          {
             "label": "Athena · company website",
             "url": "https://athenaeducation.co.in/"
           }
         ],
-        "referenceTitle": "References",
+        "referenceTitle": "Company website",
         "title": "Scaling personalised counselling through AI.",
         "category": "AI Strategy · Solution Architecture",
         "breadcrumb": "Athena Education"
@@ -806,7 +798,7 @@
             "url": "https://whitetable.ai/"
           }
         ],
-        "referenceTitle": "References",
+        "referenceTitle": "Company website",
         "title": "Building the intelligent backbone of a startup.",
         "category": "AI Strategy · Agentic Systems",
         "breadcrumb": "WhiteTable"
@@ -1059,7 +1051,7 @@
             "url": "https://byjus.com/"
           }
         ],
-        "referenceTitle": "References",
+        "referenceTitle": "Company website",
         "title": "Building innovative learning products at scale.",
         "category": "Product Leadership · Innovation & Scale",
         "breadcrumb": "BYJU’S"
@@ -1179,25 +1171,9 @@
           {
             "label": "EMotorad · company website",
             "url": "https://www.emotorad.com/"
-          },
-          {
-            "label": "Nishanthini · HR onboarding workflow screenshot",
-            "url": "https://medium.com/%40nishasuba996/transforming-hr-onboarding-how-google-adk-and-n8n-power-a-seamless-experience-982651c88492"
-          },
-          {
-            "label": "The AI Operator Method · document retrieval workflow screenshot",
-            "url": "https://learnn8nautomation.com/how-to-build-rag-pipeline-with-n8n"
-          },
-          {
-            "label": "n8n · Google Sheets and Gmail task alerts screenshot",
-            "url": "https://n8n.io/workflows/9324-send-one-time-email-alerts-for-urgent-tasks-with-google-sheets-and-gmail/"
-          },
-          {
-            "label": "n8n · WhatsApp pending-task reminder template",
-            "url": "https://n8n.io/workflows/19104-send-daily-whatsapp-task-reminders-from-google-sheets-via-waha/"
           }
         ],
-        "referenceTitle": "References",
+        "referenceTitle": "Company website",
         "title": "Simplifying business operations through AI and automation.",
         "category": "Business Operations · Intelligent Automation",
         "breadcrumb": "EMotorad"
@@ -1446,7 +1422,7 @@
             "url": "https://archmation.com/about-us"
           }
         ],
-        "referenceTitle": "References",
+        "referenceTitle": "Company website",
         "title": "Transforming creative production with generative AI.",
         "category": "Generative AI · Production Systems",
         "breadcrumb": "ARCHMATION"
