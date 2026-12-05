@@ -11,15 +11,15 @@
       "organisation": "Amazon",
       "title": "Turning declining engagement into sustained product usage.",
       "category": "Product Strategy · Engagement & Retention",
-      "summary": "I transformed a declining daily engagement feature into a personalised experience, increasing return visits, retention and adoption of other product features.",
+      "summary": "I redesigned a declining daily engagement feature into a personalised experience focused on repeat visits, meaningful activity and adoption of other product features.",
       "outcomes": [
         [
           "35k → 80k+",
-          "Daily active users"
+          "DAU during the initiative"
         ],
         [
-          "+32%",
-          "Retention uplift"
+          "41% → 68%",
+          "Activity completion"
         ],
         [
           "2.5×",
@@ -45,7 +45,7 @@
             "nav": "Product context",
             "blocks": [
               {
-                "p": "Daily active users had declined from approximately 50,000 to 35,000. The existing Question of the Day served as an entry point to the product but lacked personalisation and meaningful connections to other features. I saw an opportunity to transform it into a driver of customer engagement, retention and broader product adoption."
+                "p": "Repeat engagement was declining, and the existing Question of the Day offered limited personalisation and few meaningful connections to other features. I saw an opportunity to transform it into a driver of customer engagement, retention and broader product adoption."
               },
               {
                 "figure": {
@@ -254,31 +254,34 @@
             "nav": "Outcomes",
             "blocks": [
               {
+                "p": "Daily active users increased from approximately 35,000 to over 80,000 during the initiative. DAU was a broader engagement indicator, not a measure of Daily Digest’s isolated incremental impact."
+              },
+              {
                 "outcomes": [
                   [
-                    "Daily active users",
+                    "DAU during the initiative",
                     "35k → 80k+"
                   ],
                   [
-                    "Retention uplift",
-                    "+32%"
+                    "Daily Digest open rate",
+                    "8% → 22–34%"
+                  ],
+                  [
+                    "Activity completion",
+                    "41% → 68%"
                   ],
                   [
                     "Practice conversion",
                     "2.5×"
                   ],
                   [
-                    "Chapter assessment usage",
+                    "Chapter assessment engagement",
                     "+60%"
-                  ],
-                  [
-                    "Product rating",
-                    "4.8/5"
                   ]
                 ]
               },
               {
-                "p": "The reported results showed that Daily Digest had become more than a standalone engagement feature. It connected repeat visits to meaningful activity across the wider product, including practice and chapter assessments."
+                "p": "Feature opens and completion provided more direct indicators of Daily Digest performance, while practice and chapter assessment engagement helped assess adoption of other learning features."
               }
             ]
           },
@@ -287,7 +290,10 @@
             "nav": "Measuring product performance",
             "blocks": [
               {
-                "p": "I tracked daily active users, retention, activity completion and adoption of practice and chapter assessments. These signals and customer feedback informed changes to recommendations, reminders and daily activities. The reported results describe observed product performance; they do not establish isolated causal impact."
+                "p": "I tracked daily active users, feature opens, activity completion, repeat usage and adoption of practice and chapter assessments to guide improvements to recommendations, reminders and daily activities."
+              },
+              {
+                "p": "The DAU comparison describes growth during the initiative. Other product changes, acquisition and exam seasonality may also have influenced that growth; the exact incremental contribution of Daily Digest was not established. Historical measurement windows and metric denominators are not available."
               }
             ]
           }
@@ -299,11 +305,11 @@
         "stats": [
           [
             "35k → 80k+",
-            "Daily active users"
+            "DAU during the initiative"
           ],
           [
-            "+32%",
-            "Retention uplift"
+            "41% → 68%",
+            "Activity completion"
           ],
           [
             "2.5×",
@@ -312,9 +318,9 @@
         ]
       },
       "overview": [
-        "Daily usage had fallen from approximately 50,000 to 35,000, and the existing daily question offered little personalisation or connection to other product features.",
+        "Repeat engagement was declining, and the existing daily question offered little personalisation or connection to other product features.",
         "I identified customer barriers, defined a 7–10-minute daily experience and its recommendation and notification logic, and coordinated delivery with product, design, research and technology teams.",
-        "Daily active users grew from approximately 35,000 to 80,000+, with reported improvements in retention and conversion into practice and chapter assessments."
+        "DAU increased from approximately 35,000 to 80,000+ during the initiative, alongside improvements in feature opens, activity completion and conversion into practice. The isolated DAU contribution was not established."
       ]
     },
     {
