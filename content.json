@@ -328,20 +328,20 @@
       "company": "Athena Education",
       "organisation": "Athena Education",
       "title": "Scaling personalised counselling through AI.",
-      "category": "AI Strategy · Business Transformation",
-      "summary": "I advised on an AI strategy to increase counselling capacity without compromising personalisation, defining proposed solutions to reduce repetitive work and support better student-specific decisions.",
+      "category": "AI Product · Solution Design",
+      "summary": "I designed three interconnected AI solutions to increase counselling capacity without compromising personalisation, defining workflows, functional requirements, knowledge architecture and evaluation criteria.",
       "outcomes": [
         [
-          "Workflow automation",
-          "Operational efficiency"
+          "Transcript Intelligence",
+          "Solution design"
         ],
         [
-          "Institutional intelligence",
-          "Knowledge utilisation"
+          "Intelligent Counsellor Workbook",
+          "Solution design"
         ],
         [
-          "Personalised planning",
-          "Decision support"
+          "Personalised Student Planning",
+          "Solution design"
         ]
       ],
       "case": {
@@ -560,7 +560,7 @@
         ],
         "sources": [],
         "title": "Scaling personalised counselling through AI.",
-        "category": "AI Strategy · Solution Architecture",
+        "category": "AI Product · Solution Design",
         "breadcrumb": "Athena Education"
       },
       "overview": [
@@ -574,8 +574,8 @@
       "company": "WhiteTable",
       "organisation": "WhiteTable",
       "title": "Building the intelligent backbone of a startup.",
-      "category": "AI Strategy · Organisational Transformation",
-      "summary": "I developed a reference AI framework connecting organisational knowledge, business workflows, software development and customer acquisition within an integrated operating model.",
+      "category": "AI Systems · Implementation",
+      "summary": "I designed, developed and tested interconnected AI systems for organisational knowledge, employee assistance, business operations, software development and customer acquisition. WhiteTable’s technical team is implementing key components of the architecture.",
       "outcomes": [
         [
           "Organisational intelligence",
@@ -623,7 +623,7 @@
               {
                 "item": [
                   "Organisational Intelligence",
-                  "I developed a knowledge framework and prototyped an employee assistant for retrieving information about the company, product, technical architecture and internal processes. The design connected retrieval, context assembly and knowledge capture workflows for meeting notes, decisions and customer feedback."
+                  "I developed a knowledge framework and developed and tested an employee assistant for retrieving information about the company, product, technical architecture and internal processes. The design connected retrieval, context assembly and knowledge capture workflows for meeting notes, decisions and customer feedback."
                 ]
               },
               {
@@ -716,7 +716,7 @@
               {
                 "item": [
                   "GrowthOS — Customer Acquisition",
-                  "I prototyped workflows for customer segmentation, prospect discovery, company research, qualification and personalised outreach preparation. Structured records connected prospect information and previous interactions, with human review of external messaging and a focus on early product adoption."
+                  "I developed and tested workflows for customer segmentation, prospect discovery, company research, qualification and personalised outreach preparation. Structured records connected prospect information and previous interactions, with human review of external messaging and a focus on early product adoption."
                 ]
               },
               {
@@ -750,7 +750,7 @@
                 "p": "Rather than design independent automations for each use case, I defined shared components for organisational knowledge, context retrieval, tool access, task orchestration and structured outputs. New workflows could reuse the same execution controls and information model."
               },
               {
-                "p": "I prototyped agent coordination, duplicate prevention, output validation and human-review mechanisms. The design distinguished generating a recommendation from executing a consequential action: the latter required appropriate permissions, validation and approval."
+                "p": "I developed and tested agent coordination, duplicate prevention, output validation and human-review mechanisms. The design distinguished generating a recommendation from executing a consequential action: the latter required appropriate permissions, validation and approval."
               },
               {
                 "gallery": {
@@ -790,20 +790,20 @@
             "nav": "My contribution",
             "blocks": [
               {
-                "p": "My work covered business problem identification, AI strategy, solution architecture, workflow definition, functional prototyping and testing. The resulting framework connected four business applications through shared organisational knowledge and reusable execution controls, providing a foundation for phased integration."
+                "p": "My work covered business problem discovery, functional system architecture, agent and workflow design, development and testing. WhiteTable’s technical team is implementing the organisational knowledge base, employee assistant, PRD generation, work planning, Jira integration and agent-enabled software development lifecycle based on this architecture. Business operations workflows and GrowthOS have been developed and tested; their organisational rollout has not been confirmed."
               }
             ]
           }
         ],
         "sources": [],
         "title": "Building the intelligent backbone of a startup.",
-        "category": "AI Strategy · Agentic Systems",
+        "category": "AI Systems · Agentic Workflows",
         "breadcrumb": "WhiteTable"
       },
       "overview": [
         "Fragmented knowledge, inconsistent work planning and repetitive customer acquisition activities were creating coordination overhead in an early-stage startup.",
-        "I defined a shared agent framework, prototyped knowledge retrieval and business workflows, and specified evaluation and execution controls for reliable automation.",
-        "Delivered a knowledge-assistant prototype, agent workflow designs and GrowthOS prototypes, with validation and human-review mechanisms for progressive integration."
+        "I designed and developed a shared agent framework, knowledge retrieval and business workflows, with evaluation and execution controls for reliable automation.",
+        "Developed and tested working components. WhiteTable’s technical team is implementing the knowledge base, employee assistant, PRD generation, work planning, Jira integration and software development workflows; wider adoption and impact have not yet been measured."
       ]
     },
     {
@@ -1042,11 +1042,11 @@
             ]
           },
           {
-            "title": "Quality and product evaluation",
-            "nav": "Quality and product evaluation",
+            "title": "Product quality standards",
+            "nav": "Product quality standards",
             "blocks": [
               {
-                "p": "Shared learning objectives, content standards and review criteria supported quality across subjects and product formats. A suitable evaluation framework for interactive learning would combine subject-expert review, functional testing and learner feedback, with defects tracked before release."
+                "p": "Shared learning objectives, content standards and review criteria supported quality across subjects and product formats."
               }
             ]
           }
@@ -1161,15 +1161,6 @@
               },
               {
                 "p": "The success criteria focused on time spent on manual follow-ups, overdue tasks, access to SOPs and repeated employee usage. These measures connect the automation to operational value without requiring a new system for every employee activity."
-              }
-            ]
-          },
-          {
-            "title": "Workflow evaluation",
-            "nav": "Workflow evaluation",
-            "blocks": [
-              {
-                "p": "The proposed evaluation covers SOP questions with verified answers and task scenarios with expected reminder behaviour. Answer quality can be assessed through human review or LLM-as-a-judge; recipient, deadline and task status checks use deterministic rules. Execution logs and repeated tests would identify workflow failures and measure improvements."
               }
             ]
           }
@@ -1421,7 +1412,7 @@
             "nav": "Production quality and evaluation",
             "blocks": [
               {
-                "p": "I compared outputs against client briefs and reference assets, reviewing product fidelity, visual consistency, generation cost and turnaround time. A repeatable benchmark can use the same inputs across workflows, with client or expert scoring and recorded revisions. For AI-assisted publishing, the proposed evaluation includes factual checks, editorial review and LLM-as-a-judge against agreed criteria."
+                "p": "I compared outputs against client briefs and reference assets, reviewing product fidelity, visual consistency, generation cost and turnaround time."
               }
             ]
           }
@@ -1566,15 +1557,6 @@
               },
               {
                 "p": "The dashboard was designed to make the next instructional decision clearer: what to revisit, which users need support and which questions require closer examination."
-              }
-            ]
-          },
-          {
-            "title": "Dashboard evaluation",
-            "nav": "Dashboard evaluation",
-            "blocks": [
-              {
-                "p": "The evaluation approach would compare dashboard metrics with source assessment records and ask teachers to review whether the insights support instructional decisions. Test scenarios would cover missing data, low engagement and concept-level learning gaps."
               }
             ]
           }
@@ -1811,15 +1793,6 @@
                 "p": "The operating model addressed two related problems: managing work in progress and reusing previously approved outputs. I defined the information and approval requirements so the two systems could support delivery capacity, visibility and reduced duplication."
               }
             ]
-          },
-          {
-            "title": "Workflow evaluation",
-            "nav": "Workflow evaluation",
-            "blocks": [
-              {
-                "p": "The evaluation approach would use sample requests, approval scenarios and asset searches to check brief completeness, correct status transitions, ownership and retrieval. Delivery time, review cycles and asset reuse would be measured separately using operational records."
-              }
-            ]
           }
         ],
         "sources": []
@@ -1929,15 +1902,6 @@
                 "p": "I distinguished strict mastery gates, where prerequisite knowledge was essential, from flexible checkpoints that supported progress without unnecessary friction. Diagnostic results and concept relationships informed when to recommend remediation or reassessment."
               }
             ]
-          },
-          {
-            "title": "Evaluating adaptive journeys",
-            "nav": "Evaluating adaptive journeys",
-            "blocks": [
-              {
-                "p": "The evaluation approach would use representative learner profiles and expected next activities to check diagnostic placement, prerequisite rules and remediation. Product analytics would track activation, progression and retention; controlled comparisons would be needed to isolate the effect of journey changes."
-              }
-            ]
           }
         ],
         "sources": []
@@ -2007,7 +1971,7 @@
       "overview": [
         "Complex production and review processes created quality issues, repeated review cycles and slow publishing turnaround.",
         "I redesigned quality assessment and production workflows, introducing evaluation rubrics, error taxonomies, automated validation and structured feedback.",
-        "Reported first-draft acceptance improved from 35% to 82%, review rounds fell from eight to three, and publishing turnaround time reduced by 40%."
+        "First-draft acceptance improved from 35% to 82%, review rounds fell from eight to three, and publishing turnaround time reduced by 40%."
       ],
       "case": {
         "title": "Improving speed, quality and efficiency at scale.",
@@ -2087,7 +2051,7 @@
             "nav": "Quality and operational measurement",
             "blocks": [
               {
-                "p": "I used defined acceptance criteria, error categories, automated checks and specialist review to improve editorial quality. First-draft acceptance, review rounds, publishing turnaround and accuracy were tracked as separate measures. The same approach can be applied to workflow regression checks, using reference examples and reviewing failures before changes are released."
+                "p": "I used defined acceptance criteria, error categories, automated checks and specialist review to improve editorial quality. First-draft acceptance, review rounds, publishing turnaround and accuracy were tracked as separate measures."
               }
             ]
           }
@@ -2114,12 +2078,12 @@
     [
       "Archmation",
       "Consulting & AI solutions",
-      "Current"
+      "2022–September 2026"
     ],
     [
       "Amazon",
       "Product initiatives & operations",
-      "2020–2023"
+      "2020–2022"
     ],
     [
       "BYJU’S",
@@ -2173,19 +2137,5 @@
       "Building effective agents",
       "https://www.anthropic.com/research/building-effective-agents"
     ]
-  ],
-  "editorial": {
-    "source": "archive/Portfolio_Editorial_Master.docx (27 November 2026)",
-    "verify": {
-      "WhiteTable": [
-        "Prototype testing evidence to verify: 26/26 assistant scenarios; 45/45 GrowthOS deterministic scenarios (five additional scenarios not run); one Jira Epic and two Tasks created in an integration test. These are not production outcomes."
-      ],
-      "BYJU’S": [
-        "Programme-level figures to verify: 50k–75k knowledge graph nodes; 450+ interactive product experiences; 60+ multidisciplinary specialists involved."
-      ],
-      "ARCHMATION": [
-        "Potential figures to verify before publishing: 11 workflows; 45% reduction in video production costs; 4+ commercial application areas."
-      ]
-    }
-  }
+  ]
 }
