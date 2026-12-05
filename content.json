@@ -1,8 +1,8 @@
 {
   "intro": [
-    "I’m Anand Grandhi. I work at the intersection of strategy, operations and <strong class='blue'>applied AI.</strong>",
+    "I’m Anand Grandhi. I work across business solutions, product initiatives and <strong class='blue'>applied AI.</strong>",
     "I joined <strong class='blue'>BYJU’S</strong> in 2015, before its flagship learning app launched, and helped build and scale its learning products during five years of rapid growth. At <strong class='blue'>Amazon</strong>, I worked on product adoption, customer experience and operational transformation.",
-    "Today, I help companies identify where AI can make a difference and how to put it into practice."
+    "Today, I design intelligent systems and workflows, develop and test working components, and collaborate with teams on implementation."
   ],
   "projects": [
     {
@@ -10,7 +10,7 @@
       "company": "Amazon",
       "organisation": "Amazon",
       "title": "Turning declining engagement into sustained product usage.",
-      "category": "Customer Growth · Engagement & Retention",
+      "category": "Customer Adoption · Engagement & Retention",
       "summary": "I investigated declining repeat engagement and redesigned a daily feature into a personalised intervention focused on meaningful activity and broader product adoption.",
       "outcomes": [
         [
@@ -300,7 +300,7 @@
         ],
         "sources": [],
         "title": "Turning declining engagement into sustained product usage.",
-        "category": "Product Strategy · Engagement & Retention",
+        "category": "Customer Adoption · Engagement & Retention",
         "breadcrumb": "Amazon · Daily Digest",
         "stats": [
           [
@@ -328,7 +328,7 @@
       "company": "Athena Education",
       "organisation": "Athena Education",
       "title": "Scaling personalised counselling through AI.",
-      "category": "AI Product · Solution Design",
+      "category": "AI Product & Solution Design",
       "summary": "I designed three interconnected AI solutions to increase counselling capacity without compromising personalisation, defining workflows, functional requirements, knowledge architecture and evaluation criteria.",
       "outcomes": [
         [
@@ -546,21 +546,24 @@
             ]
           },
           {
-            "title": "From strategy to implementation",
-            "nav": "From strategy to implementation",
+            "title": "Solution deliverables and implementation plan",
+            "nav": "Solution deliverables",
             "blocks": [
               {
                 "p": "I developed the product requirements, solution architecture and implementation roadmap. The sequencing reflected the dependencies between the three capabilities: reliable capture of session information comes first, followed by an evolving student profile and then personalised recommendations."
               },
               {
                 "p": "This approach separates AI-generated interpretations from deterministic business rules and counsellor-led decisions. Each capability establishes the data and review processes required by the next."
+              },
+              {
+                "p": "The completed deliverables were functional product specifications, solution architecture, evaluation requirements and a phased implementation roadmap. Deployment and measured business outcomes are not established in this case study."
               }
             ]
           }
         ],
         "sources": [],
         "title": "Scaling personalised counselling through AI.",
-        "category": "AI Product · Solution Design",
+        "category": "AI Product & Solution Design",
         "breadcrumb": "Athena Education"
       },
       "overview": [
@@ -574,7 +577,7 @@
       "company": "WhiteTable",
       "organisation": "WhiteTable",
       "title": "Building the intelligent backbone of a startup.",
-      "category": "AI Systems · Implementation",
+      "category": "AI Systems Design & Implementation",
       "summary": "I designed, developed and tested interconnected AI systems for organisational knowledge, employee assistance, business operations, software development and customer acquisition. WhiteTable’s technical team is implementing key components of the architecture.",
       "outcomes": [
         [
@@ -793,11 +796,54 @@
                 "p": "My work covered business problem discovery, functional system architecture, agent and workflow design, development and testing. WhiteTable’s technical team is implementing the organisational knowledge base, employee assistant, PRD generation, work planning, Jira integration and agent-enabled software development lifecycle based on this architecture. Business operations workflows and GrowthOS have been developed and tested; their organisational rollout has not been confirmed."
               }
             ]
+          },
+          {
+            "title": "Implementation status",
+            "nav": "Implementation status",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Capability",
+                    "Current stage"
+                  ],
+                  "rows": [
+                    [
+                      "Organisational knowledge base and employee assistant",
+                      "Organisational implementation underway"
+                    ],
+                    [
+                      "PRD generation, work planning and Jira integration",
+                      "Organisational implementation underway"
+                    ],
+                    [
+                      "Agent-enabled software development lifecycle",
+                      "Organisational implementation underway"
+                    ],
+                    [
+                      "Business operations agent workflows",
+                      "Developed and tested; rollout not confirmed"
+                    ],
+                    [
+                      "GrowthOS",
+                      "Developed and tested; rollout not confirmed"
+                    ],
+                    [
+                      "Evaluation framework",
+                      "Component testing undertaken; wider benchmark planned"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "WhiteTable’s technical team is implementing selected components using the designed architecture. Sustained production adoption and measured business impact are not yet established."
+              }
+            ]
           }
         ],
         "sources": [],
         "title": "Building the intelligent backbone of a startup.",
-        "category": "AI Systems · Agentic Workflows",
+        "category": "AI Systems Design & Implementation",
         "breadcrumb": "WhiteTable"
       },
       "overview": [
@@ -811,7 +857,7 @@
       "company": "BYJU’S",
       "organisation": "BYJU’S",
       "title": "Building innovative learning products at scale.",
-      "category": "Strategic Initiatives · Innovation & Scale",
+      "category": "Product Innovation · Operational Scale",
       "summary": "I played a key role in building and scaling BYJU’S learning products during its rapid growth, leading multidisciplinary teams across product development, knowledge architecture, interactive learning and large-scale operations.",
       "outcomes": [
         [
@@ -1026,6 +1072,9 @@
                   ],
                   "caption": "High-level product development framework."
                 }
+              },
+              {
+                "p": "The multidisciplinary team grew from approximately 10 to 50 members. Product, engineering and other specialist teams also collaborated across initiatives; programme-wide participation should not be interpreted as direct reports."
               }
             ]
           },
@@ -1053,7 +1102,7 @@
         ],
         "sources": [],
         "title": "Building innovative learning products at scale.",
-        "category": "Product Leadership · Innovation & Scale",
+        "category": "Product Innovation · Operational Scale",
         "breadcrumb": "BYJU’S"
       },
       "overview": [
@@ -1093,7 +1142,7 @@
                 "p": "As EMotorad expanded its operations, employees needed access to internal processes, training materials and standard operating procedures. Managers also needed visibility into pending work, task ownership and completion deadlines."
               },
               {
-                "p": "Through ARCHMATION, I identified the coordination bottlenecks and designed automated workflows around existing business tools."
+                "p": "Through Archmation, I identified the coordination bottlenecks and designed automated workflows around existing business tools."
               }
             ]
           },
@@ -1161,6 +1210,9 @@
               },
               {
                 "p": "The success criteria focused on time spent on manual follow-ups, overdue tasks, access to SOPs and repeated employee usage. These measures connect the automation to operational value without requiring a new system for every employee activity."
+              },
+              {
+                "p": "The workflows were developed; sustained employee usage and measured operational savings are not established in this case study."
               }
             ]
           }
@@ -1178,8 +1230,8 @@
     },
     {
       "companyUrl": "https://archmation.com/about-us",
-      "company": "ARCHMATION",
-      "organisation": "ARCHMATION",
+      "company": "Archmation",
+      "organisation": "Archmation",
       "title": "Transforming creative production with generative AI.",
       "category": "Applied AI · Production Transformation",
       "summary": "I developed generative AI solutions for clients across industries, building reusable production workflows for product photography, video, branding and architectural visualisation.",
@@ -1204,7 +1256,7 @@
             "nav": "Business context",
             "blocks": [
               {
-                "p": "Through ARCHMATION, I worked with businesses across industries on creative production requirements, including product photography, commercial videos, branding and architectural visualisation."
+                "p": "Through Archmation, I worked with businesses across industries on creative production requirements, including product photography, commercial videos, branding and architectural visualisation."
               },
               {
                 "p": "Conventional production involved photography, location arrangements, physical samples, 3D modelling and multiple rounds of revisions. These requirements affected production costs, turnaround times and the number of creative variations clients could explore."
@@ -1420,7 +1472,7 @@
         "sources": [],
         "title": "Transforming creative production with generative AI.",
         "category": "Generative AI · Production Systems",
-        "breadcrumb": "ARCHMATION"
+        "breadcrumb": "Archmation"
       },
       "overview": [
         "Conventional creative production required expensive shoots, physical samples and repeated revisions; early generative AI outputs lacked consistency and control.",
@@ -1557,6 +1609,9 @@
               },
               {
                 "p": "The dashboard was designed to make the next instructional decision clearer: what to revisit, which users need support and which questions require closer examination."
+              },
+              {
+                "p": "This case study documents dashboard requirements, metric definitions and decision-support design; rollout and measured teacher outcomes are not established here."
               }
             ]
           }
@@ -1791,6 +1846,9 @@
               },
               {
                 "p": "The operating model addressed two related problems: managing work in progress and reusing previously approved outputs. I defined the information and approval requirements so the two systems could support delivery capacity, visibility and reduced duplication."
+              },
+              {
+                "p": "The case documents developed workflow and asset-management capabilities; sustained organisational adoption and measured delivery improvements are not established here."
               }
             ]
           }
@@ -1900,6 +1958,9 @@
               },
               {
                 "p": "I distinguished strict mastery gates, where prerequisite knowledge was essential, from flexible checkpoints that supported progress without unnecessary friction. Diagnostic results and concept relationships informed when to recommend remediation or reassessment."
+              },
+              {
+                "p": "The case documents adaptive journey design and recommendation logic; the extent of rollout and incremental activation impact are not established here."
               }
             ]
           }
@@ -2077,7 +2138,7 @@
   "jobs": [
     [
       "Archmation",
-      "Consulting & AI solutions",
+      "Applied AI & business solutions",
       "2022–September 2026"
     ],
     [
