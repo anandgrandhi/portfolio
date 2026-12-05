@@ -1,6 +1,6 @@
 {
   "intro": [
-    "I’m Anand Grandhi. I work at the intersection of product strategy, business operations and <strong class='blue'>applied AI.</strong>",
+    "I’m Anand Grandhi. I work at the intersection of strategy, operations and <strong class='blue'>applied AI.</strong>",
     "I joined <strong class='blue'>BYJU’S</strong> in 2015, before its flagship learning app launched, and helped build and scale its learning products during five years of rapid growth. At <strong class='blue'>Amazon</strong>, I worked on product adoption, customer experience and operational transformation.",
     "Today, I help companies identify where AI can make a difference and how to put it into practice."
   ],
@@ -10,8 +10,8 @@
       "company": "Amazon",
       "organisation": "Amazon",
       "title": "Turning declining engagement into sustained product usage.",
-      "category": "Product Strategy · Engagement & Retention",
-      "summary": "I redesigned a declining daily engagement feature into a personalised experience focused on repeat visits, meaningful activity and adoption of other product features.",
+      "category": "Customer Growth · Engagement & Retention",
+      "summary": "I investigated declining repeat engagement and redesigned a daily feature into a personalised intervention focused on meaningful activity and broader product adoption.",
       "outcomes": [
         [
           "35k → 80k+",
@@ -328,8 +328,8 @@
       "company": "Athena Education",
       "organisation": "Athena Education",
       "title": "Scaling personalised counselling through AI.",
-      "category": "AI Strategy · Solution Architecture",
-      "summary": "I developed an AI product strategy to increase counselling capacity without compromising personalisation. The strategy focused on reducing repetitive work, leveraging institutional knowledge and enabling better student-specific decisions.",
+      "category": "AI Strategy · Business Transformation",
+      "summary": "I advised on an AI strategy to increase counselling capacity without compromising personalisation, defining proposed solutions to reduce repetitive work and support better student-specific decisions.",
       "outcomes": [
         [
           "Workflow automation",
@@ -574,8 +574,8 @@
       "company": "WhiteTable",
       "organisation": "WhiteTable",
       "title": "Building the intelligent backbone of a startup.",
-      "category": "AI Strategy · Agentic Systems",
-      "summary": "I developed a unified AI framework connecting organisational knowledge, business workflows, software development and customer acquisition within an integrated operating model.",
+      "category": "AI Strategy · Organisational Transformation",
+      "summary": "I developed a reference AI framework connecting organisational knowledge, business workflows, software development and customer acquisition within an integrated operating model.",
       "outcomes": [
         [
           "Organisational intelligence",
@@ -811,7 +811,7 @@
       "company": "BYJU’S",
       "organisation": "BYJU’S",
       "title": "Building innovative learning products at scale.",
-      "category": "Product Leadership · Innovation & Scale",
+      "category": "Strategic Initiatives · Innovation & Scale",
       "summary": "I played a key role in building and scaling BYJU’S learning products during its rapid growth, leading multidisciplinary teams across product development, knowledge architecture, interactive learning and large-scale operations.",
       "outcomes": [
         [
@@ -1190,7 +1190,7 @@
       "company": "ARCHMATION",
       "organisation": "ARCHMATION",
       "title": "Transforming creative production with generative AI.",
-      "category": "Generative AI · Production Systems",
+      "category": "Applied AI · Production Transformation",
       "summary": "I developed generative AI solutions for clients across industries, building reusable production workflows for product photography, video, branding and architectural visualisation.",
       "outcomes": [
         [
@@ -1490,7 +1490,7 @@
         "sources": []
       },
       "label": "Amazon — Teacher Insights Dashboard",
-      "category": "Product Analytics · Decision Intelligence",
+      "category": "Customer Analytics · Decision Intelligence",
       "overview": [
         "Teachers needed to turn assessment, engagement and concept-level proficiency data into meaningful instructional decisions.",
         "I owned dashboard requirements, metric definitions and information architecture, working with design and engineering to connect insights to classroom decisions.",
@@ -1681,7 +1681,7 @@
         }
       },
       "label": "ARCHMATION — Creative operations",
-      "category": "Internal Products · Operational Design",
+      "category": "Operating Model · Workflow Design",
       "overview": [
         "Fragmented briefs, approvals, production tracking and asset storage increased coordination overhead and duplicated work.",
         "I built an integrated operating framework linking structured creative requests, production ownership, review decisions and searchable marketing assets.",
@@ -1866,7 +1866,7 @@
         "artifacts": {}
       },
       "label": "Amazon — Adaptive user journeys",
-      "category": "Product Intelligence · Personalisation",
+      "category": "Customer Lifecycle · Personalisation",
       "overview": [
         "Learners with different levels of proficiency, engagement and preparation needed different pathways rather than a uniform learning sequence.",
         "I defined persona-based journeys, diagnostics, recommendation logic, prerequisite rules and mastery checkpoints using knowledge architecture.",
