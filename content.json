@@ -281,6 +281,15 @@
                 "p": "The reported results showed that Daily Digest had become more than a standalone engagement feature. It connected repeat visits to meaningful activity across the wider product, including practice and chapter assessments."
               }
             ]
+          },
+          {
+            "title": "Measuring product performance",
+            "nav": "Measuring product performance",
+            "blocks": [
+              {
+                "p": "I tracked daily active users, retention, activity completion and adoption of practice and chapter assessments. These signals and customer feedback informed changes to recommendations, reminders and daily activities. The reported results describe observed product performance; they do not establish isolated causal impact."
+              }
+            ]
           }
         ],
         "sources": [],
@@ -523,10 +532,10 @@
             "nav": "Evaluation requirements",
             "blocks": [
               {
-                "p": "I defined evaluation criteria for transcript extraction, student record accuracy and recommendation quality. The proposed approach used counsellor-verified golden datasets, LLM-as-a-judge and human review."
+                "p": "I defined evaluation criteria for transcript extraction, student record accuracy and recommendation quality. The proposed approach uses counsellor-verified golden datasets, LLM-as-a-judge and human review."
               },
               {
-                "p": "Eligibility, deadlines and scheduling constraints were to be checked through deterministic rules."
+                "p": "Eligibility, deadlines and scheduling constraints are checked through deterministic rules in the proposed design. Evaluation runs would compare outputs with reference answers, identify failures and measure improvements. These were evaluation requirements, not production results."
               }
             ]
           },
@@ -763,10 +772,10 @@
             "nav": "Evaluation and reliability",
             "blocks": [
               {
-                "p": "I tested the knowledge assistant using a golden dataset of questions and expected answers. Repeated tests helped identify problems in retrieval and answer generation and guide system improvements."
+                "p": "I tested the knowledge assistant with 26 reference questions and expected answers, using deterministic checks for required facts. For agent workflows, I tested output validation, duplicate prevention and approval requirements."
               },
               {
-                "p": "For agent workflows, I tested task completion, output validation, duplicate prevention and approval requirements. The broader evaluation approach included SME-verified answers, LLM-as-a-judge and regression testing."
+                "p": "The next evaluation phase is designed around a 100-question golden dataset, SME verification and LLM-as-a-judge. The plan is to establish a baseline, analyse failed responses using execution logs, refine the system and repeat the evaluation. Results will be recorded in an evaluation report."
               }
             ]
           },
@@ -1025,6 +1034,15 @@
                 "p": "The common foundation connected product requirements with specialist expertise, design and technology, allowing teams to reuse development methods rather than solve each product problem independently."
               }
             ]
+          },
+          {
+            "title": "Quality and product evaluation",
+            "nav": "Quality and product evaluation",
+            "blocks": [
+              {
+                "p": "Shared learning objectives, content standards and review criteria supported quality across subjects and product formats. A suitable evaluation framework for interactive learning would combine subject-expert review, functional testing and learner feedback, with defects tracked before release."
+              }
+            ]
           }
         ],
         "sources": [],
@@ -1137,6 +1155,15 @@
               },
               {
                 "p": "The success criteria focused on time spent on manual follow-ups, overdue tasks, access to SOPs and repeated employee usage. These measures connect the automation to operational value without requiring a new system for every employee activity."
+              }
+            ]
+          },
+          {
+            "title": "Workflow evaluation",
+            "nav": "Workflow evaluation",
+            "blocks": [
+              {
+                "p": "The proposed evaluation covers SOP questions with verified answers and task scenarios with expected reminder behaviour. Answer quality can be assessed through human review or LLM-as-a-judge; recipient, deadline and task status checks use deterministic rules. Execution logs and repeated tests would identify workflow failures and measure improvements."
               }
             ]
           }
@@ -1382,6 +1409,15 @@
                 "p": "As co-founder, I managed client discovery, solution scope, delivery requirements, specialist allocation and quality standards across concurrent engagements. I evaluated commercial opportunities and coordinated the translation of technical capabilities into repeatable client delivery workflows."
               }
             ]
+          },
+          {
+            "title": "Production quality and evaluation",
+            "nav": "Production quality and evaluation",
+            "blocks": [
+              {
+                "p": "I compared outputs against client briefs and reference assets, reviewing product fidelity, visual consistency, generation cost and turnaround time. A repeatable benchmark can use the same inputs across workflows, with client or expert scoring and recorded revisions. For AI-assisted publishing, the proposed evaluation includes factual checks, editorial review and LLM-as-a-judge against agreed criteria."
+              }
+            ]
           }
         ],
         "sources": [],
@@ -1524,6 +1560,15 @@
               },
               {
                 "p": "The dashboard was designed to make the next instructional decision clearer: what to revisit, which users need support and which questions require closer examination."
+              }
+            ]
+          },
+          {
+            "title": "Dashboard evaluation",
+            "nav": "Dashboard evaluation",
+            "blocks": [
+              {
+                "p": "The evaluation approach would compare dashboard metrics with source assessment records and ask teachers to review whether the insights support instructional decisions. Test scenarios would cover missing data, low engagement and concept-level learning gaps."
               }
             ]
           }
@@ -1760,6 +1805,15 @@
                 "p": "The operating model addressed two related problems: managing work in progress and reusing previously approved outputs. I defined the information and approval requirements so the two systems could support delivery capacity, visibility and reduced duplication."
               }
             ]
+          },
+          {
+            "title": "Workflow evaluation",
+            "nav": "Workflow evaluation",
+            "blocks": [
+              {
+                "p": "The evaluation approach would use sample requests, approval scenarios and asset searches to check brief completeness, correct status transitions, ownership and retrieval. Delivery time, review cycles and asset reuse would be measured separately using operational records."
+              }
+            ]
           }
         ],
         "sources": []
@@ -1867,6 +1921,15 @@
               },
               {
                 "p": "I distinguished strict mastery gates, where prerequisite knowledge was essential, from flexible checkpoints that supported progress without unnecessary friction. Diagnostic results and concept relationships informed when to recommend remediation or reassessment."
+              }
+            ]
+          },
+          {
+            "title": "Evaluating adaptive journeys",
+            "nav": "Evaluating adaptive journeys",
+            "blocks": [
+              {
+                "p": "The evaluation approach would use representative learner profiles and expected next activities to check diagnostic placement, prerequisite rules and remediation. Product analytics would track activation, progression and retention; controlled comparisons would be needed to isolate the effect of journey changes."
               }
             ]
           }
@@ -2010,6 +2073,15 @@
             "blocks": [
               {
                 "p": "A related product operations initiative addressed doubt resolution. I defined a workflow covering query classification, specialist allocation, response quality and escalation. The service handled more than 50,000 queries within three months."
+              }
+            ]
+          },
+          {
+            "title": "Quality and operational measurement",
+            "nav": "Quality and operational measurement",
+            "blocks": [
+              {
+                "p": "I used defined acceptance criteria, error categories, automated checks and specialist review to improve editorial quality. First-draft acceptance, review rounds, publishing turnaround and accuracy were tracked as separate measures. The same approach can be applied to workflow regression checks, using reference examples and reviewing failures before changes are released."
               }
             ]
           }
